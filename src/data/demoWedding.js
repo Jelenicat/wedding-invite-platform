@@ -7174,6 +7174,61 @@ musicSrc: "/music/mina-dragan.mp3",
 },
 
 
+// Dodaj ovaj objekat u postojeći niz u demoWedding.js.
+// Ako slug već postoji, zameni samo njegov objekat.
+{
+  slug: "kralj-lavova-demo",
+  type: "birthday",
+  template: "birthday-lion-king",
+  script: "latin",
+  childName: "Lav",
+  brideName: "Lav",
+  groomName: "",
+  weddingDate: "26. jun 2027.",
+  weddingTime: "17:00",
+  venue: "Restoran Primer",
+  musicSrc: "", // unesi putanju do odabrane muzike ako je imaš
+  introPreviewImage: "/images/birthday-lion-king/preview.webp",
+  details: {
+    ...createDetails({
+      date: "26. jun 2027.",
+      dateISO: "2027-06-26T17:00:00+02:00",
+      venue: "Restoran Primer",
+    }),
+    age: 1,
+    date: "26. jun 2027.",
+    dateISO: "2027-06-26T17:00:00+02:00",
+    time: "17:00",
+    locationName: "Restoran Primer",
+    locationAddress: "Beograd",
+    showLocationButton: true,
+    locationButtonText: "Otvori lokaciju",
+    mapLink: "https://www.google.com/maps/search/?api=1&query=Beograd",
+    events: [
+      { time: "17:00", title: "Okupljanje pod akacijom" },
+      { time: "18:00", title: "Igra i druženje" },
+      { time: "19:00", title: "Torta i prva svećica" },
+    ],
+    rsvpText: "Molimo vas da potvrdite dolazak do 19. juna 2027.",
+    rsvpMaxGuests: 8,
+    rsvpClosed: false,
+    showCalendarButton: true,
+    calendarDurationHours: 5,
+    calendarTitle: "Lav — prvi rođendan",
+    lionKing: {
+      // Opcioni override-i slika:
+      // introImage: "/images/birthday-lion-king/dusk.webp",
+      // heroImage: "/images/birthday-lion-king/dawn.webp",
+      // journeyImage: "/images/birthday-lion-king/river.webp",
+      // wishImage: "/images/birthday-lion-king/stars.webp",
+      // celebrationImage: "/images/birthday-lion-king/acacia.webp",
+      // portraitImage: "/images/ime-deteta.webp",
+      showCountdown: true,
+      showQuickRSVP: true,
+    },
+  },
+},
+
 
 // =========================
 // Klijenti

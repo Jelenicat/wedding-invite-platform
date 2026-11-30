@@ -1181,3 +1181,107 @@
  .mcr-editorial .mcr-calendar-section .mcr-calendar-panel { padding-inline:8px; }
  .mcr-editorial .mcr-calendar-section .mcr-countdown { margin-inline:0; }
 }
+
+/* Kralj lavova — izolovano na .lk */
+.lk .lk-countdown h2 {
+  font-size: clamp(38px,10.9vw,70px);
+  line-height: .99;
+  letter-spacing: -.025em;
+}
+.lk .lk-countdown h2 em {
+  display: block;
+  margin-top: .12em;
+  color: var(--lk-gold);
+  padding: .03em .1em .15em 0;
+  font: 400 1.17em/.93 var(--lk-script);
+}
+.lk[data-script=cyrillic] .lk-countdown h2 em {
+  font-style: italic;
+  font-size: .99em;
+  line-height: 1.04;
+}
+.lk .lk-countdown {
+  background: #2b1a28;
+}
+.lk .lk-time-scene {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+.lk .lk-time-art {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+}
+.lk .lk-time-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right 48%;
+}
+.lk .lk-time-art:after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  content: "";
+  background: linear-gradient(90deg,#241421e8,#2d1c22a5 52%,transparent 105%),linear-gradient(transparent 43%,#2b1926);
+}
+.lk .lk-dial-light {
+  position: absolute;
+  z-index: 2;
+  inset: -15%;
+  background: radial-gradient(ellipse at 71% 47%,#ffdf98a3,#ff8e5861 16%,transparent 49%);
+  mix-blend-mode: screen;
+}
+.lk .lk-time-body {
+  padding-top: clamp(41px,11vw,95px);
+  padding-bottom: clamp(46px,10vw,82px);
+  text-shadow: 0 2px 15px #261721bd;
+}
+.lk .lk-time-body h2 {
+  max-width: 80%;
+}
+.lk .lk-time-body h2 em {
+  padding-bottom: .18em;
+}
+.lk .lk-clock {
+  max-width: 372px;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.lk .lk-clock-days {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  border-bottom: 1px solid #efbe8594;
+  padding-bottom: 13px;
+}
+.lk .lk-clock-days strong {
+  font: 600 clamp(69px,19vw,112px)/.88 var(--lk-serif);
+}
+.lk .lk-clock span {
+  color: #fff2d1;
+  font: 600 10px/1.4 var(--lk-ui);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.lk .lk-clock-units {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+.lk .lk-clock-unit {
+  display: grid;
+  gap: 4px;
+}
+.lk .lk-clock-unit strong {
+  font: 600 clamp(33px,8.2vw,53px)/.94 var(--lk-serif);
+}
+.lk .lk-calendar {
+  margin-top: 23px;
+  text-shadow: none;
+}
+.lk .lk-calendar-error {
+  margin-top: 10px;
+  color: #fff3d0;
+}

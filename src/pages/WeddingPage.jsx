@@ -154,6 +154,8 @@ import BirthdayLittleUniverseIntro from "../components/BirthdayLittleUniverseInt
 import BirthdayLittleUniverseInvitationCard from "../components/BirthdayLittleUniverseInvitationCard";
 import BirthdayJungleBookIntro from "../components/BirthdayJungleBookIntro";
 import BirthdayJungleBookInvitationCard from "../components/BirthdayJungleBookInvitationCard";
+import BirthdayLionKingIntro from "../components/BirthdayLionKingIntro";
+import BirthdayLionKingInvitationCard from "../components/BirthdayLionKingInvitationCard";
 import WeddingBaptismSilkIntro from "../components/WeddingBaptismSilkIntro";
 
 import demoWedding from "../data/demoWedding";
@@ -502,6 +504,11 @@ const TEMPLATE_COMPONENTS = {
 "birthday-jungle-book": {
   Intro: BirthdayJungleBookIntro,
   Invitation: BirthdayJungleBookInvitationCard,
+},
+
+"birthday-lion-king": {
+  Intro: BirthdayLionKingIntro,
+  Invitation: BirthdayLionKingInvitationCard,
 },
 
 };
