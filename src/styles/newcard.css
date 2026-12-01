@@ -13149,3 +13149,1357 @@ html:has(.ariel-card) {
 .jb .jb-end > p { margin: 7px 0 4px; }
 .jb .jb-end .jb-script { display: block; color: var(--jb-gold); font-size: 53px; line-height: 1.22; }
 
+
+/* PERLA · pozivnica i odbrojavanje */
+
+.perla {
+  --perla-ink: #483e35;
+  --perla-wine: #60483f;
+  --perla-muted: #695b4e;
+  --perla-bronze: #735e47;
+  --perla-line: #c4b59e;
+  --perla-letterpress: 0 1px 0 rgb(255 253 244 / 88%), -.25px -.45px 0 rgb(98 76 54 / 17%);
+  --perla-serif:"LumiereSerif",Georgia,serif; --perla-script:"LumiereScript","Snell Roundhand",cursive;
+  --perla-paper:url("/images/perla/papir.webp");
+  width:100%; box-sizing:border-box; color-scheme:light; color:var(--perla-ink); text-align:center;
+  font:400 18px/1.45 var(--perla-serif); -webkit-text-size-adjust:100%;
+}
+.perla[data-script="cyrillic"] { --perla-script:var(--perla-serif); --perla-script-style:italic; }
+.perla *,.perla *::before,.perla *::after { box-sizing:border-box; }
+.perla :is(button,a,input,select,summary):focus-visible { outline:2px solid var(--perla-bronze); outline-offset:4px; }
+.wedding-page:has(> .perla) { width:100%; max-width:none; min-height:100vh; margin:0; padding:0; }
+.perla.perla-invitation {
+  --perla-name-size: clamp(53px, 13.2vw, 74px);
+  --perla-heading-size: clamp(39px, 10.3vw, 53px);
+  --perla-farewell-size: clamp(30px, 7.7vw, 41px);
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  overflow-x: clip;
+  background: #e8e4db var(--perla-paper) center top / 265px 205px repeat;
+}
+
+.perla-invitation[data-script="cyrillic"] {
+  --perla-name-size: clamp(34px, 8.7vw, 50px);
+  --perla-heading-size: clamp(29px, 7.6vw, 39px);
+  --perla-farewell-size: clamp(23px, 5.8vw, 31px);
+}
+
+.perla-invitation :is(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--perla-bronze);
+  outline-offset: 3px;
+}
+
+/* Film i potpis ispod medaljona dele istu osu i pre završetka videa. */
+.perla-film {
+  --perla-cue-space: 54px;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template: minmax(0, 1fr) auto var(--perla-cue-space) minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  margin: 0;
+  overflow: hidden;
+  outline: 0;
+}
+.perla-film-art {
+  grid-area: 2 / 1;
+  position: relative;
+  width: min(100%, 67vh, 630px);
+  width: min(100%, 67dvh, 630px);
+  aspect-ratio: 4 / 5;
+  -webkit-mask-image: radial-gradient(ellipse 70% 69% at center, #000 57%, transparent 86%);
+  mask-image: radial-gradient(ellipse 70% 69% at center, #000 57%, transparent 86%);
+}
+.perla-film-frame {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: contain;
+}
+.perla-film-type {
+  position: absolute;
+  width: 79.0625%;
+  aspect-ratio: 263 / 320;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.perla-film-type[data-finished="false"] .perla-letter-a {
+  opacity: clamp(0, calc((var(--perla-write, 0) - 1.92) * 1.8), 1);
+}
+.perla-film-type[data-finished="false"] .perla-letter-b {
+  opacity: clamp(0, calc((var(--perla-write, 0) - 2.88) * 1.7), 1);
+}
+.perla-film-type :is(.perla-letter-a, .perla-letter-b) { transition: opacity .2s linear; }
+
+.perla-invitation .perla-next {
+  grid-area: 3 / 1;
+  display: inline-grid;
+  justify-items: center;
+  align-content: center;
+  gap: 1px;
+  min-height: 48px;
+  max-width: 100%;
+  margin: 0;
+  padding: 3px 12px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--perla-bronze);
+  cursor: pointer;
+  animation: perla-next-in .65s ease-out both;
+}
+.perla .perla-cue-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--perla-bronze);
+  font: italic 400 clamp(19px, 4.9vw, 24px)/1.2 var(--perla-serif);
+  text-transform: none;
+  letter-spacing: .02em;
+  text-shadow: var(--perla-letterpress);
+  text-align: center;
+}
+.perla-cue-label::before,
+.perla-cue-label::after {
+  content: "";
+  width: clamp(17px, 5.4vw, 31px);
+  height: 1px;
+  background: linear-gradient(to right, transparent, #b3a287);
+}
+.perla-cue-label::after { transform: scaleX(-1); }
+.perla-next > svg {
+  display: block;
+  width: 23px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: perla-cue-down 2.6s .6s ease-in-out 3;
+}
+@keyframes perla-next-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes perla-cue-down { 50% { transform: translateY(3px); } }
+
+/* Tekst na kartici */
+.perla-content {
+  margin: 0;
+  padding: clamp(12px, 3.5vw, 28px) 0 max(40px, env(safe-area-inset-bottom));
+}
+.perla-invitation .perla-sheet {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: min(calc(100% - 24px), 518px);
+  max-width: none;
+  min-height: min(138vw, 710px);
+  margin: 0 auto;
+  padding: clamp(88px, 23vw, 128px) clamp(34px, 10.4vw, 58px) clamp(78px, 19vw, 106px);
+  border: 0;
+  background: transparent;
+  filter: drop-shadow(0 1px 1.5px rgb(86 75 57 / 11%));
+}
+.perla-sheet-art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+}
+.perla-sheet-art i { display: block; width: 100%; margin: 0; background: center / 100% 100% no-repeat; }
+.perla-sheet-art i:first-child { flex: none; aspect-ratio: 902 / 298; background-image: url("/images/perla/kartica-vrh.webp"); }
+.perla-sheet-art i:nth-child(2) { flex: 1; margin-block: -1px; background-image: url("/images/perla/kartica-sredina.webp"); }
+.perla-sheet-art i:last-child { flex: none; aspect-ratio: 902 / 269; background-image: url("/images/perla/kartica-dno.webp"); }
+
+.perla-sheet :is(p, h1),
+.perla-invitation .perla-heading {
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+.perla-sheet .perla-welcome {
+  max-width: min(100%, 32ch);
+  color: var(--perla-ink);
+  font: 400 clamp(17px, 4.4vw, 21px)/1.45 var(--perla-serif);
+  white-space: pre-line;
+}
+.perla-sheet .perla-welcome-lines { max-width: min(100%, 36ch); }
+.perla-welcome-lines > span { display: block; text-wrap: balance; }
+.perla-welcome-lines > span:first-child {
+  margin-bottom: 3px;
+  color: var(--perla-wine);
+  font-style: italic;
+}
+.perla-sheet .perla-names {
+  width: 100%;
+  margin-block-start: clamp(18px, 4.7vw, 27px);
+  color: var(--perla-wine);
+  font: var(--perla-script-style, normal) 400 var(--perla-name-size)/1.08 var(--perla-script);
+  text-shadow: var(--perla-letterpress);
+  outline: 0;
+}
+.perla-names > span { display: block; overflow-wrap: anywhere; }
+.perla-names i {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  margin: 1px 0 3px;
+  color: var(--perla-muted);
+  font: italic 400 clamp(16px, 3.9vw, 20px)/1.18 var(--perla-serif);
+  text-shadow: none;
+}
+.perla-names i::before,
+.perla-names i::after { content: ""; width: 16px; height: 1px; background: var(--perla-line); }
+.perla-sheet .perla-date {
+  margin-block-start: clamp(16px, 4.2vw, 23px);
+  color: var(--perla-bronze);
+  font: 400 clamp(18px, 4.5vw, 22px)/1.3 var(--perla-serif);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: .105em;
+}
+.perla-sheet .perla-closing {
+  margin-block-start: clamp(20px, 5.4vw, 30px);
+  color: var(--perla-wine);
+  font: italic 400 clamp(19px, 4.7vw, 23px)/1.32 var(--perla-serif);
+}
+.perla-sheet .perla-signature {
+  max-width: min(100%, 23ch);
+  margin-block-start: 8px;
+  color: var(--perla-muted);
+  font: 400 clamp(16px, 3.9vw, 18px)/1.36 var(--perla-serif);
+  white-space: pre-line;
+}
+.perla-below { width: min(calc(100% - 32px), 464px); margin: 0 auto; }
+.perla-below > section { margin-inline: auto; }
+.perla-invitation .perla-heading {
+  color: var(--perla-wine);
+  font: var(--perla-script-style, normal) 400 var(--perla-heading-size)/1.18 var(--perla-script);
+  text-shadow: var(--perla-letterpress);
+}
+
+/* Raspored: svaki naziv lokacije ostaje deo iste mape kao i adresa. */
+.perla-program { padding: clamp(34px, 8.4vw, 54px) 0 clamp(27px, 6.5vw, 42px); }
+.perla-program .perla-events {
+  width: min(100%, 21rem);
+  margin: clamp(19px, 5.8vw, 34px) auto 0;
+  padding: 0;
+  list-style: none;
+}
+.perla-events .perla-event {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  list-style: none;
+}
+.perla-event + .perla-event { margin-top: clamp(12px, 3.3vw, 18px); }
+.perla-event + .perla-event::before {
+  content: "";
+  width: 46px;
+  height: 1px;
+  margin-bottom: clamp(10px, 2.8vw, 16px);
+  background: linear-gradient(90deg, transparent, var(--perla-line) 32% 68%, transparent);
+}
+.perla-event .perla-picto {
+  display: block;
+  width: 43px;
+  height: 37px;
+  object-fit: contain;
+  opacity: .84;
+}
+.perla-event > div { min-width: 0; max-width: 100%; }
+.perla-event .perla-time {
+  margin: 0 0 3px;
+  color: var(--perla-bronze);
+  font: 400 clamp(19px, 4.7vw, 23px)/1.22 var(--perla-serif);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: .055em;
+}
+.perla-event h3 {
+  margin: 0;
+  color: var(--perla-wine);
+  font: 400 clamp(25px, 6.5vw, 32px)/1.15 var(--perla-serif);
+  text-transform: none;
+  letter-spacing: 0;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.perla-event .perla-place {
+  max-width: 30ch;
+  margin: 5px auto 0;
+  color: var(--perla-muted);
+  font: 400 clamp(16px, 4vw, 18px)/1.3 var(--perla-serif);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.perla-event a.perla-place {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 2px;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 3px 5px;
+  text-decoration: none;
+}
+.perla-place .perla-venue {
+  color: var(--perla-wine);
+  text-decoration: underline;
+  text-decoration-color: var(--perla-line);
+  text-underline-offset: .21em;
+  text-decoration-thickness: 1px;
+}
+.perla-venue svg {
+  width: .55em;
+  height: .55em;
+  margin-inline-start: .25em;
+  vertical-align: .16em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+}
+.perla-place .perla-address { max-width: 32ch; font-size: .95em; }
+.perla-place:is(:hover, :focus-visible) .perla-venue { text-decoration-color: currentColor; }
+
+.perla-dress { border-top: 1px solid var(--perla-line); padding: clamp(32px, 8.5vw, 49px) 0; }
+.perla-colors { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+.perla-colors i { width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--perla-line); }
+.perla-invitation .perla-text-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--perla-wine);
+  text-transform: none;
+  text-decoration: underline;
+  text-underline-offset: .23em;
+  text-decoration-thickness: 1px;
+  font: italic 400 18px/1.25 var(--perla-serif);
+  cursor: pointer;
+}
+
+/* Odbrojavanje i završni monogram */
+.perla-invitation .perla-countdown {
+  width: min(100%, 348px);
+  margin-inline: auto;
+  padding: clamp(22px, 5.4vw, 33px) 0 12px;
+  border: 0;
+}
+.perla-clock {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: min(100%, 286px);
+  margin: 17px auto 8px;
+  padding: 10px 0 11px;
+  border-block: 1px solid rgb(157 134 105 / 33%);
+}
+.perla-clock > span { position: relative; display: grid; align-content: start; gap: 2px; }
+.perla-clock > span + span::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 17%;
+  height: 66%;
+  width: 1px;
+  background: var(--perla-line);
+}
+.perla-clock b {
+  color: var(--perla-ink);
+  font: 400 clamp(26px, 7vw, 34px)/1.1 var(--perla-serif);
+  font-variant-numeric: lining-nums tabular-nums;
+  text-shadow: var(--perla-letterpress);
+}
+.perla-clock small {
+  color: var(--perla-muted);
+  font: 400 14px/1.2 var(--perla-serif);
+  letter-spacing: .035em;
+}
+.perla-invitation .perla-calendar {
+  gap: 7px;
+  color: var(--perla-bronze);
+  text-decoration: none;
+  margin-block-start: 4px;
+}
+.perla-calendar svg { flex: none; width: 17px; height: 17px; }
+.perla-calendar span { text-decoration: underline; text-decoration-color: var(--perla-line); text-underline-offset: .23em; }
+.perla-calendar:is(:hover, :focus-visible) span { text-decoration-color: currentColor; }
+
+.perla-finale {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  margin: 0 auto;
+  padding: clamp(13px, 4vw, 23px) 0 0;
+}
+.perla-finale-greeting {
+  max-width: 100%;
+  margin: 0;
+  color: var(--perla-wine);
+  font: var(--perla-script-style, normal) 400 var(--perla-farewell-size)/1.24 var(--perla-script);
+  text-shadow: var(--perla-letterpress);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.perla-finale-emblem {
+  position: relative;
+  width: clamp(118px, 33vw, 154px);
+  aspect-ratio: 263 / 320;
+  pointer-events: none;
+}
+.perla-finale-ornament,
+.perla-finale-emblem > .perla-letters {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+@media (orientation: landscape) and (max-height: 510px) {
+  .perla-film { --perla-cue-space: 45px; }
+  .perla-film-art { width: min(55vw, 56vh); width: min(55vw, 56dvh); }
+  .perla-invitation .perla-next { min-height: 44px; gap: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .perla-invitation .perla-next, .perla-next > svg { animation: none; }
+  .perla-film-type :is(.perla-letter-a, .perla-letter-b) { transition: none; }
+}
+
+/* ============================================================
+   PERLA — elegantniji raspored venčanja / engraved program
+   Dodaj na KRAJ newcard.css
+   ============================================================ */
+
+.perla-program {
+  padding: clamp(38px, 9.5vw, 60px) 0 clamp(30px, 7.6vw, 48px);
+}
+
+.perla-program .perla-heading {
+  margin-bottom: clamp(4px, 1.4vw, 10px);
+}
+
+.perla-program .perla-events {
+  width: min(100%, 23.5rem);
+  margin: clamp(22px, 6.2vw, 36px) auto 0;
+}
+
+.perla-events .perla-event {
+  gap: 9px;
+  padding: 0;
+}
+
+/* uklanja stare crtice/separatore */
+.perla-event + .perla-event {
+  margin-top: clamp(22px, 5.6vw, 34px);
+}
+
+.perla-event + .perla-event::before {
+  display: none;
+}
+
+/* mali biserni detalj između stavki */
+.perla-event:not(:last-child)::after {
+  content: "";
+  width: 12px;
+  height: 12px;
+  margin-top: clamp(10px, 2.8vw, 15px);
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255,255,255,.96) 0 22%, rgba(247,241,232,.95) 36%, rgba(219,208,191,.9) 62%, rgba(191,176,154,.68) 78%, rgba(191,176,154,0) 81%);
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.95),
+    inset 0 -1px 1px rgba(163,146,121,.20),
+    0 0 0 1px rgba(189,176,157,.16);
+  opacity: .84;
+}
+
+/* veće i reljefnije ikonice */
+.perla-event .perla-picto {
+  display: block;
+  width: 62px;
+  height: 54px;
+  padding: 8px 9px;
+  object-fit: contain;
+  border-radius: 999px;
+  background:
+    radial-gradient(ellipse at 50% 38%, rgba(255,255,255,.96) 0%, rgba(249,244,236,.92) 45%, rgba(232,223,209,.72) 72%, rgba(223,212,196,.18) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.92),
+    inset 0 -1px 0 rgba(174,158,135,.18),
+    0 0 0 1px rgba(198,187,169,.18);
+  filter:
+    grayscale(1)
+    sepia(.32)
+    saturate(.58)
+    brightness(.76)
+    contrast(1.02)
+    drop-shadow(0 1px 0 rgba(255,255,255,.88))
+    drop-shadow(0 -.5px 0 rgba(143,127,101,.20));
+  opacity: .92;
+}
+
+.perla-event .perla-time {
+  margin: 2px 0 1px;
+  color: var(--perla-bronze);
+  font: italic 400 clamp(21px, 5vw, 25px)/1.18 var(--perla-serif);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: .06em;
+  text-shadow: var(--perla-letterpress);
+}
+
+.perla-event h3 {
+  margin: 0;
+  color: var(--perla-wine);
+  font: italic 400 clamp(28px, 7vw, 35px)/1.12 var(--perla-serif);
+  letter-spacing: -.01em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  text-shadow: var(--perla-letterpress);
+}
+
+.perla-event .perla-place {
+  max-width: 29ch;
+  margin: 7px auto 0;
+  color: var(--perla-muted);
+  font: 400 clamp(16px, 4.1vw, 18px)/1.42 var(--perla-serif);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.perla-event a.perla-place {
+  gap: 3px;
+  min-height: 0;
+  padding: 1px 3px;
+}
+
+/* nežniji venue red bez male strelice */
+.perla-place .perla-venue {
+  color: var(--perla-bronze);
+  font-style: italic;
+  text-decoration: none;
+  text-shadow: var(--perla-letterpress);
+}
+
+.perla-venue svg {
+  display: none;
+}
+
+.perla-place .perla-address {
+  display: block;
+  max-width: 31ch;
+  font-size: .98em;
+  line-height: 1.38;
+}
+
+.perla-place:is(:hover, :focus-visible) .perla-venue {
+  text-decoration: underline;
+  text-decoration-color: rgba(163, 142, 114, .55);
+  text-underline-offset: .18em;
+  text-decoration-thickness: 1px;
+}
+
+@media (max-width: 390px) {
+  .perla-program .perla-events {
+    width: min(100%, 21.75rem);
+  }
+
+  .perla-event .perla-picto {
+    width: 58px;
+    height: 50px;
+  }
+
+  .perla-event h3 {
+    font-size: clamp(26px, 6.6vw, 31px);
+  }
+}
+
+.perla-invitation .perla-program .perla-event .perla-picto {
+  display: block;
+  width: clamp(62px, 16vw, 78px);
+  height: clamp(54px, 14vw, 68px);
+  max-width: none;
+  padding: 0;
+  object-fit: contain;
+
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  opacity: 1;
+
+  filter:
+    brightness(0)
+    saturate(100%)
+    invert(70%)
+    sepia(14%)
+    saturate(430%)
+    hue-rotate(356deg)
+    brightness(99%)
+    contrast(88%)
+    drop-shadow(0 -.65px .35px rgb(119 100 78 / 45%))
+    drop-shadow(0 1px .35px rgb(255 253 244 / 95%));
+}
+
+.perla-invitation .perla-program .perla-event .perla-picto {
+  filter:
+    brightness(0)
+    saturate(100%)
+    invert(70%)
+    sepia(14%)
+    saturate(430%)
+    hue-rotate(356deg)
+    brightness(88%)
+    contrast(88%)
+    drop-shadow(0 -.65px .35px rgb(119 100 78 / 45%))
+    drop-shadow(0 1px .35px rgb(255 253 244 / 95%));
+}
+
+/* ============================================================
+   PERLA — PREMIUM ENGRAVED INVITATION
+   ============================================================ */
+
+/* Glavna kartica */
+
+.perla-invitation .perla-sheet {
+  filter: drop-shadow(0 2px 2px rgb(86 75 57 / 9%));
+}
+
+/* Uvodni tekst */
+
+.perla-invitation .perla-sheet .perla-welcome {
+  line-height: 1.55;
+  color: #594b40;
+}
+
+.perla-invitation .perla-welcome-lines > span:first-child {
+  font-style: italic;
+  color: #806c58;
+  margin-bottom: 7px;
+}
+
+/* Imena — elegantna gravura */
+
+.perla-invitation .perla-sheet .perla-names {
+  margin-top: 25px;
+  color: #79604f;
+  line-height: 1.1;
+
+  text-shadow:
+    -.45px -.65px 0 #594437,
+    .65px .85px 0 #fffdf5,
+    1px 1.3px 1px rgb(255 253 245 / 65%);
+}
+
+/* Sa — bez dekorativnih crtica */
+
+.perla-invitation .perla-names i {
+  font-family: var(--perla-script);
+  font-style: var(--perla-script-style, normal);
+  font-size: 29px;
+  color: #93816a;
+  margin: 3px 0 5px;
+  text-shadow: 0 1px 0 #fffdf5;
+}
+
+.perla-invitation .perla-names i::before,
+.perla-invitation .perla-names i::after {
+  content: none;
+  display: none;
+}
+
+/* Ugravirani datum */
+
+.perla-invitation .perla-sheet .perla-date {
+  margin-top: 25px;
+
+  font-size: clamp(22px, 5.5vw, 28px);
+  font-weight: 500;
+  letter-spacing: .12em;
+  color: #9f8e76;
+
+  text-shadow:
+    -.65px -.85px 0 #7e6d55,
+    .8px 1px 0 #fffdf4,
+    1.2px 1.6px 1px rgb(255 253 245 / 80%);
+}
+
+/* Mali biser ispod datuma */
+
+.perla-invitation .perla-sheet .perla-date::after {
+  content: "";
+  display: block;
+  width: 10px;
+  height: 10px;
+  margin: 19px auto 0;
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle at 32% 28%,
+    #fffdf8 0%,
+    #f4ede0 35%,
+    #d8cbb5 72%,
+    #c3b297 100%
+  );
+
+  box-shadow:
+    inset 0 1px 1px rgb(255 255 255 / 90%),
+    0 1px 2px rgb(125 106 82 / 20%);
+}
+
+/* Radujemo se vašem dolasku */
+
+.perla-invitation .perla-sheet .perla-closing {
+  margin-top: 19px;
+  color: #79604f;
+
+  font: var(--perla-script-style, normal)
+    400 clamp(28px, 7.2vw, 39px)/1.15
+    var(--perla-script);
+
+  text-shadow:
+    0 1px 0 #fffdf5,
+    -.3px -.4px 0 rgb(112 90 70 / 25%);
+}
+
+/* Potpis porodice */
+
+.perla-invitation .perla-sheet .perla-signature {
+  margin-top: 12px;
+  color: #766555;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+/* Suptilno prelamanje svetlosti preko okvira */
+
+.perla-invitation .perla-sheet-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background: linear-gradient(
+    125deg,
+    transparent 30%,
+    rgb(255 253 244 / 8%) 43%,
+    rgb(255 253 244 / 35%) 50%,
+    rgb(255 253 244 / 8%) 57%,
+    transparent 70%
+  );
+
+  background-size: 280% 100%;
+  background-repeat: no-repeat;
+
+  /* Svetlost ostaje uz spoljne ivice kartice */
+
+  -webkit-mask-image: radial-gradient(
+    ellipse at center,
+    transparent 49%,
+    #000 85%
+  );
+
+  mask-image: radial-gradient(
+    ellipse at center,
+    transparent 49%,
+    #000 85%
+  );
+
+  animation: perla-frame-light 12s ease-in-out infinite;
+}
+
+@keyframes perla-frame-light {
+  0%, 15% {
+    background-position: 150% 50%;
+    opacity: 0;
+  }
+
+  35%, 60% {
+    opacity: .8;
+  }
+
+  85%, 100% {
+    background-position: -100% 50%;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .perla-invitation .perla-sheet-art::after {
+    animation: none;
+    display: none;
+  }
+}
+
+/* ============================================================
+   PERLA — SCROLL REVEAL / OŽIVLJAVANJE PAPIRA
+   Dodati na SAM KRAJ trenutnog newcard.css.
+   Ne menja postojeće boje, fontove, dimenzije ni teksture.
+   ============================================================ */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Sadržaj se ne skriva dok JS ne registruje konkretan element. */
+  .perla-invitation .perla-content [data-perla-reveal="pending"]:not([data-perla-reveal-kind="soft"]):not([data-perla-reveal-kind="reply-frame"]) {
+    opacity: 0;
+  }
+
+  .perla-invitation .perla-content [data-perla-reveal="shown"] {
+    --perla-reveal-delay: 0ms;
+    --perla-reveal-duration: 850ms;
+    animation: perla-scroll-ink var(--perla-reveal-duration) cubic-bezier(.2,.7,.25,1) var(--perla-reveal-delay) backwards;
+  }
+
+  /* Kartica: gornji ornament, bočne ivice, donji ornament. */
+  .perla-invitation .perla-content [data-perla-reveal="shown"][data-perla-reveal-kind="frame"] {
+    --perla-reveal-duration: 1250ms;
+    animation-name: perla-scroll-frame;
+  }
+  .perla-invitation .perla-sheet-art > i:nth-child(2)[data-perla-reveal="shown"] {
+    --perla-reveal-duration: 1450ms;
+  }
+
+  /* Tekst: red po red, kao da se otkriva na papiru. */
+  .perla-invitation .perla-welcome-lines > span:nth-child(2)[data-perla-reveal="shown"] { --perla-reveal-delay: 100ms; }
+  .perla-invitation .perla-welcome-lines > span:nth-child(3)[data-perla-reveal="shown"] { --perla-reveal-delay: 200ms; }
+  .perla-invitation .perla-welcome-lines > span:nth-child(4)[data-perla-reveal="shown"] { --perla-reveal-delay: 300ms; }
+
+  /* Imena i kaligrafski naslovi: otkrivanje sleva nadesno. */
+  .perla-invitation .perla-content [data-perla-reveal="shown"][data-perla-reveal-kind="name"] {
+    --perla-reveal-duration: 1250ms;
+    animation-name: perla-scroll-calligraphy;
+  }
+  .perla-invitation .perla-names > span:nth-child(2)[data-perla-reveal="shown"] { --perla-reveal-delay: 170ms; }
+  .perla-invitation .perla-content [data-perla-reveal="shown"][data-perla-reveal-kind="title"] {
+    --perla-reveal-duration: 950ms;
+    animation-name: perla-scroll-calligraphy;
+  }
+
+  /* Datum, ikonice, biser: postepeno nastaje utisnuti reljef. */
+  .perla-invitation .perla-content [data-perla-reveal="shown"][data-perla-reveal-kind="engrave"] {
+    --perla-reveal-duration: 1050ms;
+    animation-name: perla-scroll-relief;
+  }
+  .perla-invitation .perla-event .perla-time[data-perla-reveal="shown"] { --perla-reveal-delay: 85ms; }
+  .perla-invitation .perla-event h3[data-perla-reveal="shown"] { --perla-reveal-delay: 150ms; }
+  .perla-invitation .perla-event a.perla-place[data-perla-reveal="shown"] { --perla-reveal-delay: 220ms; }
+
+  /* Interaktivni elementi ostaju vidljivi i upotrebljivi pre animacije. */
+  .perla-invitation .perla-content [data-perla-reveal="shown"][data-perla-reveal-kind="soft"] {
+    --perla-reveal-duration: 650ms;
+    animation-name: perla-scroll-soft;
+  }
+
+  /* RSVP: odvojeno se pojavljuje reljefni okvir, bez skrivanja forme. */
+  .perla-invitation .perla-content [data-perla-reveal="shown"][data-perla-reveal-kind="reply-frame"] {
+    animation: none;
+  }
+  .perla-invitation .perla-reply-frame[data-perla-reveal="pending"]::before { opacity: 0; }
+  .perla-invitation .perla-reply-frame[data-perla-reveal="shown"]::before {
+    animation: perla-scroll-frame 1250ms cubic-bezier(.2,.7,.25,1) backwards;
+  }
+
+  /* Brojevi: jedan po jedan, bez ponovne animacije pri promeni sekundi. */
+  .perla-invitation .perla-content [data-perla-reveal="shown"][data-perla-reveal-kind="clock"] { animation: none; }
+  .perla-invitation .perla-clock[data-perla-reveal="shown"] > span {
+    animation: perla-scroll-relief 1050ms cubic-bezier(.2,.7,.25,1) backwards;
+  }
+  .perla-invitation .perla-clock[data-perla-reveal="shown"] > span:nth-child(2) { animation-delay: 110ms; }
+  .perla-invitation .perla-clock[data-perla-reveal="shown"] > span:nth-child(3) { animation-delay: 220ms; }
+  .perla-invitation .perla-clock[data-perla-reveal="shown"] > span:nth-child(4) { animation-delay: 330ms; }
+
+  /* Završetak: ornament se otkriva, a slova monograma nastaju za njim. */
+  .perla-invitation .perla-content [data-perla-reveal="shown"][data-perla-reveal-kind="emblem"] { animation: none; }
+  .perla-invitation .perla-finale-emblem[data-perla-reveal="shown"] > .perla-finale-ornament {
+    animation: perla-scroll-relief 1350ms cubic-bezier(.2,.7,.25,1) backwards;
+  }
+  .perla-invitation .perla-finale-emblem[data-perla-reveal="shown"] > .perla-letters {
+    animation: perla-scroll-calligraphy 1100ms cubic-bezier(.2,.7,.25,1) 400ms backwards;
+  }
+
+  /* Ako gost pređe na polje tastaturom, animacija ga ne ometa. */
+  .perla-invitation .perla-content [data-perla-reveal-kind="soft"]:focus-within {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+@keyframes perla-scroll-ink {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes perla-scroll-calligraphy {
+  from { opacity: 0; clip-path: inset(-18% 100% -18% -15%); }
+  30%  { opacity: 1; }
+  to   { opacity: 1; clip-path: inset(-18% -15% -18% -15%); }
+}
+@keyframes perla-scroll-frame {
+  from { opacity: 0; clip-path: inset(0 -3% 100% -3%); }
+  30%  { opacity: 1; }
+  to   { opacity: 1; clip-path: inset(-3% -3% -3% -3%); }
+}
+@keyframes perla-scroll-relief {
+  from { opacity: 0; transform: translateY(6px) scale(.94); }
+  45%  { opacity: .8; }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes perla-scroll-soft {
+  from { opacity: .72; }
+  to   { opacity: 1; }
+}
+
+/* Bez skrivenog sadržaja i bez dodatnog kretanja za reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  .perla-invitation .perla-content [data-perla-reveal] { opacity: 1; }
+}
+
+/* ============================================================
+   PERLA — SCROLL REVEAL / OŽIVLJAVANJE PAPIRA
+   Dodati na SAM KRAJ trenutnog newcard.css.
+   Ne menja postojeće boje, fontove, dimenzije ni teksture.
+   ============================================================ */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Sadržaj se ne skriva dok JS ne registruje konkretan element. */
+  .perla-invitation .perla-content [data-perla-reveal="pending"]:not([data-perla-reveal-kind="soft"]):not([data-perla-reveal-kind="reply-frame"]) {
+    opacity: 0;
+  }
+
+  .perla-invitation .perla-content [data-perla-reveal="shown"] {
+    --perla-reveal-delay: 0ms;
+    --perla-reveal-duration: 850ms;
+    animation: perla-scroll-ink var(--perla-reveal-duration) cubic-bezier(.2,.7,.25,1) var(--perla-reveal-delay) backwards;
+  }
+
+  /* Cela glavna kartica: okvir, tekst i imena dele jednu animaciju.
+     Bez klipovanja, maskiranja ili odvojenih animacija delova okvira. */
+  .perla-invitation .perla-content .perla-sheet[data-perla-reveal="shown"][data-perla-reveal-kind="sheet"] {
+    animation: perla-scroll-sheet 1250ms cubic-bezier(.22,.61,.36,1) backwards;
+  }
+
+  .perla-invitation .perla-content [data-perla-reveal="shown"][data-perla-reveal-kind="title"] {
+    --perla-reveal-duration: 950ms;
+    animation-name: perla-scroll-calligraphy;
+  }
+
+  /* Datum, ikonice, biser: postepeno nastaje utisnuti reljef. */
+  .perla-invitation .perla-content [data-perla-reveal="shown"][data-perla-reveal-kind="engrave"] {
+    --perla-reveal-duration: 1050ms;
+    animation-name: perla-scroll-relief;
+  }
+  .perla-invitation .perla-event .perla-time[data-perla-reveal="shown"] { --perla-reveal-delay: 85ms; }
+  .perla-invitation .perla-event h3[data-perla-reveal="shown"] { --perla-reveal-delay: 150ms; }
+  .perla-invitation .perla-event a.perla-place[data-perla-reveal="shown"] { --perla-reveal-delay: 220ms; }
+
+  /* Interaktivni elementi ostaju vidljivi i upotrebljivi pre animacije. */
+  .perla-invitation .perla-content [data-perla-reveal="shown"][data-perla-reveal-kind="soft"] {
+    --perla-reveal-duration: 650ms;
+    animation-name: perla-scroll-soft;
+  }
+
+  /* RSVP: odvojeno se pojavljuje reljefni okvir, bez skrivanja forme. */
+  .perla-invitation .perla-content [data-perla-reveal="shown"][data-perla-reveal-kind="reply-frame"] {
+    animation: none;
+  }
+  .perla-invitation .perla-reply-frame[data-perla-reveal="pending"]::before { opacity: 0; }
+  .perla-invitation .perla-reply-frame[data-perla-reveal="shown"]::before {
+    animation: perla-scroll-frame 1250ms cubic-bezier(.2,.7,.25,1) backwards;
+  }
+
+  /* Brojevi: jedan po jedan, bez ponovne animacije pri promeni sekundi. */
+  .perla-invitation .perla-content [data-perla-reveal="shown"][data-perla-reveal-kind="clock"] { animation: none; }
+  .perla-invitation .perla-clock[data-perla-reveal="shown"] > span {
+    animation: perla-scroll-relief 1050ms cubic-bezier(.2,.7,.25,1) backwards;
+  }
+  .perla-invitation .perla-clock[data-perla-reveal="shown"] > span:nth-child(2) { animation-delay: 110ms; }
+  .perla-invitation .perla-clock[data-perla-reveal="shown"] > span:nth-child(3) { animation-delay: 220ms; }
+  .perla-invitation .perla-clock[data-perla-reveal="shown"] > span:nth-child(4) { animation-delay: 330ms; }
+
+  /* Završetak: ornament se otkriva, a slova monograma nastaju za njim. */
+  .perla-invitation .perla-content [data-perla-reveal="shown"][data-perla-reveal-kind="emblem"] { animation: none; }
+  .perla-invitation .perla-finale-emblem[data-perla-reveal="shown"] > .perla-finale-ornament {
+    animation: perla-scroll-relief 1350ms cubic-bezier(.2,.7,.25,1) backwards;
+  }
+  .perla-invitation .perla-finale-emblem[data-perla-reveal="shown"] > .perla-letters {
+    animation: perla-scroll-calligraphy 1100ms cubic-bezier(.2,.7,.25,1) 400ms backwards;
+  }
+
+  /* Ako gost pređe na polje tastaturom, animacija ga ne ometa. */
+  .perla-invitation .perla-content [data-perla-reveal-kind="soft"]:focus-within {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* Nežno pojavljivanje jedne kompletne kartice, bez oštrih rezova. */
+@keyframes perla-scroll-sheet {
+  0%   { opacity: 0; translate: 0 8px; }
+  45%  { opacity: .70; }
+  100% { opacity: 1; translate: 0 0; }
+}
+@keyframes perla-scroll-ink {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes perla-scroll-calligraphy {
+  from { opacity: 0; clip-path: inset(-18% 100% -18% -15%); }
+  30%  { opacity: 1; }
+  to   { opacity: 1; clip-path: inset(-18% -15% -18% -15%); }
+}
+@keyframes perla-scroll-frame {
+  from { opacity: 0; clip-path: inset(0 -3% 100% -3%); }
+  30%  { opacity: 1; }
+  to   { opacity: 1; clip-path: inset(-3% -3% -3% -3%); }
+}
+@keyframes perla-scroll-relief {
+  from { opacity: 0; transform: translateY(6px) scale(.94); }
+  45%  { opacity: .8; }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes perla-scroll-soft {
+  from { opacity: .72; }
+  to   { opacity: 1; }
+}
+
+/* Bez skrivenog sadržaja i bez dodatnog kretanja za reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  .perla-invitation .perla-content [data-perla-reveal] { opacity: 1; }
+}
+
+/* PERLA — sporije i nežnije nastajanje glavne kartice */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  .perla-invitation .perla-content
+  .perla-sheet[data-perla-reveal="shown"][data-perla-reveal-kind="sheet"] {
+    animation: perla-scroll-sheet 2600ms
+      cubic-bezier(.42, 0, .25, 1) backwards;
+  }
+
+}
+
+@keyframes perla-scroll-sheet {
+
+  0% {
+    opacity: 0;
+    translate: 0 12px;
+  }
+
+  25% {
+    opacity: .15;
+  }
+
+  50% {
+    opacity: .45;
+  }
+
+  75% {
+    opacity: .82;
+  }
+
+  100% {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+}
+
+/* ============================================================
+   PERLA — "Listaj dalje" bez crtica, ugravirano
+   ============================================================ */
+
+.perla-cue-label::before,
+.perla-cue-label::after {
+  content: none;
+  display: none;
+}
+
+.perla-invitation .perla-next {
+  gap: 2px;
+  color: #9f8e76;
+  text-shadow: none;
+}
+
+.perla .perla-cue-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  color: #9f8e76;
+
+  font-family: var(--perla-script);
+  font-style: var(--perla-script-style, normal);
+  font-weight: 400;
+  font-size: clamp(26px, 6.2vw, 34px);
+  line-height: 1.1;
+  letter-spacing: 0;
+
+  text-shadow:
+    -0.65px -0.85px 0 #7e6d55,
+    0.8px 1px 0 #fffdf4,
+    1.2px 1.6px 1px rgba(255, 253, 245, .78);
+}
+
+.perla-next > svg {
+  width: 20px;
+  height: 15px;
+  margin-top: -2px;
+  stroke: #9f8e76;
+  stroke-width: 1.15;
+  filter:
+    drop-shadow(-0.45px -0.45px 0 #7e6d55)
+    drop-shadow(0.8px 0.9px 0 rgba(255, 253, 244, .95));
+  animation: perla-cue-down 2.8s .8s ease-in-out infinite;
+}
+
+@keyframes perla-cue-down {
+  0%, 100% { transform: translateY(0); opacity: .92; }
+  50% { transform: translateY(3px); opacity: 1; }
+}
+
+/* ============================================================
+   PERLA — SLOW LUXURY SCROLL ANIMATIONS
+   Sporije i nežnije nastajanje svih elemenata
+   ============================================================ */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* Svi obični tekstualni elementi */
+
+  .perla-invitation .perla-content
+  [data-perla-reveal="shown"] {
+    --perla-reveal-duration: 1800ms;
+    animation-timing-function:
+      cubic-bezier(.42, 0, .25, 1);
+  }
+
+  /* Glavna kartica — zadržavamo prethodnu brzinu */
+
+  .perla-invitation .perla-content
+  .perla-sheet[data-perla-reveal="shown"]
+  [data-perla-reveal-kind="sheet"] {
+    --perla-reveal-duration: 2600ms;
+  }
+
+  .perla-invitation .perla-content
+  .perla-sheet[data-perla-reveal="shown"][data-perla-reveal-kind="sheet"] {
+    animation: perla-scroll-sheet 2600ms
+      cubic-bezier(.42, 0, .25, 1) backwards;
+  }
+
+  /* Kaligrafski naslovi */
+
+  .perla-invitation .perla-content
+  [data-perla-reveal="shown"][data-perla-reveal-kind="title"] {
+    --perla-reveal-duration: 2200ms;
+  }
+
+  /* Ugravirane ikonice, datumi i biseri */
+
+  .perla-invitation .perla-content
+  [data-perla-reveal="shown"][data-perla-reveal-kind="engrave"] {
+    --perla-reveal-duration: 2400ms;
+  }
+
+  /* Raspored venčanja — postepeno nastajanje */
+
+  .perla-invitation .perla-event
+  .perla-time[data-perla-reveal="shown"] {
+    --perla-reveal-delay: 180ms;
+  }
+
+  .perla-invitation .perla-event
+  h3[data-perla-reveal="shown"] {
+    --perla-reveal-delay: 350ms;
+  }
+
+  .perla-invitation .perla-event
+  a.perla-place[data-perla-reveal="shown"] {
+    --perla-reveal-delay: 500ms;
+  }
+
+  /* RSVP — nežno pojavljivanje interaktivnih elemenata */
+
+  .perla-invitation .perla-content
+  [data-perla-reveal="shown"][data-perla-reveal-kind="soft"] {
+    --perla-reveal-duration: 1500ms;
+  }
+
+  /* RSVP okvir */
+
+  .perla-invitation
+  .perla-reply-frame[data-perla-reveal="shown"]::before {
+    animation: perla-scroll-frame 2600ms
+      cubic-bezier(.42, 0, .25, 1) backwards;
+  }
+
+  /* Odbrojavanje — svaki broj nastaje zasebno */
+
+  .perla-invitation
+  .perla-clock[data-perla-reveal="shown"] > span {
+    animation: perla-scroll-relief 2200ms
+      cubic-bezier(.42, 0, .25, 1) backwards;
+  }
+
+  .perla-invitation
+  .perla-clock[data-perla-reveal="shown"] > span:nth-child(2) {
+    animation-delay: 180ms;
+  }
+
+  .perla-invitation
+  .perla-clock[data-perla-reveal="shown"] > span:nth-child(3) {
+    animation-delay: 360ms;
+  }
+
+  .perla-invitation
+  .perla-clock[data-perla-reveal="shown"] > span:nth-child(4) {
+    animation-delay: 540ms;
+  }
+
+  /* Završni reljefni ornament */
+
+  .perla-invitation
+  .perla-finale-emblem[data-perla-reveal="shown"]
+  > .perla-finale-ornament {
+    animation: perla-scroll-relief 2800ms
+      cubic-bezier(.42, 0, .25, 1) backwards;
+  }
+
+  /* Završni monogram */
+
+  .perla-invitation
+  .perla-finale-emblem[data-perla-reveal="shown"]
+  > .perla-letters {
+    animation: perla-scroll-calligraphy 2600ms
+      cubic-bezier(.42, 0, .25, 1)
+      700ms backwards;
+  }
+}
+
+
+/* ============================================================
+   MEKŠE ANIMACIJE
+   ============================================================ */
+
+/* Tekst polako izranja iz papira */
+
+@keyframes perla-scroll-ink {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  40% {
+    opacity: .3;
+  }
+
+  75% {
+    opacity: .8;
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Kaligrafski tekst — postepeno otkrivanje */
+
+@keyframes perla-scroll-calligraphy {
+  0% {
+    opacity: 0;
+    clip-path: inset(-18% 100% -18% -15%);
+  }
+
+  35% {
+    opacity: .6;
+  }
+
+  100% {
+    opacity: 1;
+    clip-path: inset(-18% -15% -18% -15%);
+  }
+}
+
+/* Gravura postepeno postaje izraženija */
+
+@keyframes perla-scroll-relief {
+  0% {
+    opacity: 0;
+    transform: translateY(5px) scale(.98);
+  }
+
+  35% {
+    opacity: .2;
+  }
+
+  70% {
+    opacity: .7;
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Okvir se pojavljuje kao celina, bez isecanja */
+
+@keyframes perla-scroll-frame {
+  0% {
+    opacity: 0;
+  }
+
+  35% {
+    opacity: .2;
+  }
+
+  75% {
+    opacity: .75;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Nežno pojavljivanje polja forme */
+
+@keyframes perla-scroll-soft {
+  from {
+    opacity: .72;
+  }
+
+  to {
+    opacity: 1;
+  }
+}

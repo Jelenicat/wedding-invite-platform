@@ -107,7 +107,8 @@ import AdriaticaIntro from "../components/AdriaticaIntro.jsx";
 import AdriaticaInvitationCard from "../components/AdriaticaInvitationCard.jsx";
 import AureaIntro from "../components/AureaIntro";
 import AureaInvitationCard from "../components/AureaInvitationCard";
-
+import PerlaIntro from "../components/PerlaIntro";
+import PerlaInvitationCard from "../components/PerlaInvitationCard";
 
 import SaveTheDatePetals from "../components/SaveTheDatePetals";
 import SaveTheDateEnvelope from "../components/SaveTheDateEnvelope";
@@ -510,6 +511,11 @@ const TEMPLATE_COMPONENTS = {
   Intro: BirthdayLionKingIntro,
   Invitation: BirthdayLionKingInvitationCard,
 },
+
+ "perla-reljef": {
+    Intro: PerlaIntro,
+    Invitation: PerlaInvitationCard,
+  },
 
 };
 

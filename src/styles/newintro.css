@@ -6255,3 +6255,43 @@ html:has(.bb.bb-card) {
 @media (prefers-reduced-motion: reduce) {
   .jb *, .jb *::before, .jb *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; transition-delay: 0ms !important; }
 }
+
+/* PERLA · koverta */
+
+.perla-intro { position:fixed; inset:0; z-index:20; width:100%; height:100vh; height:100dvh; overflow:hidden; background:#e8e4db; }
+.perla-intro .perla-open { position:absolute; inset:0; display:block; width:100%; height:100%; margin:0; padding:0; border:0; border-radius:0; box-shadow:none; background:transparent; color:var(--perla-ink); cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.perla-intro .perla-open:disabled { opacity:1; cursor:default; }
+.perla-intro .perla-open:focus-visible { outline-offset:-8px; }
+.perla-folds,.perla-flap-shadow,.perla-flap,.perla-hinge,.perla-seams { position:absolute; inset:0; display:block; pointer-events:none; }
+.perla-folds { perspective:1400px; overflow:hidden; background-color:#e9e5db; background-image:linear-gradient(116deg,rgba(102,84,61,.085),transparent 34%,rgba(255,254,246,.08) 74%,rgba(108,93,74,.12)),var(--perla-paper); background-size:100% 100%,197px 152px; }
+.perla-seams { width:100%; height:100%; fill:none; }
+.perla-seams path:first-child { stroke:rgba(128,110,85,.31); stroke-width:1.15; }
+.perla-seams path:last-child { stroke:rgba(255,255,251,.8); stroke-width:1.35; }
+.perla-hinge { inset:0 0 auto; height:71.5%; transform-origin:center top; backface-visibility:hidden; }
+.perla-flap-shadow { filter:drop-shadow(0 1px 1px rgba(94,77,54,.43)) drop-shadow(0 5px 5px rgba(81,66,49,.19)) drop-shadow(0 13px 12px rgba(81,66,49,.10)); }
+.perla-flap { clip-path:polygon(-17% -10%,117% -10%,50.55% 99.8%,50% 100%,49.45% 99.8%); background-color:#ece8df; background-image:linear-gradient(133deg,rgba(255,254,250,.37),rgba(251,247,236,.12) 56%,rgba(138,120,94,.12)),var(--perla-paper); background-size:100% 100%,164px 127px; }
+.perla-emblem { display:block; position:absolute; left:50%; top:45%; transform:translate(-50%,-50%); width:min(67vw,47vh,430px); aspect-ratio:263/320; }
+.perla-emblem > img,.perla .perla-letters { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:fill; }
+.perla .perla-letters { overflow:visible; font-family:var(--perla-script); font-style:var(--perla-script-style,normal); }
+.perla-pearl { display:block; position:absolute; top:98.3%; left:50%; width:clamp(33px,min(11vw,6.7vh),61px); height:auto; transform:translate(-50%,-50%); filter:drop-shadow(0 2px 1.5px rgba(81,66,51,.44)) drop-shadow(0 6px 6px rgba(72,59,42,.19)); }
+.perla-intro .perla-open-label {
+  position: absolute;
+  left: 50%;
+  bottom: max(10%, calc(env(safe-area-inset-bottom) + 8px));
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 32px);
+  min-height: 44px;
+  padding: 4px 8px;
+}
+.perla-languages { position:absolute; z-index:2; inset:max(12px,env(safe-area-inset-top)) 16px auto auto; display:flex; }
+.perla-languages button { padding:8px; min-height:40px; border:0; background:transparent; color:var(--perla-ink); font:16px var(--perla-serif); }
+.perla-languages [aria-pressed="true"] { text-decoration:underline; text-underline-offset:.2em; }
+.perla-intro[data-opening="true"] .perla-hinge { animation:perla-unseal 1.45s cubic-bezier(.53,.02,.34,1) both; }
+.perla-intro[data-opening="true"] .perla-open-label { animation:perla-ink-out .27s ease-in both; }
+.perla-intro[data-opening="true"] .perla-seams { animation:perla-ink-out .6s .7s ease-in both; }
+.perla-warmup { position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; }
+@keyframes perla-unseal { 0%,8% {transform:rotateX(0)} 68% {opacity:1} 100% {opacity:0;transform:rotateX(113deg)} }
+@keyframes perla-ink-out { to {opacity:0} }
+@media (orientation:landscape) and (max-height:510px) { .perla-emblem {width:min(43vh,44vw)} .perla-intro .perla-open-label {bottom:max(2%,env(safe-area-inset-bottom))} }
+@media (prefers-reduced-motion:reduce) { .perla-intro[data-opening="true"] :is(.perla-hinge,.perla-open-label,.perla-seams) {animation:none} }

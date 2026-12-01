@@ -7229,6 +7229,57 @@ musicSrc: "/music/mina-dragan.mp3",
   },
 },
 
+// U demoWedding.js zameni postojeći objekat sa slugom perla-demo. Pri prvom dodavanju ubaci ga u niz demoWedding.
+{
+  slug: "perla-demo",
+  type: "wedding",
+  template: "perla-reljef",
+  script: "latin",
+  brideName: "Teodora",
+  groomName: "Luka",
+  weddingDate: "03.08.2027",
+  weddingTime: "19:00",
+  venue: "Hotel Premier Aqua, Vrdnik",
+  musicSrc: "/music/mina-dragan.mp3",
+  details: {
+    ...createDetails({
+      welcomeText: "Sa posebnim zadovoljstvom pozivamo vas i vašu cenjenu porodicu da zajedno podelimo radost i veselje povodom ženidbe našeg sina",
+      dateISO: "2027-08-03T19:00:00+02:00",
+      venue: "Hotel Premier Aqua, Vrdnik",
+      mapLink: "https://www.google.com/maps/search/?api=1&query=Hotel+Premier+Aqua%2C+Martina+Klasi%C4%87a+16%2C+Vrdnik",
+      events: [
+        {
+          icon: "gathering", label: "Okupljanje svatova", time: "12:00 h",
+          location: "Hotel Leopold I",
+          address: "Petrovaradinska tvrđava, Novi Sad",
+        },
+        {
+          icon: "departure", label: "Polazak svatova", time: "13:30 h",
+          location: "Hotel Leopold I",
+          address: "Petrovaradinska tvrđava, Novi Sad",
+        },
+        {
+          icon: "celebration", label: "Svadbeno veselje", time: "19:00 h",
+          location: "Hotel Premier Aqua",
+          address: "Martina Klasića 16, Vrdnik",
+        },
+      ],
+      rsvpSignature: "Sa poštovanjem, porodica Jovanović",
+      rsvpClosed: false,
+      rsvpOptions: { fasting: false },
+      showCalendarButton: true,
+      calendarDurationHours: 6,
+    }),
+    perla: {
+      groomFirst: true,
+      nameLines: ["Luke sa", "Teodorom"],
+      closing: "Radujemo se vašem dolasku!",
+    },
+  },
+},
+
+
+
 
 // =========================
 // Klijenti
