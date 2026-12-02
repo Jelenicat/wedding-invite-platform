@@ -3,7 +3,10 @@ import MinimalRSVP from "./MinimalRSVP";
 import MinimalCountdown from "./MinimalCountdown";
 import "../styles/card.css";
 import "../styles/rsvp.css";
+import andjelaAndrijaStyles from "../styles/andjela-andrija-5.css?url";
+
 function MinimalInvitationCard({ brideName, groomName, details = {}, backgroundImage, slug, type, script = "latin", language = "sr", }) {
+    const isAndjelaAndrija5 = slug === "andjela-andrija-5";
     const safeBrideName = brideName || "Bride";
     const safeGroomName = groomName || "Groom";
     const finalBg = backgroundImage || "/images/minimal-bg.jpg";
@@ -82,6 +85,10 @@ function MinimalInvitationCard({ brideName, groomName, details = {}, backgroundI
             details.dressCodeMen ||
             details.dressCodePalette?.length > 0);
     return (<>
+
+      {isAndjelaAndrija5 && (
+        <link rel="stylesheet" href={andjelaAndrijaStyles} precedence="andjela-andrija-5" />
+      )}
 
       <motion.section className={`minimal-invitation-card minimal-slug-${slug || ""}`} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
 
@@ -245,7 +252,9 @@ function MinimalInvitationCard({ brideName, groomName, details = {}, backgroundI
 
             </div>)}
 
-          {timelineItems.length > 0 && (<div className="minimal-program-card minimal-program-editorial">
+          {isAndjelaAndrija5 && <AndjelaAndrijaWeddingDay details={details} language={language} iconMap={iconMap} />}
+
+          {!isAndjelaAndrija5 && timelineItems.length > 0 && (<div className="minimal-program-card minimal-program-editorial">
 
               <h3 className="minimal-section-title minimal-script-title">
 
@@ -481,7 +490,7 @@ function MinimalInvitationCard({ brideName, groomName, details = {}, backgroundI
             </motion.section>
           )}
 
-          {details.mapLink && (<div className="minimal-location-section">
+          {!isAndjelaAndrija5 && details.mapLink && (<div className="minimal-location-section">
 
               <a href={details.mapLink} target="_blank" rel="noreferrer" className="minimal-map-link">
 
@@ -505,7 +514,7 @@ function MinimalInvitationCard({ brideName, groomName, details = {}, backgroundI
 
 
       {slug === "andjela-andrija-5" &&
-            details?.foreignGuests?.enabled && (<motion.section className="aa-travel-section" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} viewport={{ once: true, amount: 0.15 }}>
+            details?.foreignGuests?.enabled && (<motion.section className="aa-travel-section aa5-travel-with-contact" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} viewport={{ once: true, amount: 0.15 }}>
 
             <div className="aa-travel-inner">
 
@@ -639,7 +648,11 @@ function MinimalInvitationCard({ brideName, groomName, details = {}, backgroundI
 
                                 {hotel.mapLink && (<a href={hotel.mapLink} target="_blank" rel="noopener noreferrer" className="aa-travel-hotel-arrow" aria-label={`${t.location}: ${hotel.name || ""}`}>
 
-                                    ↗
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                      <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" />
+                                      <circle cx="12" cy="10" r="2.5" />
+                                    </svg>
+                                    <span>{language === "de" ? "Karte" : "Mapa"}</span>
 
                                   </a>)}
 
@@ -657,9 +670,15 @@ function MinimalInvitationCard({ brideName, groomName, details = {}, backgroundI
 
                 </div>)}
 
+              <AndjelaPlannerContact details={details} language={language} />
+
             </div>
 
           </motion.section>)}
+
+      {isAndjelaAndrija5 && !details?.foreignGuests?.enabled && (
+        <AndjelaPlannerContact details={details} language={language} />
+      )}
 
         {slug === "ana-nemanja" && (<motion.section className="ana-nemanja-contact-section" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} viewport={{ once: true, amount: 0.2 }}>
 
@@ -733,8 +752,14 @@ function MinimalInvitationCard({ brideName, groomName, details = {}, backgroundI
 
   </motion.section>)}
 
-      {details.dateISO && (<MinimalCountdown targetDate={details.dateISO} brideName={safeBrideName} groomName={safeGroomName} details={details} script={script} slug={slug} language={language}/>)}
-{slug === "andjela-andrija-5" && (
+      {!isAndjelaAndrija5 && details.dateISO && (<MinimalCountdown targetDate={details.dateISO} brideName={safeBrideName} groomName={safeGroomName} details={details} script={script} slug={slug} language={language}/>)}
+      {isAndjelaAndrija5 && (
+        <div className="aa5-finale">
+          {details.dateISO && (
+            <div className="aa5-countdown-shell">
+              <MinimalCountdown targetDate={details.dateISO} brideName={safeBrideName} groomName={safeGroomName} details={details} script={script} slug={slug} language={language}/>
+            </div>
+          )}
   <motion.section
     className="aa5-childhood-ending"
     initial={{
@@ -775,9 +800,250 @@ function MinimalInvitationCard({ brideName, groomName, details = {}, backgroundI
       </p>
     </div>
   </motion.section>
-)}
+        </div>
+      )}
 
 
     </>);
 }
+const ANDJELA_PROGRAM = [
+  {
+    time: "12:00", icon: "gathering", approximate: true,
+    sr: { label: "Okupljanje kod mlade", note: "Adresu okupljanja javićemo naknadno." },
+    de: { label: "Treffen bei der Braut", note: "Die Adresse geben wir noch bekannt." },
+  },
+  {
+    time: "12:30", icon: "guests",
+    sr: { label: "Polazak ka crkvi" },
+    de: { label: "Abfahrt zur Kirche" },
+  },
+  {
+    time: "13:00", icon: "church",
+    sr: { label: "Crkveno venčanje", note: "U Hramu Svetih apostola Petra i Pavla. Termin čeka potvrdu." },
+    de: { label: "Kirchliche Trauung", note: "In der Kirche der Heiligen Apostel Petrus und Paulus. Die Uhrzeit wird noch bestätigt." },
+  },
+  {
+    time: "13:30–14:00", icon: "guests",
+    sr: { label: "Zajedničko fotografisanje", note: "Ispred crkve." },
+    de: { label: "Gemeinsame Fotos", note: "Vor der Kirche." },
+  },
+  {
+    time: "14:30–15:30", icon: "restaurant",
+    sr: { label: "Piće dobrodošlice", note: "Vidimo se u Hotelu Izvor." },
+    de: { label: "Sektempfang", note: "Wir treffen uns im Hotel Izvor." },
+  },
+  {
+    time: "16:00", icon: "dinner",
+    sr: { label: "Predjelo uz muziku", note: "Zauzimamo mesta za stolovima na otvorenom." },
+    de: { label: "Vorspeise mit Musik", note: "Wir nehmen an den Tischen im Freien Platz." },
+  },
+  {
+    time: "16:30", icon: "rings",
+    sr: { label: "Dolazak mladenaca i prvi ples" },
+    de: { label: "Einzug des Brautpaars und erster Tanz" },
+  },
+  {
+    time: "17:00", icon: "civil",
+    sr: { label: "Građansko venčanje", note: "Posle ceremonije sledi bacanje bidermajera. Termin ceremonije čeka potvrdu." },
+    de: { label: "Standesamtliche Trauung", note: "Anschließend wird der Brautstrauß geworfen. Die Uhrzeit der Trauung wird noch bestätigt." },
+  },
+  {
+    time: "17:15", icon: "vecera",
+    sr: { label: "Svečana večera", note: "Služi se glavno jelo." },
+    de: { label: "Festessen", note: "Der Hauptgang wird serviert." },
+  },
+  {
+    time: "18:00", icon: "party",
+    sr: { label: "Vreme je za ples" },
+    de: { label: "Die Tanzfläche öffnet" },
+  },
+  {
+    time: "21:00", icon: "cake",
+    sr: { label: "Svadbena torta" },
+    de: { label: "Hochzeitstorte" },
+  },
+  {
+    time: "23:00", icon: "party", approximate: true,
+    sr: { label: "Planirani završetak proslave" },
+    de: { label: "Voraussichtliches Ende der Feier" },
+  },
+];
+
+const ANDJELA_CHURCH = {
+  address: "Aranđelovac",
+  mapLink: "https://www.google.com/maps/place/Orthodox+Church+of+the+Holy+Apostles+Peter+%26+Paul/@44.3131492,20.559008,705m/data=!3m2!1e3!4b1!4m6!3m5!1s0x47574d38498d40af:0xcf3fb18cc9eb93a2!8m2!3d44.3131492!4d20.5615829!16s%2Fg%2F11c5qpw3fh?hl=de-ch&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+};
+
+const ANDJELA_RECEPTION = {
+  name: "Hotel Izvor",
+  address: "Mišarska 2b, Aranđelovac",
+  mapLink: "https://www.google.com/maps/search/?api=1&query=Hotel+Izvor%2C+Mi%C5%A1arska+2b%2C+Aran%C4%91elovac",
+};
+
+const ANDJELA_PLANNER = {
+  name: "Sofija Muljus",
+  phone: "+381 66 213233",
+};
+
+const ANDJELA_DAY_COPY = {
+  sr: {
+    schedule: "Plan venčanja",
+    planned: "Okvirni raspored za nedelju, 12. septembar",
+    places: "Mesta venčanja",
+    around: "Oko",
+    churchName: "Hram Svetih apostola Petra i Pavla",
+    church: "Crkveno venčanje",
+    reception: "Svadbeno slavlje",
+    map: "Pogledaj lokaciju",
+    contact: "Za sva pitanja",
+    contactHint: "Za sve informacije o venčanju možete se obratiti našoj organizatorki.",
+  },
+  de: {
+    schedule: "Tagesablauf",
+    planned: "Vorläufiger Ablauf für Sonntag, den 12. September",
+    places: "Unsere Hochzeitsorte",
+    around: "Ca.",
+    churchName: "Kirche der Heiligen Apostel Petrus und Paulus",
+    church: "Kirchliche Trauung",
+    reception: "Hochzeitsfeier",
+    map: "Standort anzeigen",
+    contact: "Für eure Fragen",
+    contactHint: "Bei Fragen rund um die Hochzeit könnt ihr euch an unsere Hochzeitsplanerin wenden.",
+  },
+};
+
+function AndjelaVenue({ venue, kind, label, mapText }) {
+  return (
+    <article className="aa5-venue">
+      <div className={`aa5-venue-art aa5-venue-art--${kind}`} aria-hidden="true" />
+      <div className="aa5-venue-copy">
+        <p className="aa5-venue-label">{label}</p>
+        <h4>{venue.name}</h4>
+        {venue.address && <p className="aa5-address">{venue.address}</p>}
+        {venue.mapLink && (
+          <a className="aa5-map-link" href={venue.mapLink} target="_blank" rel="noopener noreferrer"
+             aria-label={`${mapText} · ${venue.name}`}>
+            {mapText}
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4 12 12 4M4.5 4H12v7.5" stroke="currentColor" strokeWidth="1.3" />
+            </svg>
+          </a>
+        )}
+      </div>
+    </article>
+  );
+}
+
+// Za ovaj slug prikazuje se samo šest glavnih događaja.
+const AA5_SHORT_TIMES = new Set(["12:00", "13:00", "14:30", "16:30", "17:00", "17:15"]);
+const AA5_ESSENTIAL_NOTE_TIMES = new Set(["12:00", "13:00"]);
+const AA5_HOTEL_TIMES = new Set(["14:30", "16:30", "17:00", "17:15"]);
+const aa5EventStart = (time) => String(time || "").match(/\d{1,2}:\d{2}/)?.[0];
+
+function AndjelaAndrijaWeddingDay({ details, language, iconMap }) {
+  const lang = language === "de" ? "de" : "sr";
+  const t = ANDJELA_DAY_COPY[lang];
+  // Koristi lokalizovani program iz postojećeg sluga kad god postoji.
+  const events = details.events?.length
+    ? details.events
+    : ANDJELA_PROGRAM.map(event => ({
+        ...event[lang],
+        icon: event.icon,
+        time: event.approximate ? `${t.around} ${event.time}` : event.time,
+      }));
+  const visibleEvents = events.filter(event => AA5_SHORT_TIMES.has(aa5EventStart(event.time)));
+  const hotelLocation = details.venue || "Hotel Izvor, Aranđelovac";
+  const weddingVenues = details.weddingVenues || {
+    church: { ...ANDJELA_CHURCH, name: t.churchName },
+    reception: ANDJELA_RECEPTION,
+  };
+  return (
+    <>
+      <section className="minimal-program-card minimal-program-editorial aa5-program-original" aria-labelledby="aa5-program-title">
+        <h3 className="minimal-section-title minimal-script-title" id="aa5-program-title">
+          {t.schedule}
+        </h3>
+
+        <div className="minimal-timeline" id="aa5-program-list">
+          {visibleEvents.map((event, index) => {
+            const start = aa5EventStart(event.time);
+            const eventIcon = start === "14:30" ? "party"
+              : start === "16:30" ? "restaurant"
+              : start === "17:15" ? "vecera"
+              : event.icon;
+            const locationText = AA5_HOTEL_TIMES.has(start)
+              ? hotelLocation
+              : (AA5_ESSENTIAL_NOTE_TIMES.has(start) ? event.note : event.location);
+            return (
+              <motion.div key={`${event.time}-${event.label}`} className="minimal-timeline-row"
+                initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, delay: index * 0.06 }}>
+                <div className="minimal-timeline-left">
+                  <div className="minimal-timeline-icon">
+                    <img src={iconMap[eventIcon] || "/icons/guests.svg"} alt={event.label} />
+                  </div>
+                  {index !== visibleEvents.length - 1 && <span className="minimal-timeline-line" />}
+                </div>
+                <div className="minimal-timeline-right">
+                  <p className="minimal-timeline-time">
+                    {event.time}
+                    {locationText && <>
+                      <span className="minimal-timeline-separator">{" | "}</span>
+                      <span className="minimal-timeline-location-inline">{locationText}</span>
+                    </>}
+                  </p>
+                  <h4 className="minimal-timeline-title">{event.label}</h4>
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
+
+        <p className="aa5-program-date">{t.planned}</p>
+      </section>
+
+      <div className="aa5-day aa5-venues-only">
+      <section aria-labelledby="aa5-places-title" className="aa5-places">
+        <h3 className="aa5-heading" id="aa5-places-title">{t.places}</h3>
+        <div className="aa5-venue-grid">
+          <AndjelaVenue kind="church" venue={weddingVenues.church} label={t.church} mapText={t.map} />
+          <AndjelaVenue kind="reception" venue={weddingVenues.reception} label={t.reception} mapText={t.map} />
+        </div>
+      </section>
+
+      </div>
+    </>
+  );
+}
+
+function AndjelaPlannerContact({ details, language }) {
+  const lang = language === "de" ? "de" : "sr";
+  const t = ANDJELA_DAY_COPY[lang];
+  const plannerContact = details.plannerContact || ANDJELA_PLANNER;
+  return (
+    <motion.section className="aa5-contact-section" aria-labelledby="aa5-planner-title"
+      initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.5 }}>
+      <div className="aa5-contact-heading">
+        <span className="aa5-contact-eyebrow">KONTAKT</span>
+        <h3 id="aa5-planner-title">{t.contact}</h3>
+      </div>
+      <p className="aa5-contact-hint">{t.contactHint}</p>
+      <div className="aa5-contact-person">
+        <div className="aa5-contact-person-copy">
+          <p className="aa5-contact-name">{plannerContact.name}</p>
+          <span className="aa5-contact-role">{lang === "de" ? "Hochzeitsplanerin" : "Organizatorka venčanja"}</span>
+        </div>
+        <a className="aa5-contact-phone" href={`tel:${plannerContact.phone.replace(/[^+\d]/g, "")}`}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M7.5 3.5H5a2 2 0 0 0-2 2c0 8.6 7 15.5 15.5 15.5a2 2 0 0 0 2-2v-2.5l-5-2-1.5 2.5a13 13 0 0 1-7-7L9.5 8z" />
+          </svg>
+          <span>{plannerContact.phone}</span>
+        </a>
+      </div>
+    </motion.section>
+  );
+}
+
 export default MinimalInvitationCard;

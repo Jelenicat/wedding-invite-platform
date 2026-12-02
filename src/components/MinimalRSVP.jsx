@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   collection,
@@ -6,6 +6,7 @@ import {
   serverTimestamp,
   doc,
   setDoc,
+  writeBatch,
 } from "firebase/firestore";
 import { db } from "../firebase";
 import "../styles/rsvp.css";
@@ -131,43 +132,8 @@ function MinimalRSVP({
   const rsvpOptions = details?.rsvpOptions || {};
   const showFastingOption = Boolean(rsvpOptions.fasting);
 
-  // Samo za ovaj slug svaki gost se unosi posebno
-  // i čuva kao poseban RSVP dokument sa guests: 1.
-  const splitGuestsIntoIndividualRsvps =
-    slug === "andjela-andrija-5";
-
-  const individualGuestText =
-    language === "de"
-      ? {
-          namesTitle: "Namen der Gäste",
-          guestLabel: "Gast",
-          guestPlaceholder: "Vor- und Nachname",
-          missingGuestNames:
-            "Bitte geben Sie den Vor- und Nachnamen jeder Person ein.",
-        }
-      : language === "en"
-        ? {
-            namesTitle: "Guest names",
-            guestLabel: "Guest",
-            guestPlaceholder: "Full name",
-            missingGuestNames:
-              "Please enter the full name of every guest.",
-          }
-        : script === "cyrillic"
-          ? {
-              namesTitle: "Имена гостију",
-              guestLabel: "Гост",
-              guestPlaceholder: "Име и презиме",
-              missingGuestNames:
-                "Унесите име и презиме за сваку особу.",
-            }
-          : {
-              namesTitle: "Imena gostiju",
-              guestLabel: "Gost",
-              guestPlaceholder: "Ime i prezime",
-              missingGuestNames:
-                "Unesite ime i prezime za svaku osobu.",
-            };
+  const isAndjelaAndrija5 = slug === "andjela-andrija-5";
+  const isClosed = isAndjelaAndrija5 && Boolean(details.rsvpClosed);
 
   const [formData, setFormData] = useState({
     fullName: "",
@@ -175,8 +141,6 @@ function MinimalRSVP({
     guests: "1",
     fasting: "",
   });
-
-  const [guestNames, setGuestNames] = useState([""]);
 
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -192,47 +156,11 @@ function MinimalRSVP({
           guests: "1",
           fasting: "",
         });
-
-        setGuestNames([""]);
       }, 3000);
 
       return () => clearTimeout(timer);
     }
   }, [submitted]);
-
-  useEffect(() => {
-    if (!splitGuestsIntoIndividualRsvps) return;
-
-    if (formData.attending !== "da") {
-      setGuestNames([""]);
-      return;
-    }
-
-    const rawCount = Number(formData.guests);
-    const guestCount =
-      Number.isFinite(rawCount) && rawCount >= 1
-        ? Math.min(rawCount, 10)
-        : 1;
-
-    setGuestNames((prev) =>
-      Array.from(
-        { length: guestCount },
-        (_, index) => prev[index] || ""
-      )
-    );
-  }, [
-    splitGuestsIntoIndividualRsvps,
-    formData.attending,
-    formData.guests,
-  ]);
-
-  const handleGuestNameChange = (index, value) => {
-    setGuestNames((prev) =>
-      prev.map((name, currentIndex) =>
-        currentIndex === index ? value : name
-      )
-    );
-  };
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -250,13 +178,6 @@ function MinimalRSVP({
       guests: value === "da" ? prev.guests || "1" : "",
       fasting: value === "da" ? prev.fasting : "",
     }));
-
-    if (
-      splitGuestsIntoIndividualRsvps &&
-      value !== "da"
-    ) {
-      setGuestNames([""]);
-    }
   };
 
   const handleSubmit = async (e) => {
@@ -267,10 +188,7 @@ function MinimalRSVP({
       return;
     }
 
-    if (
-      !splitGuestsIntoIndividualRsvps &&
-      !formData.fullName.trim()
-    ) {
+    if (!formData.fullName.trim()) {
       alert(t.enterName);
       return;
     }
@@ -292,33 +210,10 @@ function MinimalRSVP({
         return;
       }
 
-      if (splitGuestsIntoIndividualRsvps) {
-        const namesForSubmission = guestNames
-          .slice(0, guestsCount)
-          .map((name) => name.trim());
-
-        if (
-          namesForSubmission.length !== guestsCount ||
-          namesForSubmission.some((name) => !name)
-        ) {
-          alert(individualGuestText.missingGuestNames);
-          return;
-        }
-      }
-
       if (showFastingOption && !formData.fasting) {
         alert(t.chooseFasting);
         return;
       }
-    }
-
-    if (
-      splitGuestsIntoIndividualRsvps &&
-      formData.attending === "ne" &&
-      !formData.fullName.trim()
-    ) {
-      alert(t.enterName);
-      return;
     }
 
     setLoading(true);
@@ -334,58 +229,24 @@ function MinimalRSVP({
         { merge: true }
       );
 
-      if (
-        splitGuestsIntoIndividualRsvps &&
-        formData.attending === "da"
-      ) {
-        const namesForSubmission = guestNames
-          .slice(0, guestsCount)
-          .map((name) => name.trim());
-
-        // Jedna potvrda može imati više osoba, ali se svaka osoba
-        // čuva kao poseban RSVP red sa guests: 1.
-        const submissionGroupId = `${Date.now()}-${Math.random()
-          .toString(36)
-          .slice(2, 10)}`;
-
-        await Promise.all(
-          namesForSubmission.map((fullName) =>
-            addDoc(
-              collection(db, "events", slug, "rsvps"),
-              {
-                eventType,
-                fullName,
-                attending: "da",
-                guests: 1,
-                fasting: showFastingOption
-                  ? formData.fasting
-                  : "",
-                submissionGroupId,
-                createdAt: serverTimestamp(),
-              }
-            )
-          )
-        );
-      } else {
-        await addDoc(
-          collection(db, "events", slug, "rsvps"),
-          {
-            eventType,
-            fullName: formData.fullName.trim(),
-            attending: formData.attending,
-            guests:
-              formData.attending === "da"
-                ? guestsCount
-                : 0,
-            fasting:
-              formData.attending === "da" &&
-              showFastingOption
-                ? formData.fasting
-                : "",
-            createdAt: serverTimestamp(),
-          }
-        );
-      }
+      await addDoc(
+        collection(db, "events", slug, "rsvps"),
+        {
+          eventType,
+          fullName: formData.fullName.trim(),
+          attending: formData.attending,
+          guests:
+            formData.attending === "da"
+              ? guestsCount
+              : 0,
+          fasting:
+            formData.attending === "da" &&
+            showFastingOption
+              ? formData.fasting
+              : "",
+          createdAt: serverTimestamp(),
+        }
+      );
 
       setSubmitted(true);
     } catch (error) {
@@ -425,6 +286,7 @@ function MinimalRSVP({
             {submitted ? (
               <motion.div
                 key="success"
+                role={isAndjelaAndrija5 ? "status" : undefined}
                 className="minimal-rsvp-success"
                 initial={{
                   opacity: 0,
@@ -526,27 +388,35 @@ function MinimalRSVP({
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
               >
-            {slug !== "andjela-andrija-5" && (
-  <p className="minimal-rsvp-kicker">
-    RSVP
-  </p>
-)}
+                {!isAndjelaAndrija5 && <p className="minimal-rsvp-kicker">RSVP</p>}
 
                 <h2 className="minimal-rsvp-title">
                   {t.title}
                 </h2>
 
                 <p className="minimal-rsvp-subtitle">
-                  {t.subtitle}
+                  {isClosed
+                    ? ANDJELA_FORM_COPY[language === "de" ? "de" : "sr"].closed
+                    : t.subtitle}
                 </p>
 
                 <div className="minimal-rsvp-divider" />
 
-                <form
-                  className="minimal-rsvp-form"
-                  onSubmit={handleSubmit}
-                >
-                  {!splitGuestsIntoIndividualRsvps && (
+                {isAndjelaAndrija5 ? (
+                  !isClosed && (
+                    <AndjelaAndrijaGuestForm
+                      language={language}
+                      eventType={eventType}
+                      labels={t}
+                      showFasting={showFastingOption}
+                      onSaved={() => setSubmitted(true)}
+                    />
+                  )
+                ) : (
+                  <form
+                    className="minimal-rsvp-form"
+                    onSubmit={handleSubmit}
+                  >
                     <div className="minimal-rsvp-field">
                       <label htmlFor="minimal-fullName">
                         {t.fullName}
@@ -562,66 +432,64 @@ function MinimalRSVP({
                         required
                       />
                     </div>
-                  )}
 
-                  <div className="minimal-rsvp-choice-block">
-                    <p className="minimal-rsvp-choice-label">
-                      {t.attendance}
-                    </p>
+                    <div className="minimal-rsvp-choice-block">
+                      <p className="minimal-rsvp-choice-label">
+                        {t.attendance}
+                      </p>
 
-                    <div className="minimal-rsvp-choice-grid">
-                      <button
-                        type="button"
-                        className={`minimal-choice-card ${
-                          formData.attending === "da"
-                            ? "is-active"
-                            : ""
-                        }`}
-                        onClick={() =>
-                          handleAttendanceSelect("da")
-                        }
-                      >
-                        <span className="minimal-choice-title">
-                          {t.yes}
-                        </span>
+                      <div className="minimal-rsvp-choice-grid">
+                        <button
+                          type="button"
+                          className={`minimal-choice-card ${
+                            formData.attending === "da"
+                              ? "is-active"
+                              : ""
+                          }`}
+                          onClick={() =>
+                            handleAttendanceSelect("da")
+                          }
+                        >
+                          <span className="minimal-choice-title">
+                            {t.yes}
+                          </span>
 
-                        <span className="minimal-choice-text">
-                          {t.yesText}
-                        </span>
-                      </button>
+                          <span className="minimal-choice-text">
+                            {t.yesText}
+                          </span>
+                        </button>
 
-                      <button
-                        type="button"
-                        className={`minimal-choice-card ${
-                          formData.attending === "ne"
-                            ? "is-active"
-                            : ""
-                        }`}
-                        onClick={() =>
-                          handleAttendanceSelect("ne")
-                        }
-                      >
-                        <span className="minimal-choice-title">
-                          {t.no}
-                        </span>
+                        <button
+                          type="button"
+                          className={`minimal-choice-card ${
+                            formData.attending === "ne"
+                              ? "is-active"
+                              : ""
+                          }`}
+                          onClick={() =>
+                            handleAttendanceSelect("ne")
+                          }
+                        >
+                          <span className="minimal-choice-title">
+                            {t.no}
+                          </span>
 
-                        <span className="minimal-choice-text">
-                          {t.noText}
-                        </span>
-                      </button>
+                          <span className="minimal-choice-text">
+                            {t.noText}
+                          </span>
+                        </button>
+                      </div>
                     </div>
-                  </div>
 
-                  <input
-                    type="hidden"
-                    name="attending"
-                    value={formData.attending}
-                    required
-                  />
+                    <input
+                      type="hidden"
+                      name="attending"
+                      value={formData.attending}
+                      required
+                    />
 
-                  <AnimatePresence initial={false}>
-                    {splitGuestsIntoIndividualRsvps &&
-                      formData.attending === "ne" && (
+                    <AnimatePresence initial={false}>
+                      {formData.attending === "da" && (
                         <motion.div
                           className="minimal-rsvp-field"
                           initial={{
@@ -643,206 +511,104 @@ function MinimalRSVP({
                             duration: 0.25,
                           }}
                         >
-                          <label htmlFor="minimal-fullName">
-                            {t.fullName}
+                          <label htmlFor="minimal-guests">
+                            {t.guests}
                           </label>
 
                           <input
-                            id="minimal-fullName"
-                            type="text"
-                            name="fullName"
-                            value={formData.fullName}
+                            id="minimal-guests"
+                            type="number"
+                            name="guests"
+                            min="1"
+                            max="10"
+                            value={formData.guests}
                             onChange={handleChange}
-                            placeholder={t.fullNamePlaceholder}
                             required
                           />
                         </motion.div>
                       )}
-                  </AnimatePresence>
+                    </AnimatePresence>
 
-                  <AnimatePresence initial={false}>
-                    {formData.attending === "da" && (
-                      <motion.div
-                        className="minimal-rsvp-field"
-                        initial={{
-                          opacity: 0,
-                          height: 0,
-                          y: 6,
-                        }}
-                        animate={{
-                          opacity: 1,
-                          height: "auto",
-                          y: 0,
-                        }}
-                        exit={{
-                          opacity: 0,
-                          height: 0,
-                          y: -4,
-                        }}
-                        transition={{
-                          duration: 0.25,
-                        }}
-                      >
-                        <label htmlFor="minimal-guests">
-                          {t.guests}
-                        </label>
+                    <AnimatePresence initial={false}>
+                      {formData.attending === "da" &&
+                        showFastingOption && (
+                          <motion.div
+                            className="minimal-rsvp-choice-block minimal-rsvp-fasting-block"
+                            initial={{
+                              opacity: 0,
+                              height: 0,
+                              y: 6,
+                            }}
+                            animate={{
+                              opacity: 1,
+                              height: "auto",
+                              y: 0,
+                            }}
+                            exit={{
+                              opacity: 0,
+                              height: 0,
+                              y: -4,
+                            }}
+                            transition={{
+                              duration: 0.25,
+                            }}
+                          >
+                            <p className="minimal-rsvp-choice-label">
+                              {t.fasting}
+                            </p>
 
-                        <input
-                          id="minimal-guests"
-                          type="number"
-                          name="guests"
-                          min="1"
-                          max="10"
-                          value={formData.guests}
-                          onChange={handleChange}
-                          required
-                        />
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-
-                  <AnimatePresence initial={false}>
-                    {splitGuestsIntoIndividualRsvps &&
-                      formData.attending === "da" &&
-                      Number(formData.guests) >= 1 && (
-                        <motion.div
-                          className="minimal-rsvp-guest-names"
-                          key={`guest-names-${formData.guests}`}
-                          initial={{
-                            opacity: 0,
-                            height: 0,
-                            y: 6,
-                          }}
-                          animate={{
-                            opacity: 1,
-                            height: "auto",
-                            y: 0,
-                          }}
-                          exit={{
-                            opacity: 0,
-                            height: 0,
-                            y: -4,
-                          }}
-                          transition={{
-                            duration: 0.25,
-                          }}
-                        >
-                          <p className="minimal-rsvp-choice-label">
-                            {individualGuestText.namesTitle}
-                          </p>
-
-                          {guestNames.map((guestName, index) => (
-                            <div
-                              className="minimal-rsvp-field"
-                              key={`guest-name-${index}`}
-                            >
-                              <label
-                                htmlFor={`minimal-guest-name-${index}`}
+                            <div className="minimal-rsvp-choice-grid">
+                              <button
+                                type="button"
+                                className={`minimal-choice-card ${
+                                  formData.fasting === "posti"
+                                    ? "is-active"
+                                    : ""
+                                }`}
+                                onClick={() =>
+                                  setFormData((prev) => ({
+                                    ...prev,
+                                    fasting: "posti",
+                                  }))
+                                }
                               >
-                                {individualGuestText.guestLabel}{" "}
-                                {index + 1}
-                              </label>
+                                <span className="minimal-choice-title">
+                                  {t.fastingYes}
+                                </span>
+                              </button>
 
-                              <input
-                                id={`minimal-guest-name-${index}`}
-                                type="text"
-                                value={guestName}
-                                onChange={(e) =>
-                                  handleGuestNameChange(
-                                    index,
-                                    e.target.value
-                                  )
+                              <button
+                                type="button"
+                                className={`minimal-choice-card ${
+                                  formData.fasting === "ne_posti"
+                                    ? "is-active"
+                                    : ""
+                                }`}
+                                onClick={() =>
+                                  setFormData((prev) => ({
+                                    ...prev,
+                                    fasting: "ne_posti",
+                                  }))
                                 }
-                                placeholder={
-                                  individualGuestText.guestPlaceholder
-                                }
-                                required
-                              />
+                              >
+                                <span className="minimal-choice-title">
+                                  {t.fastingNo}
+                                </span>
+                              </button>
                             </div>
-                          ))}
-                        </motion.div>
-                      )}
-                  </AnimatePresence>
+                          </motion.div>
+                        )}
+                    </AnimatePresence>
 
-                  <AnimatePresence initial={false}>
-                    {formData.attending === "da" &&
-                      showFastingOption && (
-                        <motion.div
-                          className="minimal-rsvp-choice-block minimal-rsvp-fasting-block"
-                          initial={{
-                            opacity: 0,
-                            height: 0,
-                            y: 6,
-                          }}
-                          animate={{
-                            opacity: 1,
-                            height: "auto",
-                            y: 0,
-                          }}
-                          exit={{
-                            opacity: 0,
-                            height: 0,
-                            y: -4,
-                          }}
-                          transition={{
-                            duration: 0.25,
-                          }}
-                        >
-                          <p className="minimal-rsvp-choice-label">
-                            {t.fasting}
-                          </p>
-
-                          <div className="minimal-rsvp-choice-grid">
-                            <button
-                              type="button"
-                              className={`minimal-choice-card ${
-                                formData.fasting === "posti"
-                                  ? "is-active"
-                                  : ""
-                              }`}
-                              onClick={() =>
-                                setFormData((prev) => ({
-                                  ...prev,
-                                  fasting: "posti",
-                                }))
-                              }
-                            >
-                              <span className="minimal-choice-title">
-                                {t.fastingYes}
-                              </span>
-                            </button>
-
-                            <button
-                              type="button"
-                              className={`minimal-choice-card ${
-                                formData.fasting === "ne_posti"
-                                  ? "is-active"
-                                  : ""
-                              }`}
-                              onClick={() =>
-                                setFormData((prev) => ({
-                                  ...prev,
-                                  fasting: "ne_posti",
-                                }))
-                              }
-                            >
-                              <span className="minimal-choice-title">
-                                {t.fastingNo}
-                              </span>
-                            </button>
-                          </div>
-                        </motion.div>
-                      )}
-                  </AnimatePresence>
-
-                  <button
-                    type="submit"
-                    className="minimal-rsvp-button"
-                    disabled={loading}
-                  >
-                    {loading ? t.sending : t.submit}
-                  </button>
-                </form>
+                    <button
+                      type="submit"
+                      className="minimal-rsvp-button"
+                      disabled={loading}
+                    >
+                      {loading ? t.sending : t.submit}
+                    </button>
+                  </form>
+                )}
               </motion.div>
             )}
           </AnimatePresence>
@@ -893,6 +659,171 @@ function MinimalRSVP({
           )}
       </div>
     </motion.section>
+  );
+}
+
+const ANDJELA_FORM_COPY = {
+  sr: {
+    countPlaceholder: "Izaberite broj osoba",
+    group: "Kojoj grupi pripadate?",
+    groupHint: "Izaberite jednom za sve osobe koje prijavljujete.",
+    groups: { family: "Porodica", witnesses: "Kumovi", friends: "Društvo" },
+    menus: { standard: "Standardni meni", vegetarian: "Vegetarijanski meni" },
+    guest: "Gost",
+    menu: "Izbor menija",
+    invalid: "Popunite ime i sve označene izbore za svaku osobu.",
+    error: "Slanje nije uspelo. Vaš unos je sačuvan u obrascu. Pokušajte ponovo.",
+    closed: "Rok za prijavu je istekao.",
+  },
+  de: {
+    countPlaceholder: "Anzahl auswählen",
+    group: "Zu welcher Gruppe gehört ihr?",
+    groupHint: "Eine Auswahl gilt für alle Personen dieser Anmeldung.",
+    groups: { family: "Familie", witnesses: "Trauzeugen", friends: "Freundeskreis" },
+    menus: { standard: "Klassisches Menü", vegetarian: "Vegetarisches Menü" },
+    guest: "Gast",
+    menu: "Menüauswahl",
+    invalid: "Bitte füllt für jede Person den Namen und alle Pflichtfelder aus.",
+    error: "Das Senden ist fehlgeschlagen. Eure Eingaben sind noch im Formular. Bitte versucht es erneut.",
+    closed: "Die Anmeldefrist ist abgelaufen.",
+  },
+};
+
+function AndjelaChoices({ name, title, options, value, onChange, hint }) {
+  return (
+    <fieldset className="aa5-choices">
+      <legend>{title}</legend>
+      {hint && <p className="aa5-field-hint" id={`${name}-hint`}>{hint}</p>}
+      <div className="aa5-choices-row">
+        {Object.entries(options).map(([key, label]) => (
+          <label key={key} className="aa5-choice">
+            <input type="radio" name={name} value={key} checked={key === value}
+              onChange={() => onChange(key)} aria-describedby={hint ? `${name}-hint` : undefined} required />
+            <span>{label}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+
+function AndjelaAndrijaGuestForm({ language, eventType, labels, showFasting, onSaved }) {
+  const t = ANDJELA_FORM_COPY[language === "de" ? "de" : "sr"];
+  const [attending, setAttending] = useState("");
+  const [people, setPeople] = useState([]);
+  const [group, setGroup] = useState("");
+  const [decliningName, setDecliningName] = useState("");
+  const [fasting, setFasting] = useState("");
+  const [error, setError] = useState("");
+  const [saving, setSaving] = useState(false);
+  const locked = useRef(false);
+  const submissionId = useRef("");
+
+  function changeCount(value) {
+    setPeople(previous => Array.from({ length: Number(value) }, (_, i) =>
+      previous[i] || { fullName: "", menu: "" }
+    ));
+  }
+
+  function updatePerson(index, field, value) {
+    setPeople(previous => previous.map((person, i) => i === index ? { ...person, [field]: value } : person));
+  }
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+    if (locked.current) return;
+    const coming = attending === "da";
+    const guests = coming ? people : [{ fullName: decliningName }];
+    const invalidPeople = guests.some(person =>
+      !person.fullName.trim() || (coming && !Object.hasOwn(t.menus, person.menu))
+    );
+    const invalidGroup = coming && !Object.hasOwn(t.groups, group);
+    if (!eventType || !attending || !guests.length || invalidPeople || invalidGroup || (coming && showFasting && !fasting)) {
+      setError("invalid");
+      return;
+    }
+    locked.current = true;
+    setSaving(true);
+    setError("");
+    try {
+      const slug = "andjela-andrija-5";
+      const eventRef = doc(db, "events", slug);
+      const rsvps = collection(eventRef, "rsvps");
+      if (!submissionId.current) submissionId.current = doc(rsvps).id;
+
+      const batch = writeBatch(db);
+      batch.set(eventRef, { slug, eventType, updatedAt: serverTimestamp() }, { merge: true });
+      guests.forEach((person, index) => {
+        const ref = doc(rsvps, `${submissionId.current}-${index + 1}`);
+        batch.set(ref, {
+          fullName: person.fullName.trim(),
+          eventType,
+          attending,
+          guests: coming ? 1 : 0,
+          fasting: coming && showFasting ? fasting : "",
+          ...(coming ? { menu: person.menu, guestGroup: group, submissionGroupId: submissionId.current } : {}),
+          createdAt: serverTimestamp(),
+        });
+      });
+      await batch.commit();
+      onSaved();
+    } catch {
+      setError("error");
+      locked.current = false;
+      setSaving(false);
+    }
+  }
+
+  return (
+    <form className="minimal-rsvp-form" onSubmit={handleSubmit}>
+      <fieldset className="aa5-form-body" disabled={saving}>
+        <AndjelaChoices name="aa5-attending" title={labels.attendance} options={{ da: labels.yes, ne: labels.no }}
+          value={attending} onChange={value => { setAttending(value); setError(""); }} />
+
+        {attending === "ne" && (
+          <div className="aa5-form-field">
+            <label htmlFor="aa5-decline-name">{labels.fullName}</label>
+            <input id="aa5-decline-name" type="text" autoComplete="name" required
+              value={decliningName} onChange={e => setDecliningName(e.target.value)} />
+          </div>
+        )}
+        {attending === "da" && (
+          <>
+            <div className="aa5-form-field">
+              <label htmlFor="aa5-guest-count">{labels.guests}</label>
+              <select id="aa5-guest-count" required value={people.length || ""} onChange={e => changeCount(e.target.value)}>
+                <option value="" disabled>{t.countPlaceholder}</option>
+                {Array.from({ length: 10 }, (_, i) => <option key={i + 1} value={i + 1}>{i + 1}</option>)}
+              </select>
+            </div>
+
+            {people.length > 0 && (
+              <AndjelaChoices name="aa5-guest-group" title={t.group} hint={t.groupHint}
+                options={t.groups} value={group} onChange={setGroup} />
+            )}
+            {group && people.map((person, i) => (
+              <fieldset className="aa5-person" key={i}>
+                <legend>{t.guest} {i + 1}</legend>
+                <div className="aa5-form-field">
+                  <label htmlFor={`aa5-person-${i}-name`}>{labels.fullName}</label>
+                  <input type="text" id={`aa5-person-${i}-name`} required
+                    autoComplete={`section-guest${i + 1} name`} value={person.fullName}
+                    onChange={e => updatePerson(i, "fullName", e.target.value)} />
+                </div>
+                <AndjelaChoices name={`aa5-menu-${i}`} title={t.menu} options={t.menus}
+                  value={person.menu} onChange={value => updatePerson(i, "menu", value)} />
+              </fieldset>
+            ))}
+            {showFasting && group && (
+              <AndjelaChoices name="aa5-fasting" title={labels.fasting} options={{ posti: labels.fastingYes, ne_posti: labels.fastingNo }}
+                value={fasting} onChange={setFasting} />
+            )}
+          </>
+        )}
+        {error && <p className="aa5-form-error" role="alert">{t[error]}</p>}
+        <button className="minimal-rsvp-button" type="submit" disabled={saving}>{saving ? labels.sending : labels.submit}</button>
+      </fieldset>
+    </form>
   );
 }
 

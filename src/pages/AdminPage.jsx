@@ -22,6 +22,15 @@ const ADRIATICA_MENUS = new Map([
   ["fish", "Riblji meni"],
   ["vegetarian", "Vegetarijanski meni"],
 ]);
+const ANDJELA_GROUPS = new Map([
+  ["family", "Porodica"],
+  ["witnesses", "Kumovi"],
+  ["friends", "Društvo"],
+]);
+const ANDJELA_MENUS = new Map([
+  ["standard", "Standardni meni"],
+  ["vegetarian", "Vegetarijanski meni"],
+]);
 const EMPTY_MANUAL_GUEST = {
   fullName: "",
   guests: "1",
@@ -152,6 +161,10 @@ function AdminPanel({ slug }) {
   const rsvpOptions = invitation?.details?.rsvpOptions || {};
   const hasFastingOption = Boolean(rsvpOptions.fasting);
   const usesIndividualGuests = slug === "valerija-marko";
+  const isAndjelaAndrija5 = slug === "andjela-andrija-5";
+  const individualEntry = usesIndividualGuests || isAndjelaAndrija5;
+  const manualMenuOptions = isAndjelaAndrija5 ? ANDJELA_MENUS : ADRIATICA_MENUS;
+  const manualSubmissionId = useRef("");
   const manualGuestCount = Number(manualGuest.guests);
   const manualPersonCount = Number.isInteger(manualGuestCount)
     ? Math.max(0, Math.min(MAX_MANUAL_GUESTS, manualGuestCount))
@@ -390,7 +403,7 @@ function AdminPanel({ slug }) {
     e.preventDefault();
     if (savingGuest.current) return;
 
-    if (!usesIndividualGuests && !manualGuest.fullName.trim()) {
+    if (!individualEntry && !manualGuest.fullName.trim()) {
       openMessageModal({
         title: "Nedostaje ime gosta",
         text: "Unesi ime i prezime gosta pre čuvanja.",
@@ -403,11 +416,11 @@ function AdminPanel({ slug }) {
       !manualGuest.guests ||
       Number.isNaN(manualGuestCount) ||
       manualGuestCount < 1 ||
-      (usesIndividualGuests && manualGuestCount !== manualPersonCount)
+      (individualEntry && manualGuestCount !== manualPersonCount)
     ) {
       openMessageModal({
         title: "Neispravan broj osoba",
-        text: usesIndividualGuests
+        text: individualEntry
           ? `Unesi ceo broj osoba od 1 do ${MAX_MANUAL_GUESTS}.`
           : "Broj osoba mora biti veći od 0.",
         variant: "warning",
@@ -415,7 +428,7 @@ function AdminPanel({ slug }) {
       return;
     }
 
-    const people = usesIndividualGuests
+    const people = individualEntry
       ? Array.from({ length: manualPersonCount }, (_, index) => {
           const guest = manualGuest.guestDetails[index];
           return {
@@ -430,6 +443,15 @@ function AdminPanel({ slug }) {
       openMessageModal({
         title: "Nedostaje ime gosta",
         text: "Unesi ime i prezime svake osobe pre čuvanja.",
+        variant: "warning",
+      });
+      return;
+    }
+
+    if (isAndjelaAndrija5 && (!ANDJELA_GROUPS.has(manualGuest.guestGroup) || people.some(person => !ANDJELA_MENUS.has(person.menu)))) {
+      openMessageModal({
+        title: "Dopuni podatke o gostima",
+        text: "Izaberi grupu za celu prijavu i meni za svakog gosta.",
         variant: "warning",
       });
       return;
@@ -468,18 +490,25 @@ function AdminPanel({ slug }) {
         createdAt: serverTimestamp(),
       };
 
-      if (usesIndividualGuests) {
+      if (individualEntry) {
         const batch = writeBatch(db);
         batch.set(eventRef, eventUpdate, { merge: true });
-        for (const guest of people) {
-          batch.set(doc(rsvps), {
-            ...response,
-            fullName: guest.fullName,
-            guests: 1,
-            guestDetails: [guest],
-          });
+
+        if (isAndjelaAndrija5 && !manualSubmissionId.current) {
+          manualSubmissionId.current = doc(rsvps).id;
         }
+        people.forEach((guest, index) => {
+          const guestRef = isAndjelaAndrija5
+            ? doc(rsvps, `${manualSubmissionId.current}-${index + 1}`)
+            : doc(rsvps);
+          const preferences = isAndjelaAndrija5
+            ? { menu: guest.menu, guestGroup: manualGuest.guestGroup, submissionGroupId: manualSubmissionId.current }
+            : { guestDetails: [guest] };
+          batch.set(guestRef, { ...response, fullName: guest.fullName, guests: 1, ...preferences });
+        });
+
         await batch.commit();
+        if (isAndjelaAndrija5) manualSubmissionId.current = "";
       } else {
         await setDoc(eventRef, eventUpdate, { merge: true });
         await addDoc(rsvps, {
@@ -794,14 +823,16 @@ function AdminPanel({ slug }) {
             ? people.filter(
                 (guest) =>
                   (guest.fullName || "").toLowerCase().includes(normalizedSearch) ||
-                  getFastingLabel(guest.fasting).toLowerCase().includes(normalizedSearch)
+                  getFastingLabel(guest.fasting).toLowerCase().includes(normalizedSearch) ||
+                  (isAndjelaAndrija5 && [ANDJELA_GROUPS.get(guest.guestGroup), ANDJELA_MENUS.get(guest.menu)]
+                    .some(label => label?.toLowerCase().includes(normalizedSearch)))
               )
             : people;
 
           return { response, matchingGuests, groupSize: people.length };
         })
         .filter(({ matchingGuests }) => matchingGuests.length > 0),
-    [guests, normalizedSearch, usesIndividualGuests]
+    [guests, normalizedSearch, usesIndividualGuests, isAndjelaAndrija5]
   );
 
   const notComingGuests = useMemo(
@@ -906,7 +937,7 @@ function AdminPanel({ slug }) {
           )
         : exportGuests;
 
-      const guestsPerPage = usesIndividualGuests ? 10 : 20;
+      const guestsPerPage = individualEntry ? 10 : 20;
       const guestChunks = chunkArray(pdfGuests, guestsPerPage);
       const totalPages = guestChunks.length;
 
@@ -920,10 +951,10 @@ function AdminPanel({ slug }) {
                     ${pageIndex * guestsPerPage + rowIndex + 1}.
                   </td>
 
-                  <td class="col-name${usesIndividualGuests ? " col-name-individual" : ""}">
+                  <td class="col-name${individualEntry ? " col-name-individual" : ""}">
                     ${escapeHtml(guest.fullName || "")}
                     ${
-                      usesIndividualGuests
+                      individualEntry
                         ? `<div class="guest-secondary">${
                             guest.source === "admin" ? "Ručno dodat" : "RSVP forma"
                           } · ${escapeHtml(formatDate(guest.createdAt) || "—")}</div>`
@@ -936,7 +967,10 @@ function AdminPanel({ slug }) {
                   </td>
 
                   ${
-                    usesIndividualGuests
+                    isAndjelaAndrija5
+                      ? `<td class="col-menu">${escapeHtml(ANDJELA_MENUS.get(guest.menu) || "—")}</td>
+                         <td class="col-allergies">${escapeHtml(ANDJELA_GROUPS.get(guest.guestGroup) || "—")}</td>`
+                      : usesIndividualGuests
                       ? `
                         <td class="col-menu">
                           ${escapeHtml(ADRIATICA_MENUS.get(guest.menu) || "Nije unet")}
@@ -1017,7 +1051,9 @@ function AdminPanel({ slug }) {
                           <th>Ime i prezime</th>
                           <th style="text-align:right;">Broj osoba</th>
                           ${
-                            usesIndividualGuests
+                            isAndjelaAndrija5
+                              ? `<th>Meni</th><th>Grupa</th>`
+                              : usesIndividualGuests
                               ? `<th>Meni</th><th>Alergije / napomene</th>`
                               : `${hasFastingOption ? `<th>Post</th>` : ""}
                                  <th>Izvor</th><th>Datum odgovora</th>`
@@ -1875,16 +1911,16 @@ function AdminPanel({ slug }) {
         >
           <p style={styles.manualKicker}>Ručni unos</p>
           <h2 style={styles.sectionTitle}>
-            {usesIndividualGuests ? "Dodaj goste koji dolaze" : "Dodaj gosta koji dolazi"}
+            {individualEntry ? "Dodaj goste koji dolaze" : "Dodaj gosta koji dolazi"}
           </h2>
 
           <form
             onSubmit={handleAddGuest}
-            style={usesIndividualGuests
+            style={individualEntry
               ? { ...styles.manualForm, gridTemplateColumns: "minmax(0, 1fr)" }
               : styles.manualForm}
           >
-            {!usesIndividualGuests && (
+            {!individualEntry && (
               <div style={styles.field}>
                 <label htmlFor="manual-fullName" style={styles.label}>
                   Ime i prezime
@@ -1919,7 +1955,18 @@ function AdminPanel({ slug }) {
               />
             </div>
 
-            {usesIndividualGuests && Array.from({ length: manualPersonCount }, (_, index) => {
+            {isAndjelaAndrija5 && manualPersonCount > 0 && (
+              <div style={styles.field}>
+                <label htmlFor="manual-aa5-group" style={styles.label}>Grupa za sve osobe u prijavi</label>
+                <select id="manual-aa5-group" name="guestGroup" style={styles.input} required
+                  value={manualGuest.guestGroup || ""} onChange={handleManualGuestChange}>
+                  <option value="" disabled>Izaberi grupu</option>
+                  {Array.from(ANDJELA_GROUPS, ([value, label]) => <option key={value} value={value}>{label}</option>)}
+                </select>
+              </div>
+            )}
+
+            {individualEntry && Array.from({ length: manualPersonCount }, (_, index) => {
               const guest = manualGuest.guestDetails[index];
               const id = `manual-guest-${index + 1}`;
               const selectedMenu = guest?.menu ?? "";
@@ -1958,7 +2005,7 @@ function AdminPanel({ slug }) {
                       aria-labelledby={`${id}-menu-label`}
                       style={styles.manualMenuOptions}
                     >
-                      {Array.from(ADRIATICA_MENUS, ([value, label]) => {
+                      {Array.from(manualMenuOptions, ([value, label]) => {
                         const isSelected = selectedMenu === value;
 
                         return (
@@ -1976,6 +2023,7 @@ function AdminPanel({ slug }) {
                               value={value}
                               checked={isSelected}
                               aria-label={label}
+                              required={isAndjelaAndrija5}
                               onChange={() => handleManualPersonChange(index, "menu", value)}
                               style={styles.manualMenuRadio}
                             />
@@ -1985,7 +2033,7 @@ function AdminPanel({ slug }) {
                       })}
                     </div>
                   </div>
-                  <div style={styles.field}>
+                  {!isAndjelaAndrija5 && <div style={styles.field}>
                     <label htmlFor={`${id}-allergies`} style={styles.label}>
                       Alergije ili napomena o ishrani
                     </label>
@@ -1996,7 +2044,7 @@ function AdminPanel({ slug }) {
                       style={{ ...styles.input, ...styles.manualAllergies }}
                       maxLength={500}
                     />
-                  </div>
+                  </div>}
                 </fieldset>
               );
             })}
@@ -2030,7 +2078,7 @@ function AdminPanel({ slug }) {
               )}
               disabled={addingGuest}
             >
-              {addingGuest ? "Dodavanje..." : usesIndividualGuests && manualPersonCount > 1
+              {addingGuest ? "Dodavanje..." : individualEntry && manualPersonCount > 1
                 ? "Dodaj goste"
                 : "Dodaj gosta"}
             </button>
@@ -2053,7 +2101,7 @@ function AdminPanel({ slug }) {
               value={guestSearch}
               onChange={(e) => setGuestSearch(e.target.value)}
              placeholder={
-  hasFastingOption
+  isAndjelaAndrija5 ? "Pretraži po imenu, grupi ili meniju" : hasFastingOption
     ? "Pretraži po imenu, prezimenu ili postu"
     : "Pretraži po imenu i prezimenu"
 }
@@ -2083,6 +2131,13 @@ function AdminPanel({ slug }) {
                             <div style={usesIndividualGuests ? styles.individualGuestDetails : undefined}>
                               <p style={styles.guestName}>{guest.fullName}</p>
                               <p style={styles.guestMeta}>Broj osoba: {guest.guests || 0}</p>
+
+                              {isAndjelaAndrija5 && (
+                                <>
+                                  <p style={styles.guestMeta}>Grupa: {ANDJELA_GROUPS.get(guest.guestGroup) || "Nije uneta"}</p>
+                                  <p style={styles.guestMeta}>Meni: {ANDJELA_MENUS.get(guest.menu) || "Nije unet"}</p>
+                                </>
+                              )}
 
                               {usesIndividualGuests && (
                                 <>

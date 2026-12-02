@@ -12426,66 +12426,18 @@ dateISO:
       ========================== */
 
       events: [
-        {
-          label:
-            "Okupljanje kod mlade",
-
-          time: "",
-
-          icon:
-            "gathering",
-
-          location:
-            "Lokacija će biti naknadno potvrđena",
-        },
-
-        {
-          label:
-            "Crkveno venčanje",
-
-          time: "",
-
-          icon:
-            "church",
-
-          location:
-            "Lokacija i vreme biće naknadno potvrđeni",
-        },
-
-        {
-          label:
-            "Građansko venčanje",
-
-          time: "",
-
-          icon:
-            "civil",
-
-          location:
-            "Hotel Izvor, Aranđelovac",
-
-          note:
-            "Ceremonija na otvorenom",
-
-          mapLink:
-            "https://www.google.com/maps/search/?api=1&query=Hotel+Izvor+Arandjelovac",
-        },
-
-        {
-          label:
-            "Svadbeno slavlje",
-
-          time: "",
-
-          icon:
-            "restaurant",
-
-          location:
-            "Hotel Izvor, Aranđelovac",
-
-          mapLink:
-            "https://www.google.com/maps/search/?api=1&query=Hotel+Izvor+Arandjelovac",
-        },
+        { time: "Oko 12:00", label: "Okupljanje kod mlade", icon: "gathering", note: "Adresu okupljanja javićemo naknadno." },
+        { time: "12:30", label: "Polazak ka crkvi", icon: "guests" },
+        { time: "13:00", label: "Crkveno venčanje", icon: "church", note: "U Hramu Svetih apostola Petra i Pavla. Termin čeka potvrdu." },
+        { time: "13:30–14:00", label: "Zajedničko fotografisanje", icon: "guests", note: "Ispred crkve." },
+        { time: "14:30–15:30", label: "Piće dobrodošlice", icon: "restaurant", note: "Vidimo se u Hotelu Izvor." },
+        { time: "16:00", label: "Predjelo uz muziku", icon: "dinner", note: "Zauzimamo mesta za stolovima na otvorenom." },
+        { time: "16:30", label: "Dolazak mladenaca i prvi ples", icon: "rings" },
+        { time: "17:00", label: "Građansko venčanje", icon: "civil", note: "Posle ceremonije sledi bacanje bidermajera. Termin ceremonije čeka potvrdu." },
+        { time: "17:15", label: "Svečana večera", icon: "dinner", note: "Služi se glavno jelo." },
+        { time: "18:00", label: "Vreme je za ples", icon: "party" },
+        { time: "21:00", label: "Svadbena torta", icon: "cake" },
+        { time: "Oko 23:00", label: "Planirani završetak proslave", icon: "party" },
       ],
 
       /* =========================
@@ -12567,67 +12519,23 @@ dateISO:
             ====================== */
 
             events: [
-              {
-                label:
-                  "Treffen bei der Braut",
-
-                time: "",
-
-                icon:
-                  "gathering",
-
-                location:
-                  "Der genaue Ort wird noch bekannt gegeben",
-              },
-
-              {
-                label:
-                  "Kirchliche Trauung",
-
-                time: "",
-
-                icon:
-                  "church",
-
-                location:
-                  "Ort und Uhrzeit werden noch bekannt gegeben",
-              },
-
-              {
-                label:
-                  "Standesamtliche Trauung",
-
-                time: "",
-
-                icon:
-                  "civil",
-
-                location:
-                  "Hotel Izvor, Aranđelovac",
-
-                note:
-                  "Zeremonie im Freien",
-
-                mapLink:
-                  "https://www.google.com/maps/search/?api=1&query=Hotel+Izvor+Arandjelovac",
-              },
-
-              {
-                label:
-                  "Hochzeitsfeier",
-
-                time: "",
-
-                icon:
-                  "restaurant",
-
-                location:
-                  "Hotel Izvor, Aranđelovac",
-
-                mapLink:
-                  "https://www.google.com/maps/search/?api=1&query=Hotel+Izvor+Arandjelovac",
-              },
+              { time: "Ca. 12:00", label: "Treffen bei der Braut", icon: "gathering", note: "Die Adresse geben wir noch bekannt." },
+              { time: "12:30", label: "Abfahrt zur Kirche", icon: "guests" },
+              { time: "13:00", label: "Kirchliche Trauung", icon: "church", note: "In der Kirche der Heiligen Apostel Petrus und Paulus. Die Uhrzeit wird noch bestätigt." },
+              { time: "13:30–14:00", label: "Gemeinsame Fotos", icon: "guests", note: "Vor der Kirche." },
+              { time: "14:30–15:30", label: "Sektempfang", icon: "restaurant", note: "Wir treffen uns im Hotel Izvor." },
+              { time: "16:00", label: "Vorspeise mit Musik", icon: "dinner", note: "Wir nehmen an den Tischen im Freien Platz." },
+              { time: "16:30", label: "Einzug des Brautpaars und erster Tanz", icon: "rings" },
+              { time: "17:00", label: "Standesamtliche Trauung", icon: "civil", note: "Anschließend wird der Brautstrauß geworfen. Die Uhrzeit der Trauung wird noch bestätigt." },
+              { time: "17:15", label: "Festessen", icon: "dinner", note: "Der Hauptgang wird serviert." },
+              { time: "18:00", label: "Die Tanzfläche öffnet", icon: "party" },
+              { time: "21:00", label: "Hochzeitstorte", icon: "cake" },
+              { time: "Ca. 23:00", label: "Voraussichtliches Ende der Feier", icon: "party" },
             ],
+
+            weddingVenues: {
+              church: { name: "Kirche der Heiligen Apostel Petrus und Paulus" },
+            },
 
             /* =====================
                DRESS CODE
@@ -12741,6 +12649,26 @@ dateISO:
         },
       },
     }),
+
+    plannerContact: {
+      name: "Sofija Muljus",
+      phone: "+381 66 213233",
+    },
+
+    weddingVenues: {
+      church: {
+        name: "Hram Svetih apostola Petra i Pavla",
+        address: "Aranđelovac",
+        mapLink: "https://www.google.com/maps/place/Orthodox+Church+of+the+Holy+Apostles+Peter+%26+Paul/@44.3131492,20.559008,705m/data=!3m2!1e3!4b1!4m6!3m5!1s0x47574d38498d40af:0xcf3fb18cc9eb93a2!8m2!3d44.3131492!4d20.5615829!16s%2Fg%2F11c5qpw3fh?hl=de-ch&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+        image: "/images/andjela-andrija-5/crkva.webp",
+      },
+      reception: {
+        name: "Hotel Izvor",
+        address: "Mišarska 2b, Aranđelovac",
+        mapLink: "https://www.google.com/maps/search/?api=1&query=Hotel+Izvor%2C+Mi%C5%A1arska+2b%2C+Aran%C4%91elovac",
+        image: "/images/andjela-andrija-5/hotel-izvor.webp",
+      },
+    },
 
     /* =========================
        PUTOVANJE I SMEŠTAJ
@@ -12868,6 +12796,7 @@ dateISO:
     },
   },
 },
+
 
 
 
