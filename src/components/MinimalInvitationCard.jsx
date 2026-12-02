@@ -1,12 +1,162 @@
 import { motion } from "framer-motion";
+import { useLayoutEffect } from "react";
 import MinimalRSVP from "./MinimalRSVP";
 import MinimalCountdown from "./MinimalCountdown";
 import "../styles/card.css";
 import "../styles/rsvp.css";
 import andjelaAndrijaStyles from "../styles/andjela-andrija-5.css?url";
 
+// AA5 only: small, one-time reveals as each element enters the visible screen.
+// No scroll listener, layout measurement on scroll, or animation on other slugs.
+const AA5_REVEAL_GROUPS = [
+  [".minimal-slug-andjela-andrija-5", [
+    [".minimal-invitation-kicker", "fade", 0],
+    [".minimal-invitation-monogram", "fade", 65],
+    [".minimal-invitation-names > span:first-child", "left", 120],
+    [".minimal-invitation-names > .minimal-invitation-amp", "soft", 180],
+    [".minimal-invitation-names > span:last-child", "right", 120],
+    [".minimal-invitation-text", "rise", 45],
+    [".minimal-invitation-date-label", "fade", 0],
+    [".minimal-invitation-date", "rise", 80],
+    [".aa5-program-original .minimal-section-title, .aa5-heading, .minimal-dresscode-editorial .minimal-section-title", "rise", 0],
+    [".aa5-program-original .minimal-timeline-icon", "soft", 0],
+    [".aa5-program-original .minimal-timeline-line", "line-vertical", 60],
+    [".aa5-program-original .minimal-timeline-time", "fade", 40],
+    [".aa5-program-original .minimal-timeline-title", "right", 85],
+    [".aa5-program-date", "fade", 0],
+    [".aa5-venue-art", "art", 0],
+    [".aa5-venue-label", "fade", 0],
+    [".aa5-venue-copy h4", "rise", 65],
+    [".aa5-venue-copy .aa5-address", "fade", 90],
+    [".aa5-map-link", "rise", 80],
+    [".minimal-dresscode-note-editorial", "fade", 0],
+    [".minimal-dresscode-role-title", "rise", 0],
+    [".minimal-dresscode-role-text", "rise", 65],
+    [".aa5-bridesmaids-eyebrow", "fade", 0],
+    [".aa5-bridesmaids-title", "rise", 65],
+    [".aa5-bridesmaids-divider", "line", 90],
+    [".aa5-bridesmaids-intro", "rise", 0],
+    [".aa5-bridesmaids-number", "soft", 0],
+    [".aa5-bridesmaids-item-copy h4", "right", 40],
+    [".aa5-bridesmaids-item-copy p", "rise", 80],
+    [".aa5-bridesmaids-closing-text", "rise", 0],
+    [".aa5-bridesmaids-closing-heart", "soft", 120],
+    [".minimal-invitation-note", "fade", 0],
+  ]],
+  [".minimal-rsvp-slug-andjela-andrija-5", [
+    [".minimal-rsvp-title", "rise", 0],
+    [".minimal-rsvp-subtitle", "rise", 70],
+    [".minimal-rsvp-divider", "line", 90],
+    [".aa5-form-body > .aa5-choices:first-child > legend", "rise", 0],
+  ]],
+  [".aa5-travel-with-contact", [
+    [".aa-travel-eyebrow, .aa-travel-card-eyebrow", "fade", 0],
+    [".aa-travel-title, .aa-travel-card-title", "rise", 60],
+    [".aa-travel-divider", "line", 90],
+    [".aa-travel-intro, .aa-travel-card-text", "rise", 0],
+    [".aa-travel-icon", "soft", 0],
+    [".aa-travel-link", "rise", 80],
+    [".aa-travel-hotel-copy", "right", 0],
+    [".aa-travel-hotel-arrow", "fade", 90],
+    [".aa-travel-footer", "fade", 0],
+  ]],
+  [".aa5-contact-section", [
+    [".aa5-contact-eyebrow", "fade", 0],
+    [".aa5-contact-heading h3", "rise", 50],
+    [".aa5-contact-hint", "rise", 80],
+    [".aa5-contact-person-copy", "right", 0],
+    [".aa5-contact-phone", "fade", 80],
+  ]],
+  [".aa5-finale", [
+    [".minimal-countdown-kicker", "fade", 0],
+    [".minimal-countdown-divider", "line", 80],
+    [".minimal-countdown-note", "rise", 0],
+    [".minimal-countdown-calendar-btn", "rise", 0],
+    [".minimal-countdown-calendar-hint", "fade", 75],
+    [".aa5-childhood-ending-small", "fade", 0],
+    [".aa5-childhood-ending-image", "photo", 0],
+    [".aa5-childhood-ending-text", "rise", 80],
+  ]],
+];
+
+function useAA5ScrollReveals(enabled, language) {
+  useLayoutEffect(() => {
+    if (!enabled || !window.IntersectionObserver) return;
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (preference.matches) return;
+    const targets = new Set();
+    let observer;
+    const clear = (node) => {
+      node.removeAttribute("data-aa5-reveal");
+      node.removeAttribute("data-aa5-reveal-state");
+      node.style.removeProperty("--aa5-reveal-delay");
+    };
+    const show = (node, immediately = false) => {
+      observer?.unobserve(node);
+      if (immediately) clear(node);
+      else if (node.dataset.aa5RevealState === "pending") {
+        node.dataset.aa5RevealState = "shown";
+      }
+    };
+    const onFocus = (event) => {
+      let node = event.target;
+      while (node instanceof Element) {
+        if (targets.has(node)) show(node, true);
+        node = node.parentElement;
+      }
+    };
+    const onAnimationEnd = (event) => {
+      if (targets.has(event.target) && event.animationName.startsWith("aa5-scroll-")) {
+        clear(event.target);
+      }
+    };
+    const onPreference = (event) => {
+      if (event.matches) {
+        observer?.disconnect();
+        targets.forEach(clear);
+      }
+    };
+    try {
+      observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) show(entry.target);
+        });
+      }, { root: null, rootMargin: "0px 0px 12px 0px", threshold: 0 });
+      AA5_REVEAL_GROUPS.forEach(([rootSelector, group]) => {
+        document.querySelectorAll(rootSelector).forEach((root) => {
+          group.forEach(([selector, effect, delay]) => {
+            root.querySelectorAll(selector).forEach((node) => {
+              if (targets.has(node)) return;
+              targets.add(node);
+              node.dataset.aa5Reveal = effect;
+              node.dataset.aa5RevealState = "pending";
+              node.style.setProperty("--aa5-reveal-delay", `${delay}ms`);
+              observer.observe(node);
+            });
+          });
+        });
+      });
+    } catch {
+      observer?.disconnect();
+      targets.forEach(clear);
+      return;
+    }
+    document.addEventListener("focusin", onFocus);
+    document.addEventListener("animationend", onAnimationEnd);
+    preference.addEventListener?.("change", onPreference);
+    return () => {
+      observer.disconnect();
+      targets.forEach(clear);
+      document.removeEventListener("focusin", onFocus);
+      document.removeEventListener("animationend", onAnimationEnd);
+      preference.removeEventListener?.("change", onPreference);
+    };
+  }, [enabled, language]);
+}
+
 function MinimalInvitationCard({ brideName, groomName, details = {}, backgroundImage, slug, type, script = "latin", language = "sr", }) {
     const isAndjelaAndrija5 = slug === "andjela-andrija-5";
+    useAA5ScrollReveals(isAndjelaAndrija5, language);
     const safeBrideName = brideName || "Bride";
     const safeGroomName = groomName || "Groom";
     const finalBg = backgroundImage || "/images/minimal-bg.jpg";
@@ -90,7 +240,7 @@ function MinimalInvitationCard({ brideName, groomName, details = {}, backgroundI
         <link rel="stylesheet" href={andjelaAndrijaStyles} precedence="andjela-andrija-5" />
       )}
 
-      <motion.section className={`minimal-invitation-card minimal-slug-${slug || ""}`} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
+      <motion.section className={`minimal-invitation-card minimal-slug-${slug || ""}`} initial={isAndjelaAndrija5 ? false : { opacity: 0, y: 24 }} animate={isAndjelaAndrija5 ? undefined : { opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
 
         <div className="minimal-invitation-bg" style={{ backgroundImage: `url(${finalBg})` }}/>
 
@@ -396,16 +546,7 @@ function MinimalInvitationCard({ brideName, groomName, details = {}, backgroundI
             </div>)}
 
           {slug === "andjela-andrija-5" && (
-            <motion.section
-              className="aa5-bridesmaids-card"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.7,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              viewport={{ once: true, amount: 0.2 }}
-            >
+            <section className="aa5-bridesmaids-card">
               <p className="aa5-bridesmaids-eyebrow">
                 {language === "de"
                   ? "FÜR UNSERE BRAUTJUNGFERN"
@@ -483,11 +624,17 @@ function MinimalInvitationCard({ brideName, groomName, details = {}, backgroundI
               </div>
 
               <p className="aa5-bridesmaids-closing">
-                {language === "de"
-                  ? "Danke, dass ihr an unserer Seite seid und diesen Tag noch besonderer macht. ♡"
-                  : "Hvala vam što ćete biti uz nas i što ćete ovaj dan učiniti još posebnijim. ♡"}
+                <span className="aa5-bridesmaids-closing-text">
+                  {language === "de"
+                    ? "Danke, dass ihr an unserer Seite seid und diesen Tag noch besonderer macht."
+                    : "Hvala vam što ćete biti uz nas i što ćete ovaj dan učiniti još posebnijim."}
+                </span>
+                <svg className="aa5-bridesmaids-closing-heart" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M12 20S3 14.2 3 8.8C3 3.8 9.1 2.3 12 7c2.9-4.7 9-3.2 9 1.8C21 14.2 12 20 12 20Z" />
+                </svg>
               </p>
-            </motion.section>
+            </section>
           )}
 
           {!isAndjelaAndrija5 && details.mapLink && (<div className="minimal-location-section">
@@ -514,7 +661,7 @@ function MinimalInvitationCard({ brideName, groomName, details = {}, backgroundI
 
 
       {slug === "andjela-andrija-5" &&
-            details?.foreignGuests?.enabled && (<motion.section className="aa-travel-section aa5-travel-with-contact" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} viewport={{ once: true, amount: 0.15 }}>
+            details?.foreignGuests?.enabled && (<section className="aa-travel-section aa5-travel-with-contact">
 
             <div className="aa-travel-inner">
 
@@ -674,7 +821,7 @@ function MinimalInvitationCard({ brideName, groomName, details = {}, backgroundI
 
             </div>
 
-          </motion.section>)}
+          </section>)}
 
       {isAndjelaAndrija5 && !details?.foreignGuests?.enabled && (
         <AndjelaPlannerContact details={details} language={language} />
@@ -760,25 +907,7 @@ function MinimalInvitationCard({ brideName, groomName, details = {}, backgroundI
               <MinimalCountdown targetDate={details.dateISO} brideName={safeBrideName} groomName={safeGroomName} details={details} script={script} slug={slug} language={language}/>
             </div>
           )}
-  <motion.section
-    className="aa5-childhood-ending"
-    initial={{
-      opacity: 0,
-      y: 24,
-    }}
-    whileInView={{
-      opacity: 1,
-      y: 0,
-    }}
-    transition={{
-      duration: 0.8,
-      ease: [0.22, 1, 0.36, 1],
-    }}
-    viewport={{
-      once: true,
-      amount: 0.25,
-    }}
-  >
+  <section className="aa5-childhood-ending">
     <div className="aa5-childhood-ending-inner">
       <span className="aa5-childhood-ending-small">
         A &amp; A
@@ -799,7 +928,7 @@ function MinimalInvitationCard({ brideName, groomName, details = {}, backgroundI
           : "Od prvih zagrljaja do ovog posebnog dana."}
       </p>
     </div>
-  </motion.section>
+  </section>
         </div>
       )}
 
@@ -975,10 +1104,7 @@ function AndjelaAndrijaWeddingDay({ details, language, iconMap }) {
               ? hotelLocation
               : (AA5_ESSENTIAL_NOTE_TIMES.has(start) ? event.note : event.location);
             return (
-              <motion.div key={`${event.time}-${event.label}`} className="minimal-timeline-row"
-                initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.45, delay: index * 0.06 }}>
+              <div key={`${event.time}-${event.label}`} className="minimal-timeline-row">
                 <div className="minimal-timeline-left">
                   <div className="minimal-timeline-icon">
                     <img src={iconMap[eventIcon] || "/icons/guests.svg"} alt={event.label} />
@@ -995,7 +1121,7 @@ function AndjelaAndrijaWeddingDay({ details, language, iconMap }) {
                   </p>
                   <h4 className="minimal-timeline-title">{event.label}</h4>
                 </div>
-              </motion.div>
+              </div>
             );
           })}
         </div>
@@ -1022,9 +1148,7 @@ function AndjelaPlannerContact({ details, language }) {
   const t = ANDJELA_DAY_COPY[lang];
   const plannerContact = details.plannerContact || ANDJELA_PLANNER;
   return (
-    <motion.section className="aa5-contact-section" aria-labelledby="aa5-planner-title"
-      initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.5 }}>
+    <section className="aa5-contact-section" aria-labelledby="aa5-planner-title">
       <div className="aa5-contact-heading">
         <span className="aa5-contact-eyebrow">KONTAKT</span>
         <h3 id="aa5-planner-title">{t.contact}</h3>
@@ -1042,7 +1166,7 @@ function AndjelaPlannerContact({ details, language }) {
           <span>{plannerContact.phone}</span>
         </a>
       </div>
-    </motion.section>
+    </section>
   );
 }
 

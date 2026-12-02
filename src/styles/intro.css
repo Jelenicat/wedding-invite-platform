@@ -15527,3 +15527,72 @@ body,
 .efv-intro-has-language .efv-language-footer {
   color: #85766c !important;
 }
+
+/* =========================================
+   ANDJELA & ANDRIJA 5 — mirniji initials screen
+========================================= */
+
+.efv-initials-screen-framed .efv-initials-mark-framed {
+  animation: aa5InitialsFade 1800ms ease both !important;
+  transform: none !important;
+  filter: none !important;
+  will-change: opacity;
+}
+
+.efv-initials-screen-framed .efv-initial,
+.efv-initials-screen-framed .efv-slash {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translateZ(0);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+.efv-initials-screen-framed .efv-initial-bride,
+.efv-initials-screen-framed .efv-initial-groom {
+  transform: none !important;
+}
+
+@keyframes aa5InitialsFade {
+  0% {
+    opacity: 0;
+  }
+  18%,
+  76% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* AA5 only — stable monogram on iPhone; paste at end of intro.css.
+   Keep the duration set by the existing JSX; screen fade only. */
+.efv-intro-has-language .efv-initials-screen-framed {
+  animation: aa5-stable-initials-screen var(--efv-initials-duration, 2200ms) ease both !important;
+}
+.efv-intro-has-language .efv-initials-screen-framed .efv-initials-mark-framed,
+.efv-intro-has-language .efv-initials-screen-framed .efv-initials-mark-framed .efv-initial,
+.efv-intro-has-language .efv-initials-screen-framed .efv-initials-mark-framed .efv-slash,
+.efv-intro-has-language .efv-initials-screen-framed .efv-initials-mark-framed .efv-slash::before {
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+  translate: none !important;
+  scale: none !important;
+  rotate: none !important;
+  filter: none !important;
+  -webkit-clip-path: none !important;
+  clip-path: none !important;
+  opacity: 1 !important;
+}
+@keyframes aa5-stable-initials-screen {
+  0% { opacity: 0; }
+  16%, 80% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .efv-intro-has-language .efv-initials-screen-framed {
+    animation: none !important;
+  }
+}
