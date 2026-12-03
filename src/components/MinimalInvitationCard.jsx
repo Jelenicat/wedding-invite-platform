@@ -1025,7 +1025,7 @@ const ANDJELA_DAY_COPY = {
     reception: "Svadbeno slavlje",
     map: "Pogledaj lokaciju",
     contact: "Za sva pitanja",
-    contactHint: "Za sve informacije o venčanju možete se obratiti našoj organizatorki.",
+    contactHint: "Slobodno se obratite nama, našim porodicama ili organizatorki venčanja.",
   },
   de: {
     schedule: "Tagesablauf",
@@ -1037,7 +1037,7 @@ const ANDJELA_DAY_COPY = {
     reception: "Hochzeitsfeier",
     map: "Standort anzeigen",
     contact: "Für eure Fragen",
-    contactHint: "Bei Fragen rund um die Hochzeit könnt ihr euch an unsere Hochzeitsplanerin wenden.",
+    contactHint: "Wendet euch gerne an uns, unsere Familien oder unsere Hochzeitsplanerin.",
   },
 };
 
