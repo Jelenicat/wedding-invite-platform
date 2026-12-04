@@ -113,6 +113,150 @@ const MOBILE_BLOOM_POSES = {
   closing: [-22, 53, .77, -21],
 };
 
+// Mobile WebKit uses the WebP alpha directly. Both layers share one bitmap
+// rectangle in viewport coordinates, even while the browser toolbar collapses.
+function trackMobilePetals(card, root, bloom) {
+  let stops = [];
+  let centerY = 0, centerX = 0, baseWidth = 0, baseHeight = 0;
+  let frame = 0, settleUntil = 0, source = "", image, alpha;
+  const nearby = new Set();
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(paint);
+  }
+  function settle() {
+    settleUntil = performance.now() + 900;
+    schedule();
+  }
+
+  const visible = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (isIntersecting) nearby.add(target);
+      else nearby.delete(target);
+    }
+    settle();
+  }, { rootMargin: "120px 0px" });
+  let labels = new Set();
+  function layout() {
+    const current = new Set(card.querySelectorAll(".fds-ink-white"));
+    for (const el of labels) if (!current.has(el)) {
+      visible.unobserve(el);
+      nearby.delete(el);
+    }
+    for (const el of current) if (!labels.has(el)) visible.observe(el);
+    labels = current;
+    const style = getComputedStyle(bloom);
+    centerY = parseFloat(style.top);
+    centerX = parseFloat(style.left);
+    baseWidth = parseFloat(style.width);
+    baseHeight = parseFloat(style.height);
+    stops = Array.from(card.querySelectorAll("[data-fds-chapter]"), el => ({
+      at: scrollY + el.getBoundingClientRect().top + el.offsetHeight / 2,
+      pose: MOBILE_BLOOM_POSES[el.dataset.fdsChapter] || MOBILE_BLOOM_POSES.cover,
+    }));
+    const url = style.backgroundImage.match(/^url\(["']?(.*?)["']?\)$/)?.[1] || "";
+    if (url !== source) {
+      source = url;
+      alpha = null;
+      if (image) image.onload = null;
+      image = new Image();
+      image.onload = () => {
+        // Fully opaque and fully transparent regions need no mask at all.
+        const canvas = document.createElement("canvas");
+        canvas.width = canvas.height = 32;
+        const ctx = canvas.getContext("2d", { willReadFrequently: true });
+        try {
+          ctx.drawImage(image, 0, 0, 32, 32);
+          alpha = ctx.getImageData(0, 0, 32, 32).data;
+        } catch { alpha = null; }
+        settle();
+      };
+      if (url) image.src = url;
+    }
+    settle();
+  }
+
+  function coverage(box, x, y, w, h) {
+    if (box.right <= x || box.left >= x+w || box.bottom <= y || box.top >= y+h) return "off";
+    if (!alpha) return "edge";
+    const col = px => Math.floor((px-x)*32/w);
+    const row = px => Math.floor((px-y)*32/h);
+    const left = col(box.left)-1, right = col(box.right)+1;
+    const top = row(box.top)-1, bottom = row(box.bottom)+1;
+    let opaque = left >= 0 && top >= 0 && right < 32 && bottom < 32;
+    let clear = true;
+    for (let j=Math.max(0,top); j<=Math.min(31,bottom); j++) {
+      for (let i=Math.max(0,left); i<=Math.min(31,right); i++) {
+        const a = alpha[(j*32+i)*4+3];
+        if (a < 254) opaque = false;
+        if (a > 1) clear = false;
+        if (!opaque && !clear) return "edge";
+      }
+    }
+    return opaque ? "on" : clear ? "off" : "edge";
+  }
+
+  function paint(now) {
+    frame = 0;
+    if (!stops.length) return;
+    const pos = scrollY + centerY;
+    const i = stops.findIndex(stop => stop.at >= pos);
+    const end = i < 0 ? stops[stops.length-1] : stops[i];
+    const start = i > 0 ? stops[i-1] : end;
+    const t = Math.max(0, Math.min(1,(pos-start.at)/Math.max(1,end.at-start.at)));
+    const mix = t*t*(3-2*t);
+    const pose = reduced.matches ? MOBILE_BLOOM_POSES.cover :
+      start.pose.map((a,k) => a + (end.pose[k]-a)*mix);
+    const cx = centerX * (1+pose[0]/50), cy = centerY * (1+pose[1]/50);
+    const boxes = Array.from(nearby, el => [el, el.getBoundingClientRect()]);
+    bloom.style.transform = `translate3d(calc(-50% + ${cx-centerX}px),calc(-50% + ${cy-centerY}px),0) scale(${pose[2]})`;
+    if (!image?.naturalWidth) return;
+    const fit = pose[2]*Math.min(baseWidth/image.naturalWidth,baseHeight/image.naturalHeight);
+    const w = image.naturalWidth*fit, h = image.naturalHeight*fit;
+    const x = cx-w/2, y = cy-h/2;
+    for (const [el, box] of boxes) {
+      const mode = coverage(box,x,y,w,h);
+      if (el.dataset.fdsCoverage !== mode) el.dataset.fdsCoverage = mode;
+      if (mode === "edge") {
+        el.style.setProperty("--fds-mask-offset", `${x-box.left}px ${y-box.top}px`);
+        el.style.setProperty("--fds-mask-size", `${w}px ${h}px`);
+      }
+    }
+    if (now < settleUntil) schedule();
+  }
+  const size = new ResizeObserver(layout);
+  size.observe(card);
+  size.observe(bloom);
+  const content = new MutationObserver(layout);
+  content.observe(card, { childList: true, subtree: true });
+  const theme = new MutationObserver(layout);
+  theme.observe(root, { attributes: true, attributeFilter: ["data-fds-palette", "style"] });
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", layout);
+  document.fonts?.addEventListener("loadingdone", layout);
+  reduced.addEventListener("change", settle);
+  layout();
+  return () => {
+    size.disconnect();
+    content.disconnect();
+    theme.disconnect();
+    visible.disconnect();
+    window.removeEventListener("scroll", schedule);
+    window.removeEventListener("resize", layout);
+    document.fonts?.removeEventListener("loadingdone", layout);
+    reduced.removeEventListener("change", settle);
+    if (image) image.onload = null;
+    cancelAnimationFrame(frame);
+    bloom.style.removeProperty("transform");
+    for (const el of labels) {
+      delete el.dataset.fdsCoverage;
+      el.style.removeProperty("--fds-mask-offset");
+      el.style.removeProperty("--fds-mask-size");
+    }
+  };
+}
+
 function FdsPetals({ cardRef, phase, language, scrollScene }) {
   const imageId = `fds-ink-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   const bloomRef = useRef(null);
@@ -127,6 +271,8 @@ function FdsPetals({ cardRef, phase, language, scrollScene }) {
     const masks = masksRef.current;
     if (phase !== "open" || !root || !bloom || !image || !masks) return;
 
+    if (scrollScene) return trackMobilePetals(card, root, bloom);
+
     const svg = "http://www.w3.org/2000/svg";
     const photo = new Image();
     const activeMasks = new Map();
@@ -136,9 +282,6 @@ function FdsPetals({ cardRef, phase, language, scrollScene }) {
     let imageHeight;
     let frame = 0;
     let movingUntil = 0;
-    let stops = [];
-    let bloomCenter = 0;
-    let lastPose = "";
     const nearby = new Set();
     const visibility = window.IntersectionObserver ? new IntersectionObserver(entries => {
       for (const entry of entries) {
@@ -150,38 +293,6 @@ function FdsPetals({ cardRef, phase, language, scrollScene }) {
       }
       schedule();
     }, { rootMargin: "180px 0px" }) : null;
-
-    function layoutChanged() {
-      if (scrollScene) {
-        bloomCenter = parseFloat(getComputedStyle(bloom).top) || window.innerHeight / 2;
-        stops = Array.from(card.querySelectorAll("[data-fds-chapter]"), section => {
-          const rect = section.getBoundingClientRect();
-          return {
-            center: window.scrollY + rect.top + rect.height / 2,
-            pose: MOBILE_BLOOM_POSES[section.dataset.fdsChapter] || MOBILE_BLOOM_POSES.cover,
-          };
-        });
-      }
-      followMotion();
-    }
-
-    function moveBloom() {
-      if (!scrollScene || !stops.length) return;
-      const center = window.scrollY + bloomCenter;
-      const nextIndex = stops.findIndex(stop => stop.center >= center);
-      const next = nextIndex < 0 ? stops.at(-1) : stops[nextIndex];
-      const prev = nextIndex > 0 ? stops[nextIndex - 1] : next;
-      const ratio = next === prev ? 0 : (center - prev.center) / Math.max(1, next.center - prev.center);
-      const eased = ratio * ratio * (3 - 2 * ratio);
-      const [x, y, scale, angle] = prev.pose.map((value, i) =>
-        (value + (next.pose[i] - value) * eased).toFixed(3)
-      );
-      const pose = `translate3d(calc(-50% + ${x}vw), calc(-50% + ${y}svh), 0) scale(${scale}) rotate(${angle}deg)`;
-      if (pose !== lastPose) {
-        bloom.style.setProperty("--fds-scroll-pose", pose);
-        lastPose = pose;
-      }
-    }
 
     function updateMasks() {
       const current = new Set(card.querySelectorAll(".fds-ink-white"));
@@ -218,13 +329,12 @@ function FdsPetals({ cardRef, phase, language, scrollScene }) {
     }
 
     function followMotion() {
-      movingUntil = performance.now() + (scrollScene ? 140 : 1200);
+      movingUntil = performance.now() + 1200;
       schedule();
     }
 
     function paint(now) {
       frame = 0;
-      moveBloom();
       const style = getComputedStyle(bloom);
       const url = style.backgroundImage.match(/^url\(["']?(.*?)["']?\)$/)?.[1] || "";
       if (url !== source) {
@@ -290,25 +400,25 @@ function FdsPetals({ cardRef, phase, language, scrollScene }) {
           (node.matches(".fds-ink-white") || node.querySelector(".fds-ink-white"))));
       if (inkChanged) {
         updateMasks();
-        layoutChanged();
+        followMotion();
       }
     });
     contentObserver.observe(card, { childList: true, subtree: true });
-    const resizeObserver = window.ResizeObserver ? new ResizeObserver(layoutChanged) : null;
+    const resizeObserver = window.ResizeObserver ? new ResizeObserver(followMotion) : null;
     resizeObserver?.observe(card);
     photo.addEventListener("load", followMotion);
-    document.fonts?.addEventListener("loadingdone", layoutChanged);
+    document.fonts?.addEventListener("loadingdone", followMotion);
     window.addEventListener("scroll", followMotion, { capture: true, passive: true });
-    window.addEventListener("resize", layoutChanged, { passive: true });
+    window.addEventListener("resize", followMotion, { passive: true });
     updateMasks();
-    layoutChanged();
+    followMotion();
 
     return () => {
       window.cancelAnimationFrame(frame);
       window.removeEventListener("scroll", followMotion, true);
-      window.removeEventListener("resize", layoutChanged);
+      window.removeEventListener("resize", followMotion);
       photo.removeEventListener("load", followMotion);
-      document.fonts?.removeEventListener("loadingdone", layoutChanged);
+      document.fonts?.removeEventListener("loadingdone", followMotion);
       resizeObserver?.disconnect();
       stateObserver.disconnect();
       contentObserver.disconnect();

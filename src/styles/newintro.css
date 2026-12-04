@@ -7052,3 +7052,16 @@ html:has(.bb.bb-card) {
     transition: none;
   }
 }
+
+.fds-root[data-fds-scroll-scene] .fds-scene-bloom {
+  will-change: transform;
+  transition: none;
+}
+.fds-root[data-fds-scroll-scene] .fds-ink-white[data-fds-coverage="on"] {
+  visibility: visible;
+}
+.fds-root[data-fds-scroll-scene] .fds-ink-white[data-fds-coverage="edge"] {
+  visibility: visible;
+  -webkit-mask: var(--fds-bloom) var(--fds-mask-offset) / var(--fds-mask-size) no-repeat;
+  mask: var(--fds-bloom) var(--fds-mask-offset) / var(--fds-mask-size) no-repeat;
+}
