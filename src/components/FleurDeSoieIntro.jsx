@@ -119,6 +119,10 @@ function trackMobilePetals(card, root, bloom) {
   let stops = [];
   let centerY = 0, centerX = 0, baseWidth = 0, baseHeight = 0;
   let frame = 0, settleUntil = 0, source = "", image, alpha;
+  let drawnScroll = null;
+  let lastFrameTime = 0;
+  let lastTransform = "";
+  const edgeBoxes = new WeakMap();
   const nearby = new Set();
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -190,7 +194,9 @@ function trackMobilePetals(card, root, bloom) {
     for (let j=Math.max(0,top); j<=Math.min(31,bottom); j++) {
       for (let i=Math.max(0,left); i<=Math.min(31,right); i++) {
         const a = alpha[(j*32+i)*4+3];
-        if (a < 254) opaque = false;
+        // The supplied petals are nearly solid (typically 252/255).
+        // Only outlines and translucent pixels need a moving raster mask.
+        if (a < 246) opaque = false;
         if (a > 1) clear = false;
         if (!opaque && !clear) return "edge";
       }
@@ -219,7 +225,16 @@ function trackMobilePetals(card, root, bloom) {
   function paint(now) {
     frame = 0;
     if (!stops.length) return;
-    const pos = scrollY + centerY;
+    const targetScroll = window.scrollY;
+    const delta = Math.min(now - lastFrameTime, 48);
+    lastFrameTime = now;
+    if (drawnScroll === null || reduced.matches || Math.abs(targetScroll - drawnScroll) < 0.2) {
+      drawnScroll = targetScroll;
+    } else {
+      drawnScroll += (targetScroll - drawnScroll) * (1 - Math.exp(-delta / 38));
+      schedule();
+    }
+    const pos = drawnScroll + centerY;
     const i = stops.findIndex(stop => stop.at >= pos);
     const end = i < 0 ? stops[stops.length-1] : stops[i];
     const start = i > 0 ? stops[i-1] : end;
@@ -229,7 +244,11 @@ function trackMobilePetals(card, root, bloom) {
       start.pose.map((a,k) => a + (end.pose[k]-a)*mix);
     const cx = centerX * (1+pose[0]/50), cy = centerY * (1+pose[1]/50);
     const boxes = Array.from(nearby, el => [el, el.getBoundingClientRect()]);
-    bloom.style.transform = `translate3d(calc(-50% + ${cx-centerX}px),calc(-50% + ${cy-centerY}px),0) scale(${pose[2]})`;
+    const transform = `translate3d(calc(-50% + ${cx-centerX}px),calc(-50% + ${cy-centerY}px),0) scale(${pose[2]})`;
+    if (lastTransform !== transform) {
+      bloom.style.transform = transform;
+      lastTransform = transform;
+    }
     if (!image?.naturalWidth) return;
     const fit = pose[2]*Math.min(baseWidth/image.naturalWidth,baseHeight/image.naturalHeight);
     const w = image.naturalWidth*fit, h = image.naturalHeight*fit;
@@ -246,8 +265,13 @@ function trackMobilePetals(card, root, bloom) {
       const mode = coverage(box,x,y,w,h);
       if (el.dataset.fdsCoverage !== mode) el.dataset.fdsCoverage = mode;
       if (mode === "edge") {
-        el.style.setProperty("--fds-mask-offset", `${x-box.left}px ${y-box.top}px`);
-        el.style.setProperty("--fds-mask-size", `${w}px ${h}px`);
+        const previous = edgeBoxes.get(el);
+        const left = x - box.left, top = y - box.top;
+        if (!previous || previous.left !== left || previous.top !== top)
+          el.style.setProperty("--fds-mask-offset", `${left}px ${top}px`);
+        if (!previous || previous.w !== w || previous.h !== h)
+          el.style.setProperty("--fds-mask-size", `${w}px ${h}px`);
+        edgeBoxes.set(el, { left, top, w, h });
       }
     }
     if (now < settleUntil) schedule();
