@@ -6988,10 +6988,11 @@ html:has(.bb.bb-card) {
   color: var(--fds-open-ink);
 }
 .fds-root .fds-intro-cta {
-  max-inline-size: 13ch;
-  font: 790 clamp(.6rem, 2.2vw, .72rem)/1.34 var(--fds-sans);
-  text-transform: uppercase;
-  letter-spacing: .14em;
+  max-inline-size: 100%;
+  font: 400 clamp(1.9rem, 8vw, 2.85rem)/1.08 var(--fds-script);
+  letter-spacing: .012em;
+  text-wrap: balance;
+  text-shadow: 0 1px 8px color-mix(in srgb, var(--fds-shadow) 28%, transparent);
 }
 .fds-root .fds-intro-note { opacity: .9; font: 500 .75rem/1.37 var(--fds-sans); }
 
@@ -7041,38 +7042,13 @@ html:has(.bb.bb-card) {
   }
 }
 
-/* Na telefonu cvet pripada sekciji. Svila ostaje u fiksnoj pozadini. */
-@media (max-width: 699px), (hover: none) and (pointer: coarse) {
-  .fds-root:is([data-fds-palette="burgundy"], [data-fds-palette="black-ivory"]) {
-    --fds-mobile-floral-surface: var(--fds-intro-bg);
-  }
-  .fds-root .fds-scene-petals,
-  .fds-root .fds-ink-white {
-    display: none;
-  }
-  .fds-root[data-fds-phase="open"] :is(.fds-hero, .fds-floral-band) {
-    isolation: isolate;
-    color: var(--fds-petal-ink, var(--fds-hero-ink));
-    text-shadow: var(--fds-petal-text-shadow, none);
+/* Na telefonu se položaj ruže menja direktno sa skrolom. */
+.fds-root[data-fds-scroll-scene] .fds-scene-bloom {
+  inset-block-start: 50svh;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fds-root[data-fds-scroll-scene] .fds-scene-bloom {
+    transform: var(--fds-scroll-pose, translate3d(-50%, -50%, 0) rotate(-8deg));
     transition: none;
-    background-color: var(--fds-mobile-floral-surface, var(--fds-paper));
-  }
-  .fds-root[data-fds-phase="open"] :is(.fds-hero, .fds-floral-band)::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-    pointer-events: none;
-    background: var(--fds-bloom) center / cover no-repeat;
-    filter: var(--fds-bloom-filter);
-  }
-  .fds-root[data-fds-phase="open"] .fds-rsvp {
-    --fds-rsvp-ink: var(--fds-hero-ink);
-    --fds-rsvp-surface: var(--fds-form);
-    --fds-rsvp-border: var(--fds-band-border);
-    --fds-rsvp-scheme: var(--fds-band-scheme);
-  }
-  .fds-root[data-fds-phase="open"] .fds-rsvp :is(.fds-rsvp-form, .fds-rsvp-status) {
-    color: inherit;
   }
 }

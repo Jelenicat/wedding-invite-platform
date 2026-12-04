@@ -99,7 +99,21 @@ export function FdsInk({ children }) {
   );
 }
 
-function FdsPetals({ cardRef, phase, language }) {
+// Horizontal viewport %, vertical viewport %, scale and rotation.
+const MOBILE_BLOOM_POSES = {
+  cover: [0, -1, 1, -8],
+  welcome: [-14, -57, .88, -17],
+  occasion: [-1, 4, 1, -2],
+  schedule: [14, -65, .76, 1],
+  locations: [36, -44, .66, 6],
+  dress: [-34, 60, .73, -12],
+  gallery: [35, 46, .71, 12],
+  info: [21, -65, .79, -10],
+  rsvp: [0, 3, 1.14, 9],
+  closing: [-22, 53, .77, -21],
+};
+
+function FdsPetals({ cardRef, phase, language, scrollScene }) {
   const imageId = `fds-ink-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   const bloomRef = useRef(null);
   const imageRef = useRef(null);
@@ -122,11 +136,59 @@ function FdsPetals({ cardRef, phase, language }) {
     let imageHeight;
     let frame = 0;
     let movingUntil = 0;
+    let stops = [];
+    let bloomCenter = 0;
+    let lastPose = "";
+    const nearby = new Set();
+    const visibility = window.IntersectionObserver ? new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) nearby.add(entry.target);
+        else {
+          nearby.delete(entry.target);
+          entry.target.removeAttribute("data-fds-petals-visible");
+        }
+      }
+      schedule();
+    }, { rootMargin: "180px 0px" }) : null;
+
+    function layoutChanged() {
+      if (scrollScene) {
+        bloomCenter = parseFloat(getComputedStyle(bloom).top) || window.innerHeight / 2;
+        stops = Array.from(card.querySelectorAll("[data-fds-chapter]"), section => {
+          const rect = section.getBoundingClientRect();
+          return {
+            center: window.scrollY + rect.top + rect.height / 2,
+            pose: MOBILE_BLOOM_POSES[section.dataset.fdsChapter] || MOBILE_BLOOM_POSES.cover,
+          };
+        });
+      }
+      followMotion();
+    }
+
+    function moveBloom() {
+      if (!scrollScene || !stops.length) return;
+      const center = window.scrollY + bloomCenter;
+      const nextIndex = stops.findIndex(stop => stop.center >= center);
+      const next = nextIndex < 0 ? stops.at(-1) : stops[nextIndex];
+      const prev = nextIndex > 0 ? stops[nextIndex - 1] : next;
+      const ratio = next === prev ? 0 : (center - prev.center) / Math.max(1, next.center - prev.center);
+      const eased = ratio * ratio * (3 - 2 * ratio);
+      const [x, y, scale, angle] = prev.pose.map((value, i) =>
+        (value + (next.pose[i] - value) * eased).toFixed(3)
+      );
+      const pose = `translate3d(calc(-50% + ${x}vw), calc(-50% + ${y}svh), 0) scale(${scale}) rotate(${angle}deg)`;
+      if (pose !== lastPose) {
+        bloom.style.setProperty("--fds-scroll-pose", pose);
+        lastPose = pose;
+      }
+    }
 
     function updateMasks() {
       const current = new Set(card.querySelectorAll(".fds-ink-white"));
       for (const [element, { mask }] of activeMasks) {
         if (current.has(element)) continue;
+        visibility?.unobserve(element);
+        nearby.delete(element);
         mask.remove();
         activeMasks.delete(element);
       }
@@ -137,6 +199,7 @@ function FdsPetals({ cardRef, phase, language }) {
         const maskId = `${imageId}-${maskCount++}`;
         mask.id = maskId;
         mask.setAttribute("maskUnits", "objectBoundingBox");
+        mask.setAttribute("maskContentUnits", "userSpaceOnUse");
         mask.setAttribute("x", "0");
         mask.setAttribute("y", "0");
         mask.setAttribute("width", "1");
@@ -146,6 +209,7 @@ function FdsPetals({ cardRef, phase, language }) {
         masks.append(mask);
         element.style.setProperty("--fds-ink-mask", `url("#${maskId}")`);
         activeMasks.set(element, { mask, reference });
+        visibility?.observe(element);
       }
     }
 
@@ -154,12 +218,13 @@ function FdsPetals({ cardRef, phase, language }) {
     }
 
     function followMotion() {
-      movingUntil = performance.now() + 1200;
+      movingUntil = performance.now() + (scrollScene ? 140 : 1200);
       schedule();
     }
 
     function paint(now) {
       frame = 0;
+      moveBloom();
       const style = getComputedStyle(bloom);
       const url = style.backgroundImage.match(/^url\(["']?(.*?)["']?\)$/)?.[1] || "";
       if (url !== source) {
@@ -178,7 +243,7 @@ function FdsPetals({ cardRef, phase, language }) {
         const flower = bloom.getBoundingClientRect();
         const viewportWidth = window.innerWidth;
         const viewportHeight = window.innerHeight;
-        const candidates = [...activeMasks.keys()].map((element) => [element, element.getBoundingClientRect()]);
+        const candidates = Array.from(visibility ? nearby : activeMasks.keys(), element => [element, element.getBoundingClientRect()]);
         const scale = Math.min(parseFloat(style.width) / photo.naturalWidth, parseFloat(style.height) / photo.naturalHeight);
         const width = photo.naturalWidth * scale;
         const height = photo.naturalHeight * scale;
@@ -203,6 +268,7 @@ function FdsPetals({ cardRef, phase, language }) {
           if (!visible) continue;
 
           const record = activeMasks.get(element);
+          if (!record) continue;
           const transform = `matrix(${a} ${b} ${c} ${d} ${x - box.left} ${y - box.top})`;
           if (record.transform !== transform) {
             record.reference.setAttribute("transform", transform);
@@ -224,25 +290,25 @@ function FdsPetals({ cardRef, phase, language }) {
           (node.matches(".fds-ink-white") || node.querySelector(".fds-ink-white"))));
       if (inkChanged) {
         updateMasks();
-        followMotion();
+        layoutChanged();
       }
     });
     contentObserver.observe(card, { childList: true, subtree: true });
-    const resizeObserver = window.ResizeObserver ? new ResizeObserver(followMotion) : null;
+    const resizeObserver = window.ResizeObserver ? new ResizeObserver(layoutChanged) : null;
     resizeObserver?.observe(card);
     photo.addEventListener("load", followMotion);
-    document.fonts?.addEventListener("loadingdone", followMotion);
+    document.fonts?.addEventListener("loadingdone", layoutChanged);
     window.addEventListener("scroll", followMotion, { capture: true, passive: true });
-    window.addEventListener("resize", followMotion, { passive: true });
+    window.addEventListener("resize", layoutChanged, { passive: true });
     updateMasks();
-    followMotion();
+    layoutChanged();
 
     return () => {
       window.cancelAnimationFrame(frame);
       window.removeEventListener("scroll", followMotion, true);
-      window.removeEventListener("resize", followMotion);
+      window.removeEventListener("resize", layoutChanged);
       photo.removeEventListener("load", followMotion);
-      document.fonts?.removeEventListener("loadingdone", followMotion);
+      document.fonts?.removeEventListener("loadingdone", layoutChanged);
       resizeObserver?.disconnect();
       stateObserver.disconnect();
       contentObserver.disconnect();
@@ -250,9 +316,11 @@ function FdsPetals({ cardRef, phase, language }) {
         element.style.removeProperty("--fds-ink-mask");
         element.removeAttribute("data-fds-petals-visible");
       }
+      visibility?.disconnect();
+      bloom.style.removeProperty("--fds-scroll-pose");
       masks.replaceChildren();
     };
-  }, [cardRef, phase, language, imageId]);
+  }, [cardRef, phase, language, imageId, scrollScene]);
 
   return (
     <>
@@ -295,20 +363,20 @@ function FdsLanguageSwitcher({ controls }) {
 
 const MOBILE_SCENE_QUERY = "(max-width: 699px), (hover: none) and (pointer: coarse)";
 
-function useStaticFloralScene() {
-  const [staticScene, setStaticScene] = useState(
+function useMobileScene() {
+  const [mobileScene, setMobileScene] = useState(
     () => typeof window !== "undefined" && window.matchMedia(MOBILE_SCENE_QUERY).matches
   );
 
   useEffect(() => {
     const query = window.matchMedia(MOBILE_SCENE_QUERY);
-    const update = () => setStaticScene(query.matches);
+    const update = () => setMobileScene(query.matches);
     query.addEventListener("change", update);
     update();
     return () => query.removeEventListener("change", update);
   }, []);
 
-  return staticScene;
+  return mobileScene;
 }
 
 export function FleurDeSoieStage({
@@ -319,7 +387,7 @@ export function FleurDeSoieStage({
 }) {
   const [phase, setPhase] = useState("closed");
   const [chapter, setChapter] = useState("cover");
-  const staticScene = useStaticFloralScene();
+  const mobileScene = useMobileScene();
   const cardRef = useRef(null);
   const headingRef = useRef(null);
   const reduceMotion = useReducedMotion();
@@ -358,7 +426,7 @@ export function FleurDeSoieStage({
   }, [phase]);
 
   useEffect(() => {
-    if (phase !== "open" || staticScene || !window.IntersectionObserver) return;
+    if (phase !== "open" || !window.IntersectionObserver) return;
     const panels = [...(cardRef.current?.querySelectorAll("[data-fds-chapter]") || [])];
     const footer = cardRef.current?.querySelector("footer[data-fds-chapter]");
     const inFocus = new Set();
@@ -412,7 +480,7 @@ export function FleurDeSoieStage({
       endObserver.disconnect();
       window.removeEventListener("resize", observe);
     };
-  }, [phase, invitationProps.language, staticScene]);
+  }, [phase, invitationProps.language, mobileScene]);
 
   const locale = !introProps.language || introProps.language === "sr"
     ? introProps.script === "cyrillic" ? "sr-Cyrl" : "sr-Latn"
@@ -423,7 +491,8 @@ export function FleurDeSoieStage({
       className="fds-root"
       data-fds-palette={palette}
       data-fds-phase={phase}
-      data-fds-scene={phase === "open" ? (staticScene ? "cover" : chapter) : phase}
+      data-fds-scene={phase === "open" ? chapter : phase}
+      data-fds-scroll-scene={mobileScene ? "" : undefined}
       data-fds-pocket-face={assets.pocketFace || assets.pocket ? "" : undefined}
       lang={locale}
       style={{
@@ -440,7 +509,7 @@ export function FleurDeSoieStage({
     >
       <div className="fds-scene" aria-hidden="true">
         <div className="fds-scene-satin" />
-        {!staticScene && <FdsPetals cardRef={cardRef} phase={phase} language={invitationProps.language} />}
+        <FdsPetals cardRef={cardRef} phase={phase} language={invitationProps.language} scrollScene={mobileScene} />
       </div>
       <div ref={cardRef} className="fds-card-layer" aria-hidden={phase !== "open"} inert={phase !== "open"}>
         <Invitation {...invitationProps} headingRef={headingRef} />
