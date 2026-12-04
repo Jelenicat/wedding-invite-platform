@@ -139,7 +139,8 @@ function trackMobilePetals(card, root, bloom) {
   }, { rootMargin: "120px 0px" });
   let labels = new Set();
   function layout() {
-    const current = new Set(card.querySelectorAll(".fds-ink-white"));
+    const current = new Set(Array.from(card.querySelectorAll(".fds-ink-white"),
+      el => el.parentElement.matches(".fds-detail-icon") ? el.parentElement : el));
     for (const el of labels) if (!current.has(el)) {
       visible.unobserve(el);
       nearby.delete(el);
@@ -197,6 +198,24 @@ function trackMobilePetals(card, root, bloom) {
     return opaque ? "on" : clear ? "off" : "edge";
   }
 
+  // Color a single SVG silhouette. Separate thresholds keep the color steady
+  // when a petal edge hovers near the middle of a fine-line icon.
+  function updateIcon(icon, box, x, y, width, height) {
+    let opacity = 0;
+    for (const u of [0.25, 0.5, 0.75]) {
+      for (const v of [0.25, 0.5, 0.75]) {
+        const col = Math.floor(32 * (box.left + box.width * u - x) / width);
+        const row = Math.floor(32 * (box.top + box.height * v - y) / height);
+        if (col >= 0 && col < 32 && row >= 0 && row < 32) {
+          opacity += alpha[(row * 32 + col) * 4 + 3];
+        }
+      }
+    }
+    const fraction = opacity / (9 * 255);
+    if (fraction >= 0.65 && !icon.style.color) icon.style.color = "var(--fds-petal-ink)";
+    if (fraction <= 0.35 && icon.style.color) icon.style.removeProperty("color");
+  }
+
   function paint(now) {
     frame = 0;
     if (!stops.length) return;
@@ -215,7 +234,15 @@ function trackMobilePetals(card, root, bloom) {
     const fit = pose[2]*Math.min(baseWidth/image.naturalWidth,baseHeight/image.naturalHeight);
     const w = image.naturalWidth*fit, h = image.naturalHeight*fit;
     const x = cx-w/2, y = cy-h/2;
-    for (const [el, box] of boxes) {
+    for (const [target, box] of boxes) {
+      const icon = target.classList.contains("fds-detail-icon");
+      const el = icon ? target.querySelector(".fds-ink-white") : target;
+      if (icon && alpha) {
+        el.removeAttribute("data-fds-coverage");
+        updateIcon(target, box, x, y, w, h);
+        continue;
+      }
+      if (icon) target.style.removeProperty("color");
       const mode = coverage(box,x,y,w,h);
       if (el.dataset.fdsCoverage !== mode) el.dataset.fdsCoverage = mode;
       if (mode === "edge") {
@@ -249,7 +276,10 @@ function trackMobilePetals(card, root, bloom) {
     if (image) image.onload = null;
     cancelAnimationFrame(frame);
     bloom.style.removeProperty("transform");
-    for (const el of labels) {
+    for (const target of labels) {
+      const icon = target.classList.contains("fds-detail-icon");
+      if (icon) target.style.removeProperty("color");
+      const el = icon ? target.querySelector(".fds-ink-white") : target;
       delete el.dataset.fdsCoverage;
       el.style.removeProperty("--fds-mask-offset");
       el.style.removeProperty("--fds-mask-size");
