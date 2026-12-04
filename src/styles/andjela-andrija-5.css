@@ -1636,3 +1636,60 @@ https://a-hotel-izvor.com/rs/hotel-izvor/kontakt.html
     animation: none !important;
   }
 }
+
+
+
+/* AA5 — Hotel Izvor: diskretno obaveštenje o popustu. */
+.aa-travel-section.aa5-travel-with-contact .aa-travel-card--stay .aa5-hotel-discount {
+  grid-column: 1 / -1;
+  position: relative;
+  min-width: 0;
+  max-width: none;
+  margin: .55rem 0 0;
+  padding: .12rem 0 .12rem .95rem;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  text-align: left;
+}
+.aa-travel-section.aa5-travel-with-contact .aa-travel-card--stay .aa5-hotel-discount-line {
+  position: absolute;
+  inset: .12rem auto .12rem 0;
+  width: 1px;
+  background: var(--aa5-end-accent, #9b8a7c);
+  opacity: .48;
+  pointer-events: none;
+  transform-origin: center top;
+}
+.aa-travel-section.aa5-travel-with-contact .aa-travel-card--stay .aa5-hotel-discount-heading {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  margin: 0 0 .38rem;
+}
+.aa-travel-section.aa5-travel-with-contact .aa-travel-card--stay .aa5-hotel-discount-icon {
+  display: block;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  color: var(--aa5-end-accent, #8a7b6e);
+}
+.aa-travel-section.aa5-travel-with-contact .aa-travel-card--stay .aa5-hotel-discount-title {
+  min-width: 0;
+  font: italic 500 clamp(1.08rem, 4.1vw, 1.22rem)/1.25 var(--aa5-end-serif, "Cormorant Garamond", Georgia, serif);
+  color: var(--aa5-end-ink, #514943);
+}
+.aa-travel-section.aa5-travel-with-contact .aa-travel-card--stay .aa5-hotel-discount-text {
+  margin: 0;
+  font: 400 var(--aa5-body, 1.1rem)/1.45 var(--aa5-end-serif, "Cormorant Garamond", Georgia, serif);
+  color: var(--aa5-end-muted, #746b61);
+  overflow-wrap: break-word;
+}
+@media (max-width: 600px) {
+  .aa-travel-section.aa5-travel-with-contact .aa-travel-card--stay .aa5-hotel-discount {
+    padding-inline-start: .75rem;
+    margin-top: .4rem;
+  }
+}
+/* Koristi postojeći AA5 IntersectionObserver i njegove animacije.
+   Bez JavaScript-a ili uz reduced motion obaveštenje ostaje vidljivo. */

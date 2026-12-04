@@ -58,6 +58,10 @@ const AA5_REVEAL_GROUPS = [
     [".aa-travel-link", "rise", 80],
     [".aa-travel-hotel-copy", "right", 0],
     [".aa-travel-hotel-arrow", "fade", 90],
+    [".aa5-hotel-discount-line", "line-vertical", 0],
+    [".aa5-hotel-discount-icon", "fade", 100],
+    [".aa5-hotel-discount-title", "rise", 140],
+    [".aa5-hotel-discount-text", "rise", 220],
     [".aa-travel-footer", "fade", 0],
   ]],
   [".aa5-contact-section", [
@@ -802,6 +806,26 @@ function MinimalInvitationCard({ brideName, groomName, details = {}, backgroundI
                                     <span>{language === "de" ? "Karte" : "Mapa"}</span>
 
                                   </a>)}
+
+                                {isAndjelaAndrija5 && hotel.name === "Hotel Izvor" && (
+                                  <div className="aa5-hotel-discount">
+                                    <span className="aa5-hotel-discount-line" aria-hidden="true" />
+                                    <div className="aa5-hotel-discount-heading">
+                                      <svg className="aa5-hotel-discount-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+                                        <rect x="3" y="8" width="18" height="4" rx="0.5" />
+                                        <path d="M5 12v9h14v-9M12 8v13M12 8H7.5a2.5 2.5 0 1 1 2.2-3.7L12 8Zm0 0h4.5a2.5 2.5 0 1 0-2.2-3.7L12 8Z" />
+                                      </svg>
+                                      <span className="aa5-hotel-discount-title">
+                                        {language === "de" ? "Ein Vorteil für unsere Gäste" : "Posebna pogodnost za naše goste"}
+                                      </span>
+                                    </div>
+                                    <p className="aa5-hotel-discount-text">
+                                      {language === "de"
+                                        ? "Für unsere Hochzeitsgäste gelten vergünstigte Übernachtungspreise. Meldet euch bei Interesse gerne bei uns."
+                                        : "Za naše goste obezbeđen je popust na noćenje. Ukoliko ste zainteresovani, slobodno nam se javite."}
+                                    </p>
+                                  </div>
+                                )}
 
                               </div>))}
 
