@@ -7278,6 +7278,95 @@ musicSrc: "/music/mina-dragan.mp3",
   },
 },
 
+/**
+ * Zapis za niz demoWedding u src/data/demoWedding.js.
+ * Ceo zapis je već umetnut u isporučenu verziju demoWedding.js.
+ */
+/**
+ * Zapis za niz demoWedding u src/data/demoWedding.js.
+ * Ceo zapis je već umetnut u isporučenu verziju demoWedding.js.
+ */
+{
+  slug: "fleur-de-soie-demo",
+  type: "wedding",
+  template: "fleur-de-soie",
+  script: "latin",
+  brideName: "Lana",
+  groomName: "Viktor",
+  weddingDate: "4. septembar 2027.",
+  weddingTime: "15:30",
+  venue: "Restoran Izlet, Topola",
+  rsvpDeadline: "22. avgusta 2027.",
+  rsvpDeadlineISO: "2027-08-22",
+  musicSrc: "/fleur-de-soie/audio/soie-nocturne.mp3",
+  details: {
+    ...createDetails({
+      date: "4. septembar 2027.",
+      dateISO: "2027-09-04T15:30:00+02:00",
+      venue: "Restoran Izlet, Topola",
+      locationName: "Restoran Izlet",
+      locationAddress: "Bulevar Vožda Karađorđa 137, Topola",
+      mapLink: "https://www.google.com/maps/search/?api=1&query=Restoran+Izlet%2C+Bulevar+Vo%C5%BEda+Kara%C4%91or%C4%91a+137%2C+Topola",
+      showLocationButton: true,
+      showCalendarButton: true,
+      calendarDurationHours: 6,
+      welcomeText: "Neke dane poželimo da pamtimo zauvek. Ovaj želimo da provedemo sa vama. Pridružite nam se da zajedno proslavimo naše venčanje.",
+      events: [
+        { time: "15:30", icon: "crkva", label: "Crkveno venčanje", location: "Oplenac, Topola" },
+        { time: "17:00", icon: "gathering", label: "Piće dobrodošlice", location: "Restoran Izlet, Topola" },
+        { time: "17:45", icon: "civil", label: "Građansko venčanje" },
+        { time: "19:00", icon: "dinner", label: "Svečana večera" },
+        { time: "20:30", icon: "party", label: "Prvi ples i slavlje" },
+      ],
+      showDressCode: true,
+      dressCodeTitle: "Dres kod",
+      dressCodeNote: "Večernja elegancija u toplim i prigušenim tonovima. Ove nijanse mogu da vam posluže kao inspiracija.",
+      dressCodePalette: [
+        { color: "#dac5a5", label: "Šampanj" },
+        { color: "#9b6571", label: "Puder" },
+        { color: "#747a5b", label: "Maslina" },
+        { color: "#582537", label: "Bordo" },
+      ],
+      dressCodeWomen: "Večernja haljina ili elegantan komplet.",
+      dressCodeMen: "Odelo u tamnom ili toplom neutralnom tonu.",
+      rsvpText: "Recite nam da li ćete nam se pridružiti.",
+      rsvpOptions: { individualGuests: true, maxGuests: 5, menu: false, allergies: true, guestGroup: false, fasting: false },
+      rsvpClosed: false,
+      showLanguageSwitcher: false,
+      defaultLanguage: "sr",
+      languages: ["sr"],
+    }),
+    weddingVenues: {
+      church: {
+        label: "Crkveno venčanje",
+        name: "Crkva Svetog Đorđa na Oplencu",
+        address: "Topola",
+        mapLink: "https://www.google.com/maps/search/?api=1&query=Crkva+Svetog+Djordja+Oplenac+Topola",
+      },
+      reception: {
+        label: "Svadbeno slavlje",
+        name: "Restoran Izlet",
+        address: "Bulevar Vožda Karađorđa 137, Topola",
+        mapLink: "https://www.google.com/maps/search/?api=1&query=Restoran+Izlet%2C+Bulevar+Vo%C5%BEda+Kara%C4%91or%C4%91a+137%2C+Topola",
+      },
+    },
+    fleurDeSoie: {
+      palette: "burgundy",
+      // Primer: palette: "dusty-rose",
+      // assets: { bloom: "/fleur-de-soie/images/petal-blush.webp", bloomFilter: "none" },
+      // assetsByPalette: { "dusty-blue": { silk: "/fleur-de-soie/images/ivory-white-satin.webp" } },
+      welcomeTitle: "Draga porodico i prijatelji",
+      showGallery: false,
+      guestInfo: [
+        { icon: "pin", title: "Dolazak automobilom", text: "Za dolazak na proslavu koristite mapu uz lokaciju restorana." },
+        { icon: "travel", title: "Smeštaj", text: "Ako dolazite iz drugog grada i treba vam pomoć oko smeštaja, pišite nam." },
+      ],
+      contacts: [{ name: "Lana i Viktor", role: "Pitanja o venčanju", email: "060123456" }],
+      closingText: "S ljubavlju",
+    },
+  },
+},
+
 
 
 

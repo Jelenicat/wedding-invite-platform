@@ -6295,3 +6295,748 @@ html:has(.bb.bb-card) {
 @keyframes perla-ink-out { to {opacity:0} }
 @media (orientation:landscape) and (max-height:510px) { .perla-emblem {width:min(43vh,44vw)} .perla-intro .perla-open-label {bottom:max(2%,env(safe-area-inset-bottom))} }
 @media (prefers-reduced-motion:reduce) { .perla-intro[data-opening="true"] :is(.perla-hinge,.perla-open-label,.perla-seams) {animation:none} }
+
+
+@font-face {
+  font-family: "FDS Cormorant";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url("/fleur-de-soie/fonts/cormorant-garamond-cyrillic-wght-normal.woff2") format("woff2");
+  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+
+@font-face {
+  font-family: "FDS Cormorant";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url("/fleur-de-soie/fonts/cormorant-garamond-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "FDS Cormorant";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url("/fleur-de-soie/fonts/cormorant-garamond-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "FDS Cormorant";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url("/fleur-de-soie/fonts/cormorant-garamond-cyrillic-wght-italic.woff2") format("woff2");
+  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+
+@font-face {
+  font-family: "FDS Cormorant";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url("/fleur-de-soie/fonts/cormorant-garamond-latin-ext-wght-italic.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "FDS Cormorant";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url("/fleur-de-soie/fonts/cormorant-garamond-latin-wght-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "FDS Manrope";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("/fleur-de-soie/fonts/manrope-cyrillic-wght-normal.woff2") format("woff2");
+  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+
+@font-face {
+  font-family: "FDS Manrope";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("/fleur-de-soie/fonts/manrope-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "FDS Manrope";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("/fleur-de-soie/fonts/manrope-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* Fleur de Soie · palete, scena i koverta. */
+
+.fds-root {
+  --fds-serif: "FDS Cormorant", Georgia, serif;
+  --fds-sans: "FDS Manrope", system-ui, sans-serif;
+  --fds-script: "Italianno", "BSA Script", "FDS Cormorant", cursive;
+  --fds-white-canvas: url("/fleur-de-soie/images/ivory-white-satin.webp");
+  --fds-silk: var(--fds-white-canvas);
+  --fds-envelope-flap-image: url("/fleur-de-soie/images/envelope-flap-burgundy.webp");
+  --fds-envelope-body-image: url("/fleur-de-soie/images/envelope-body-burgundy.webp");
+  --fds-envelope-face-image: url("/fleur-de-soie/images/envelope-face-burgundy.webp");
+  --fds-flap-rose: url("/fleur-de-soie/images/envelope-flap-rose.webp");
+  --fds-pocket-rose: url("/fleur-de-soie/images/envelope-body-rose.webp");
+  --fds-face-rose: url("/fleur-de-soie/images/envelope-face-rose.webp");
+  --fds-envelope-filter: saturate(1);
+  --fds-stamp: url("/fleur-de-soie/images/rose-emboss.webp");
+  --fds-stamp-filter: none;
+  --fds-ivory-bloom: url("/fleur-de-soie/images/petal-blush.webp");
+  --fds-paper: #fffdfb;
+  --fds-ink: #402027;
+  --fds-muted: #663d45;
+  --fds-accent: #781431;
+  --fds-line: #b58b86;
+  --fds-intro-bg: #580514;
+  --fds-intro-light: #a7102d;
+  --fds-intro-ink: #ffe8e8;
+  --fds-inset: #650819;
+  --fds-fold: #8e0c25;
+  --fds-flap: #b61335;
+  --fds-open-ink: var(--fds-intro-ink);
+  --fds-shadow: #230206;
+  --fds-hero-ink: #fff6f3;
+  --fds-petal-ink: #fff;
+  --fds-petal-text-shadow: 0 .055em .16em rgb(47 16 28 / .74), 0 0 .28em rgb(47 16 28 / .46);
+  --fds-band-button: #f2d8de;
+  --fds-band-button-ink: #5b0a23;
+  --fds-bloom: url("/fleur-de-soie/images/petal-crimson.webp");
+  --fds-bloom-filter: brightness(1);
+  --fds-silk-filter: brightness(1);
+  --fds-silk-tint: rgb(112 17 39 / .52);
+  --fds-band-scheme: dark;
+  --fds-form: rgb(27 8 18 / .72);
+  --fds-field: rgb(255 245 242 / .105);
+  --fds-band-border: rgb(255 233 234 / .34);
+}
+
+.fds-root[data-fds-palette="dusty-rose"] {
+  --fds-envelope-flap-image: var(--fds-flap-rose);
+  --fds-envelope-body-image: var(--fds-pocket-rose);
+  --fds-envelope-face-image: var(--fds-face-rose);
+  --fds-envelope-filter: saturate(1);
+  --fds-paper: #fff9fd;
+  --fds-ink: #4c293e;
+  --fds-muted: #684b60;
+  --fds-accent: #803852;
+  --fds-line: #b28a9e;
+  --fds-intro-bg: #cca2b3;
+  --fds-intro-light: #ecd4de;
+  --fds-intro-ink: #4b2338;
+  --fds-inset: #bf8ba1;
+  --fds-fold: #d1a0b2;
+  --fds-flap: #eac2d1;
+  --fds-stamp-filter: saturate(.58) hue-rotate(-9deg);
+  --fds-open-ink: #fff1f6;
+  --fds-shadow: #744356;
+  --fds-hero-ink: #572f44;
+  --fds-petal-ink: var(--fds-hero-ink);
+  --fds-petal-text-shadow: none;
+  --fds-band-button: #813952;
+  --fds-band-button-ink: #fff1f7;
+  --fds-bloom: var(--fds-ivory-bloom);
+  --fds-bloom-filter: brightness(1);
+  --fds-silk-filter: saturate(.5) hue-rotate(-30deg);
+  --fds-silk-tint: rgb(232 165 200 / .58);
+  --fds-band-scheme: light;
+  --fds-form: rgb(254 247 249 / .79);
+  --fds-field: rgb(255 255 255 / .65);
+  --fds-band-border: var(--fds-line);
+}
+
+.fds-root[data-fds-palette="ivory-champagne"] {
+  --fds-envelope-flap-image: var(--fds-flap-rose);
+  --fds-envelope-body-image: var(--fds-pocket-rose);
+  --fds-envelope-face-image: var(--fds-face-rose);
+  --fds-envelope-filter: grayscale(1) sepia(.34) saturate(.9) brightness(1.075);
+  --fds-paper: #f8edda;
+  --fds-ink: #443025;
+  --fds-muted: #6f5440;
+  --fds-accent: #7d593e;
+  --fds-line: #b4a28b;
+  --fds-intro-bg: #c4a483;
+  --fds-intro-light: #f2dec0;
+  --fds-intro-ink: #4c3121;
+  --fds-inset: #a58563;
+  --fds-fold: #c9a686;
+  --fds-flap: #e6caaa;
+  --fds-stamp-filter: grayscale(.7) sepia(.71) saturate(.84);
+  --fds-open-ink: #20140d;
+  --fds-shadow: #755037;
+  --fds-hero-ink: #4f3322;
+  --fds-petal-ink: var(--fds-hero-ink);
+  --fds-petal-text-shadow: none;
+  --fds-band-button: #775337;
+  --fds-band-button-ink: #fff5e9;
+  --fds-bloom: var(--fds-ivory-bloom);
+  --fds-bloom-filter: sepia(.23) saturate(.85);
+  --fds-silk-filter: saturate(.85);
+  --fds-silk-tint: rgb(247 206 141 / .44);
+  --fds-band-scheme: light;
+  --fds-form: rgb(254 247 249 / .79);
+  --fds-field: rgb(255 255 255 / .65);
+  --fds-band-border: var(--fds-line);
+}
+
+.fds-root[data-fds-palette="sage-green"] {
+  --fds-envelope-flap-image: var(--fds-flap-rose);
+  --fds-envelope-body-image: var(--fds-pocket-rose);
+  --fds-envelope-face-image: var(--fds-face-rose);
+  --fds-envelope-filter: grayscale(1) sepia(.32) hue-rotate(37deg) saturate(1.17) brightness(.76);
+  --fds-paper: #edf0e2;
+  --fds-ink: #2c3929;
+  --fds-muted: #495946;
+  --fds-accent: #455e42;
+  --fds-line: #99a88b;
+  --fds-intro-bg: #758666;
+  --fds-intro-light: #b1bd9b;
+  --fds-intro-ink: #f6faeb;
+  --fds-inset: #5f7455;
+  --fds-fold: #829373;
+  --fds-flap: #9cae88;
+  --fds-stamp-filter: grayscale(.8) sepia(.61) hue-rotate(39deg) saturate(.68);
+  --fds-shadow: #394b34;
+  --fds-hero-ink: #2d422b;
+  --fds-petal-ink: var(--fds-hero-ink);
+  --fds-petal-text-shadow: none;
+  --fds-band-button: #486042;
+  --fds-band-button-ink: #f7f9ea;
+  --fds-bloom: var(--fds-ivory-bloom);
+  --fds-bloom-filter: sepia(.35) hue-rotate(37deg) saturate(.84);
+  --fds-silk-filter: grayscale(.67) hue-rotate(42deg);
+  --fds-silk-tint: rgb(160 185 133 / .62);
+  --fds-band-scheme: light;
+  --fds-form: rgb(254 247 249 / .79);
+  --fds-field: rgb(255 255 255 / .65);
+  --fds-band-border: var(--fds-line);
+}
+
+.fds-root[data-fds-palette="dusty-blue"] {
+  --fds-envelope-flap-image: var(--fds-flap-rose);
+  --fds-envelope-body-image: var(--fds-pocket-rose);
+  --fds-envelope-face-image: var(--fds-face-rose);
+  --fds-envelope-filter: grayscale(1) sepia(.23) hue-rotate(150deg) saturate(1.12) brightness(.78);
+  --fds-paper: #edf2f5;
+  --fds-ink: #293948;
+  --fds-muted: #4d616f;
+  --fds-accent: #416479;
+  --fds-line: #9bacb9;
+  --fds-intro-bg: #6e8798;
+  --fds-intro-light: #b9ccd7;
+  --fds-intro-ink: #f4f7fc;
+  --fds-inset: #566d82;
+  --fds-fold: #7c98ab;
+  --fds-flap: #9cb1c2;
+  --fds-stamp-filter: grayscale(.8) sepia(.61) hue-rotate(154deg) saturate(.68);
+  --fds-shadow: #303d4a;
+  --fds-hero-ink: #253c4d;
+  --fds-petal-ink: var(--fds-hero-ink);
+  --fds-petal-text-shadow: none;
+  --fds-band-button: #3b6178;
+  --fds-band-button-ink: #f3f9ff;
+  --fds-bloom: var(--fds-ivory-bloom);
+  --fds-bloom-filter: sepia(.3) hue-rotate(159deg) saturate(.88);
+  --fds-silk-filter: grayscale(.66) hue-rotate(170deg);
+  --fds-silk-tint: rgb(158 193 223 / .55);
+  --fds-band-scheme: light;
+  --fds-form: rgb(254 247 249 / .79);
+  --fds-field: rgb(255 255 255 / .65);
+  --fds-band-border: var(--fds-line);
+}
+
+.fds-root[data-fds-palette="chocolate-brown"] {
+  --fds-envelope-flap-image: var(--fds-flap-rose);
+  --fds-envelope-body-image: var(--fds-pocket-rose);
+  --fds-envelope-face-image: var(--fds-face-rose);
+  --fds-envelope-filter: grayscale(1) sepia(.55) saturate(1.6) hue-rotate(-18deg) brightness(.59);
+  --fds-paper: #f2e2d2;
+  --fds-ink: #3c251c;
+  --fds-muted: #624a3b;
+  --fds-accent: #744730;
+  --fds-line: #b1937d;
+  --fds-intro-bg: #42271d;
+  --fds-intro-light: #82543b;
+  --fds-intro-ink: #ffeadc;
+  --fds-inset: #563123;
+  --fds-fold: #693d2d;
+  --fds-flap: #8e593f;
+  --fds-stamp-filter: sepia(.7) saturate(.8);
+  --fds-shadow: #23120c;
+  --fds-hero-ink: #fff0df;
+  --fds-petal-ink: #27140d;
+  --fds-petal-text-shadow: 0 .035em .14em rgb(251 234 217 / .56);
+  --fds-band-button: #ead2be;
+  --fds-band-button-ink: #62331f;
+  --fds-bloom: var(--fds-ivory-bloom);
+  --fds-bloom-filter: sepia(.76) saturate(1.25) brightness(.57);
+  --fds-silk-filter: sepia(.35);
+  --fds-silk-tint: rgb(161 110 79 / .55);
+  --fds-band-scheme: dark;
+  --fds-form: rgb(27 8 18 / .72);
+  --fds-field: rgb(255 245 242 / .105);
+  --fds-band-border: rgb(255 233 234 / .34);
+}
+
+.fds-root[data-fds-palette="soft-gold"] {
+  --fds-envelope-flap-image: var(--fds-flap-rose);
+  --fds-envelope-body-image: var(--fds-pocket-rose);
+  --fds-envelope-face-image: var(--fds-face-rose);
+  --fds-envelope-filter: grayscale(1) sepia(.39) saturate(1.34) brightness(.98);
+  --fds-paper: #fff4da;
+  --fds-ink: #463119;
+  --fds-muted: #6b522e;
+  --fds-accent: #7a5a29;
+  --fds-line: #bea46f;
+  --fds-intro-bg: #bca26c;
+  --fds-intro-light: #f5e1af;
+  --fds-intro-ink: #48351d;
+  --fds-inset: #a89056;
+  --fds-fold: #c9a867;
+  --fds-flap: #e1c27e;
+  --fds-stamp-filter: grayscale(.6) sepia(.7) saturate(1.16);
+  --fds-open-ink: #201608;
+  --fds-shadow: #6d542e;
+  --fds-hero-ink: #49371e;
+  --fds-petal-ink: var(--fds-hero-ink);
+  --fds-petal-text-shadow: none;
+  --fds-band-button: #74582b;
+  --fds-band-button-ink: #fff8e8;
+  --fds-bloom: var(--fds-ivory-bloom);
+  --fds-bloom-filter: sepia(.43) saturate(1.15);
+  --fds-silk-filter: sepia(.22) saturate(1.09);
+  --fds-silk-tint: rgb(228 179 88 / .52);
+  --fds-band-scheme: light;
+  --fds-form: rgb(254 247 249 / .79);
+  --fds-field: rgb(255 255 255 / .65);
+  --fds-band-border: var(--fds-line);
+}
+
+.fds-root[data-fds-palette="black-ivory"] {
+  --fds-envelope-flap-image: var(--fds-flap-rose);
+  --fds-envelope-body-image: var(--fds-pocket-rose);
+  --fds-envelope-face-image: var(--fds-face-rose);
+  --fds-envelope-filter: grayscale(1) brightness(.43) contrast(1.11);
+  --fds-paper: #f1eee8;
+  --fds-ink: #292728;
+  --fds-muted: #535050;
+  --fds-accent: #464142;
+  --fds-line: #aca6a1;
+  --fds-intro-bg: #131315;
+  --fds-intro-light: #343237;
+  --fds-intro-ink: #f4f1e9;
+  --fds-inset: #1f1f23;
+  --fds-fold: #2c2a30;
+  --fds-flap: #4e494f;
+  --fds-stamp-filter: grayscale(1);
+  --fds-shadow: #070607;
+  --fds-hero-ink: #fff8e8;
+  --fds-petal-ink: var(--fds-hero-ink);
+  --fds-petal-text-shadow: 0 .055em .16em rgb(7 6 7 / .74), 0 0 .28em rgb(7 6 7 / .46);
+  --fds-band-button: #eee8df;
+  --fds-band-button-ink: #2a292d;
+  --fds-bloom: var(--fds-ivory-bloom);
+  --fds-bloom-filter: grayscale(1) brightness(.46) contrast(1.12);
+  --fds-silk-filter: grayscale(.9);
+  --fds-silk-tint: rgb(152 145 139 / .41);
+  --fds-band-scheme: dark;
+  --fds-form: rgb(27 8 18 / .72);
+  --fds-field: rgb(255 245 242 / .105);
+  --fds-band-border: rgb(255 233 234 / .34);
+}
+
+.fds-root {
+  position: relative;
+  isolation: isolate;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  min-block-size: 100vh;
+  min-block-size: 100svh;
+  color: var(--fds-ink);
+  font: 450 1rem/1.55 var(--fds-sans);
+  text-align: start;
+  -webkit-text-size-adjust: 100%;
+}
+
+.fds-root,
+.fds-root :where(*, *::before, *::after) { box-sizing: border-box; }
+
+.fds-root :where(h1, h2, h3, p, ul, ol, figure) { margin: 0; }
+.fds-root :where(button, input, select, textarea) { font: inherit; }
+.fds-root :where(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+.fds-root :where([tabindex="-1"]):focus { outline: none; }
+
+.fds-root .fds-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.fds-root .fds-icon {
+  display: inline-block;
+  inline-size: 1.2em;
+  block-size: 1.2em;
+  flex: none;
+  background: currentColor;
+  -webkit-mask: var(--fds-icon-image) center / contain no-repeat;
+  mask: var(--fds-icon-image) center / contain no-repeat;
+}
+
+/* Jedna nepomerljiva svilena ravan. Cvetni sloj menja kadar iznad nje. */
+.fds-root .fds-scene {
+  --fds-bloom-x: 0vw;
+  --fds-bloom-y: -1vh;
+  --fds-bloom-size: 1;
+  --fds-bloom-angle: -8deg;
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--fds-paper);
+}
+.fds-root .fds-scene-satin {
+  position: absolute;
+  inset: 0;
+  background: var(--fds-silk) center center / cover no-repeat, var(--fds-paper);
+  filter: var(--fds-silk-filter) brightness(1.015);
+}
+.fds-root:not([data-fds-phase="open"]) .fds-scene-satin {
+  background: linear-gradient(rgb(255 255 255 / .42), rgb(255 255 255 / .42)),
+    var(--fds-white-canvas) center / cover no-repeat, #fff;
+  filter: none;
+}
+.fds-root .fds-scene::after {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  content: "";
+  background: linear-gradient(130deg, color-mix(in srgb, var(--fds-silk-tint) 35%, transparent), transparent 48%, var(--fds-silk-tint));
+  opacity: .27;
+  mix-blend-mode: multiply;
+}
+.fds-root .fds-ink-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.fds-root .fds-ink-defs mask { mask-type: alpha; }
+.fds-root .fds-ink {
+  display: inline-grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  vertical-align: baseline;
+}
+.fds-root :is(.fds-ink-base, .fds-ink-white) { grid-area: 1 / 1; }
+.fds-root .fds-ink-white {
+  padding: .36em .4em;
+  margin: -.36em -.4em;
+  color: var(--fds-petal-ink);
+  text-shadow: var(--fds-petal-text-shadow);
+  visibility: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+.fds-root .fds-ink-white::before { content: attr(data-fds-lettering); }
+.fds-root .fds-ink-white[data-fds-petals-visible] {
+  visibility: visible;
+  -webkit-mask: var(--fds-ink-mask);
+  mask: var(--fds-ink-mask);
+}
+.fds-root .fds-scene-petals {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+}
+.fds-root .fds-scene-bloom {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  inline-size: clamp(34rem, 145vw, 78rem);
+  inline-size: clamp(35rem, max(150vw, 100svh), 82rem);
+  aspect-ratio: 1 / 1.09;
+  background: var(--fds-bloom) center / contain no-repeat;
+  transform: translate3d(calc(-50% + var(--fds-bloom-x)), calc(-50% + var(--fds-bloom-y)), 0)
+    scale(var(--fds-bloom-size)) rotate(var(--fds-bloom-angle));
+  filter: var(--fds-bloom-filter);
+  transition: transform 1.08s cubic-bezier(.2,.7,.27,1);
+}
+.fds-root:not([data-fds-phase="open"]) .fds-scene-petals,
+.fds-root:not([data-fds-phase="open"]) .fds-scene::after { visibility: hidden; }
+.fds-root[data-fds-scene="welcome"] .fds-scene {
+  --fds-bloom-x: -14vw;
+  --fds-bloom-y: -57vh;
+  --fds-bloom-size: .88;
+  --fds-bloom-angle: -17deg;
+}
+.fds-root[data-fds-scene="occasion"] .fds-scene {
+  --fds-bloom-y: 4vh;
+  --fds-bloom-x: -1vw;
+  --fds-bloom-angle: -2deg;
+}
+.fds-root[data-fds-scene="schedule"] .fds-scene {
+  --fds-bloom-x: 14vw;
+  --fds-bloom-y: -65vh;
+  --fds-bloom-size: .76;
+  --fds-bloom-angle: 1deg;
+}
+.fds-root[data-fds-scene="locations"] .fds-scene {
+  --fds-bloom-x: 36vw;
+  --fds-bloom-y: -44vh;
+  --fds-bloom-size: .66;
+  --fds-bloom-angle: 6deg;
+}
+.fds-root[data-fds-scene="dress"] .fds-scene {
+  --fds-bloom-x: -34vw;
+  --fds-bloom-y: 60vh;
+  --fds-bloom-size: .73;
+  --fds-bloom-angle: -12deg;
+}
+.fds-root[data-fds-scene="gallery"] .fds-scene {
+  --fds-bloom-x: 35vw;
+  --fds-bloom-y: 46vh;
+  --fds-bloom-size: .71;
+  --fds-bloom-angle: 12deg;
+}
+.fds-root[data-fds-scene="info"] .fds-scene {
+  --fds-bloom-x: 21vw;
+  --fds-bloom-y: -65vh;
+  --fds-bloom-size: .79;
+  --fds-bloom-angle: -10deg;
+}
+.fds-root[data-fds-scene="rsvp"] .fds-scene {
+  --fds-bloom-y: 3vh;
+  --fds-bloom-size: 1.14;
+  --fds-bloom-angle: 9deg;
+}
+.fds-root[data-fds-scene="closing"] .fds-scene {
+  --fds-bloom-x: -22vw;
+  --fds-bloom-y: 53vh;
+  --fds-bloom-size: .77;
+  --fds-bloom-angle: -21deg;
+}
+
+.fds-root:is([data-fds-phase="closed"], [data-fds-phase="opening"]) {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+.fds-root:not([data-fds-phase="open"]) .fds-card-layer { visibility: hidden; }
+.fds-root[data-fds-phase="open"] .fds-card-layer {
+  animation: fds-invitation-enter .3s ease-out both;
+}
+
+.fds-root .fds-controls {
+  position: fixed;
+  z-index: 5;
+  inset-block-start: max(.72rem, calc(env(safe-area-inset-top) + .48rem));
+  inset-inline-end: max(.74rem, calc(env(safe-area-inset-right) + .5rem));
+  display: flex;
+  align-items: center;
+  gap: .34rem;
+  color: var(--fds-intro-ink);
+}
+.fds-root:is([data-fds-phase="closed"], [data-fds-phase="opening"]) .fds-controls {
+  inset-block-start: max(clamp(2.2rem, calc(15.7svh - 1.3rem), 8rem), calc(env(safe-area-inset-top) + .66rem));
+  inset-inline-end: auto;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+}
+.fds-root[data-fds-phase="opening"] .fds-controls { visibility: hidden; }
+.fds-root .fds-languages, .fds-root .fds-sound {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid color-mix(in srgb, var(--fds-intro-ink) 36%, transparent);
+  border-radius: 3rem;
+  background: var(--fds-intro-bg);
+  background: color-mix(in srgb, var(--fds-intro-bg) 88%, transparent);
+}
+.fds-root .fds-languages { gap: .08rem; padding: .13rem; }
+.fds-root .fds-languages button {
+  min-inline-size: 2.2rem;
+  min-block-size: 2.1rem;
+  padding: .24rem;
+  border: 0;
+  border-radius: 3rem;
+  color: inherit;
+  background: none;
+  font: 700 .62rem/1 var(--fds-sans);
+  cursor: pointer;
+}
+.fds-root .fds-languages button[aria-pressed="true"] {
+  color: var(--fds-intro-bg);
+  background: var(--fds-intro-ink);
+}
+.fds-root:is([data-fds-phase="closed"], [data-fds-phase="opening"]) .fds-languages button[aria-pressed="true"] {
+  color: var(--fds-paper);
+  background: var(--fds-accent);
+}
+.fds-root .fds-sound {
+  inline-size: 2.7rem;
+  block-size: 2.7rem;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+}
+.fds-root .fds-sound .fds-icon { inline-size: 1.22rem; block-size: 1.22rem; }
+
+/* Dva dela koverte preko fiksnog platna. */
+.fds-root .fds-intro {
+  position: fixed;
+  z-index: 3;
+  inset: 0;
+  overflow: hidden;
+  color: var(--fds-intro-ink);
+}
+.fds-root .fds-envelope-button {
+  position: absolute;
+  inset: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.fds-root .fds-envelope-button:focus-visible { outline-offset: -.55rem; }
+
+/* Zasebne izrezane slike sa pravim alfa kanalom. */
+.fds-root :is(.fds-envelope, .fds-envelope-lower, .fds-flap-front) {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.fds-root[data-fds-pocket-face] .fds-envelope-lower::before {
+  position: absolute;
+  inset: 39% 0 -5.5%;
+  content: "";
+  background: var(--fds-envelope-face-image, var(--fds-envelope-body-image)) center / 100% 100% no-repeat;
+  filter: var(--fds-envelope-filter);
+  -webkit-mask: var(--fds-envelope-body-image) center / 100% 100% no-repeat;
+  mask: var(--fds-envelope-body-image) center / 100% 100% no-repeat;
+}
+.fds-root .fds-envelope-pocket {
+  position: absolute;
+  display: block;
+  inset: var(--fds-envelope-pocket-inset, 39% 0 -5.5%);
+  background: var(--fds-envelope-pocket-image, var(--fds-envelope-body-image)) center / 100% 100% no-repeat;
+  filter: var(--fds-envelope-filter);
+}
+.fds-root .fds-envelope-flap {
+  position: absolute;
+  display: block;
+  inset: 0 0 auto;
+  height: 63%;
+  transform-origin: center top;
+  filter: drop-shadow(0 .45rem .3rem color-mix(in srgb, var(--fds-shadow) 88%, transparent))
+    drop-shadow(0 1.1rem .7rem color-mix(in srgb, var(--fds-shadow) 82%, transparent));
+}
+.fds-root .fds-flap-front {
+  background: var(--fds-envelope-flap-image) center / 100% 100% no-repeat;
+  filter: var(--fds-envelope-filter);
+}
+.fds-root .fds-seal {
+  position: absolute;
+  inset: 77% auto auto 50%;
+  inline-size: clamp(4.35rem, min(27vw, 13svh), 8.25rem);
+  aspect-ratio: 384 / 595;
+  transform: translate(-50%, -50%);
+  background: var(--fds-stamp) center / contain no-repeat;
+  filter: var(--fds-stamp-filter);
+}
+.fds-root .fds-seal-monogram {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 14%;
+  color: var(--fds-intro-ink);
+  font: 700 clamp(.37rem, 1.7vw, .58rem)/1 var(--fds-sans);
+  letter-spacing: .13em;
+}
+.fds-root .fds-intro-copy {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  gap: .28rem;
+  inset: 73% 1.25rem auto;
+  color: var(--fds-open-ink);
+}
+.fds-root .fds-intro-cta {
+  max-inline-size: 13ch;
+  font: 790 clamp(.6rem, 2.2vw, .72rem)/1.34 var(--fds-sans);
+  text-transform: uppercase;
+  letter-spacing: .14em;
+}
+.fds-root .fds-intro-note { opacity: .9; font: 500 .75rem/1.37 var(--fds-sans); }
+
+.fds-root[data-fds-phase="opening"] .fds-intro { pointer-events: none; }
+.fds-root[data-fds-phase="opening"] .fds-intro-copy {
+  animation: fds-label-away .34s ease both;
+}
+.fds-root[data-fds-phase="opening"] .fds-envelope-flap {
+  animation: fds-envelope-flap-up 1.16s cubic-bezier(.38,.12,.26,1) both;
+  filter: drop-shadow(0 .18rem .35rem color-mix(in srgb, var(--fds-shadow) 58%, transparent));
+}
+.fds-root[data-fds-phase="opening"] .fds-envelope-lower {
+  animation: fds-envelope-pocket-open .60s 1.16s cubic-bezier(.38,0,.29,1) both;
+}
+
+@keyframes fds-envelope-flap-up {
+  0%, 10.2% { transform: translateY(0%) scaleY(1); }
+  37% { transform: translateY(-1%) scaleY(.91); }
+  85.5% { transform: translateY(-3%) scaleY(.45); }
+  to { transform: translateY(-44%) scaleY(.32); }
+}
+@keyframes fds-envelope-pocket-open {
+  82%, to { transform: translateY(65%); }
+}
+@keyframes fds-invitation-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes fds-label-away {
+  to { opacity: 0; transform: translateY(.18rem); }
+}
+
+@media (min-width: 700px) {
+  .fds-root .fds-scene-bloom {
+    inline-size: clamp(46rem, max(78vw, 104svh), 86rem);
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .fds-root .fds-seal { inline-size: clamp(2.2rem, 11vh, 4.1rem); }
+  .fds-root .fds-intro-copy { inset-block-start: 76%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fds-root .fds-scene-bloom { transition: none; }
+  .fds-root[data-fds-phase="open"] .fds-card-layer { animation: none; }
+  .fds-root[data-fds-phase="opening"] :is(.fds-envelope-flap, .fds-envelope-lower, .fds-intro-copy) {
+    animation: none;
+  }
+}

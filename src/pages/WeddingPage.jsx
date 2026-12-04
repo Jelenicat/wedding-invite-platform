@@ -159,6 +159,9 @@ import BirthdayLionKingIntro from "../components/BirthdayLionKingIntro";
 import BirthdayLionKingInvitationCard from "../components/BirthdayLionKingInvitationCard";
 import WeddingBaptismSilkIntro from "../components/WeddingBaptismSilkIntro";
 
+import FleurDeSoieIntro, { FleurDeSoieStage } from "../components/FleurDeSoieIntro";
+import FleurDeSoieInvitationCard from "../components/FleurDeSoieInvitationCard";
+
 import demoWedding from "../data/demoWedding";
 import "../styles/intro.css";
 
@@ -177,6 +180,11 @@ const TEMPLATE_COMPONENTS = {
     Intro: MinimalIntro,
     Invitation: MinimalInvitationCard,
   },
+  "fleur-de-soie": {
+    Intro: FleurDeSoieIntro,
+    Invitation: FleurDeSoieInvitationCard,
+  },
+
   "photo-script": {
     Intro: PhotoScriptIntro,
     Invitation: PhotoScriptInvitationCard,
@@ -1204,6 +1212,26 @@ sliderImages: localizedInvitation.details?.sliderImages || [],
       </div>
     );
   }
+
+if (templateKey === "fleur-de-soie") {
+  return (
+    <div className="wedding-page">
+      {audioNode}
+      <FleurDeSoieStage
+        key={slug}
+        Intro={IntroComponent}
+        Invitation={InvitationComponent}
+        introProps={introProps}
+        invitationProps={{
+          ...invitationProps,
+          rsvpDeadline: localizedInvitation.rsvpDeadline,
+        }}
+        audioRef={audioRef}
+        hasMusic={Boolean(musicSrc)}
+      />
+    </div>
+  );
+}
 
 if (templateKey === "bordeaux-bloom") {
   return (

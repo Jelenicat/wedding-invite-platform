@@ -6725,3 +6725,114 @@ button.bno-button-outline svg.bno-arrow path {
     opacity: 0;
   }
 }
+
+/* Fleur de Soie · RSVP na cvetnom kadru iste scene. */
+.fds-root .fds-rsvp {
+  --fds-rsvp-ink: var(--fds-ink);
+  --fds-rsvp-surface: color-mix(in srgb, var(--fds-paper) 74%, transparent);
+  --fds-rsvp-border: var(--fds-line);
+  --fds-rsvp-scheme: light;
+}
+.fds-root[data-fds-scene="rsvp"] .fds-rsvp {
+  --fds-rsvp-ink: var(--fds-hero-ink);
+  --fds-rsvp-surface: var(--fds-form);
+  --fds-rsvp-border: var(--fds-band-border);
+  --fds-rsvp-scheme: var(--fds-band-scheme);
+}
+.fds-root .fds-rsvp-inner { max-inline-size: 37rem; }
+.fds-root .fds-rsvp-intro {
+  margin: 0 auto 1.2rem;
+  text-align: center;
+}
+.fds-root .fds-rsvp-intro .fds-body-copy { margin-block-start: .66rem; }
+.fds-root .fds-rsvp-deadline { margin-block-start: .53rem; font: 560 .79rem/1.37 var(--fds-sans); }
+.fds-root .fds-rsvp-deadline strong { font-weight: 800; }
+.fds-root :is(.fds-rsvp-form, .fds-rsvp-status) {
+  max-inline-size: 27.4rem;
+  margin-inline: auto;
+  padding: clamp(.65rem, 3.55vw, 1.2rem);
+  color: var(--fds-ink);
+}
+.fds-root .fds-rsvp-form { color-scheme: var(--fds-rsvp-scheme); }
+.fds-root .fds-rsvp-form fieldset { min-inline-size: 0; padding: 0; border: 0; margin: 0; }
+.fds-root :is(.fds-rsvp-fields, .fds-guest-details, .fds-guest-fields) { display: grid; gap: .86rem; }
+.fds-root .fds-field {
+  display: grid;
+  min-inline-size: 0;
+  gap: .36rem;
+  color: inherit;
+  font: 680 .82rem/1.35 var(--fds-sans);
+}
+.fds-root .fds-field :is(input, select) {
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 2.92rem;
+  padding: .52rem .73rem;
+  color: var(--fds-rsvp-ink);
+  background: var(--fds-rsvp-surface);
+  border: 1px solid var(--fds-rsvp-border);
+  border-radius: .13rem;
+  font: 500 1rem/1.31 var(--fds-sans);
+}
+.fds-root .fds-field select { cursor: pointer; }
+.fds-root .fds-field select option { color: var(--fds-ink); background: var(--fds-paper); }
+.fds-root .fds-rsvp-options legend {
+  padding: 0;
+  margin-block-end: .36rem;
+  font: 680 .82rem/1.36 var(--fds-sans);
+}
+.fds-root .fds-choices { display: flex; gap: .53rem; flex-wrap: wrap; }
+.fds-root .fds-choice { display: flex; flex: 1 1 5.6rem; position: relative; min-inline-size: 0; cursor: pointer; }
+.fds-root .fds-choice input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: 0;
+  clip-path: inset(50%);
+  opacity: 0;
+  pointer-events: none;
+}
+.fds-root .fds-choice span {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-block-size: 2.92rem;
+  padding: .3rem .34rem;
+  color: var(--fds-rsvp-ink);
+  background: var(--fds-rsvp-surface);
+  border: 1px solid var(--fds-rsvp-border);
+  border-radius: .13rem;
+  text-align: center;
+  font: 690 .81rem/1.28 var(--fds-sans);
+}
+.fds-root .fds-choice input:checked + span {
+  color: var(--fds-band-button-ink);
+  background: var(--fds-band-button);
+  border-color: var(--fds-band-button);
+}
+.fds-root .fds-choice input:focus-visible + span { outline: 2px solid currentColor; outline-offset: 3px; }
+.fds-root .fds-guest-details {
+  padding-block-start: .38rem;
+}
+.fds-root .fds-rsvp-form .fds-guest-fields {
+  gap: .66rem;
+  padding: .62rem .63rem .75rem;
+  background: var(--fds-field);
+  border: 1px solid var(--fds-rsvp-border);
+  border-radius: .23rem;
+}
+.fds-root .fds-guest-fields legend {
+  padding: 0 .33rem;
+  color: inherit;
+  font: 755 .75rem/1.25 var(--fds-sans);
+}
+.fds-root .fds-rsvp-submit {
+  justify-self: center;
+  margin-block-start: .42rem;
+}
+.fds-root .fds-rsvp-submit:disabled { opacity: .72; cursor: wait; }
+.fds-root .fds-rsvp-error { padding: .54rem .66rem; border-inline-start: 2px solid currentColor; font-size: .83rem; }
+.fds-root .fds-rsvp-status { text-align: center; }
+.fds-root .fds-rsvp-status .fds-icon { font-size: 1.9rem; }
+.fds-root .fds-rsvp-status h3 { margin-block: .43rem; font: 620 1.45rem/1.21 var(--fds-sans); }
+.fds-root .fds-rsvp-status p { font-size: .85rem; }
