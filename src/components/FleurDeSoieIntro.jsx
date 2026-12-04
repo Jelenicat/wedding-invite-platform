@@ -293,6 +293,24 @@ function FdsLanguageSwitcher({ controls }) {
   );
 }
 
+const MOBILE_SCENE_QUERY = "(max-width: 699px), (hover: none) and (pointer: coarse)";
+
+function useStaticFloralScene() {
+  const [staticScene, setStaticScene] = useState(
+    () => typeof window !== "undefined" && window.matchMedia(MOBILE_SCENE_QUERY).matches
+  );
+
+  useEffect(() => {
+    const query = window.matchMedia(MOBILE_SCENE_QUERY);
+    const update = () => setStaticScene(query.matches);
+    query.addEventListener("change", update);
+    update();
+    return () => query.removeEventListener("change", update);
+  }, []);
+
+  return staticScene;
+}
+
 export function FleurDeSoieStage({
   Intro = FleurDeSoieIntro,
   Invitation,
@@ -301,6 +319,7 @@ export function FleurDeSoieStage({
 }) {
   const [phase, setPhase] = useState("closed");
   const [chapter, setChapter] = useState("cover");
+  const staticScene = useStaticFloralScene();
   const cardRef = useRef(null);
   const headingRef = useRef(null);
   const reduceMotion = useReducedMotion();
@@ -339,7 +358,7 @@ export function FleurDeSoieStage({
   }, [phase]);
 
   useEffect(() => {
-    if (phase !== "open" || !window.IntersectionObserver) return;
+    if (phase !== "open" || staticScene || !window.IntersectionObserver) return;
     const panels = [...(cardRef.current?.querySelectorAll("[data-fds-chapter]") || [])];
     const footer = cardRef.current?.querySelector("footer[data-fds-chapter]");
     const inFocus = new Set();
@@ -393,7 +412,7 @@ export function FleurDeSoieStage({
       endObserver.disconnect();
       window.removeEventListener("resize", observe);
     };
-  }, [phase, invitationProps.language]);
+  }, [phase, invitationProps.language, staticScene]);
 
   const locale = !introProps.language || introProps.language === "sr"
     ? introProps.script === "cyrillic" ? "sr-Cyrl" : "sr-Latn"
@@ -404,7 +423,7 @@ export function FleurDeSoieStage({
       className="fds-root"
       data-fds-palette={palette}
       data-fds-phase={phase}
-      data-fds-scene={phase === "open" ? chapter : phase}
+      data-fds-scene={phase === "open" ? (staticScene ? "cover" : chapter) : phase}
       data-fds-pocket-face={assets.pocketFace || assets.pocket ? "" : undefined}
       lang={locale}
       style={{
@@ -421,7 +440,7 @@ export function FleurDeSoieStage({
     >
       <div className="fds-scene" aria-hidden="true">
         <div className="fds-scene-satin" />
-        <FdsPetals cardRef={cardRef} phase={phase} language={invitationProps.language} />
+        {!staticScene && <FdsPetals cardRef={cardRef} phase={phase} language={invitationProps.language} />}
       </div>
       <div ref={cardRef} className="fds-card-layer" aria-hidden={phase !== "open"} inert={phase !== "open"}>
         <Invitation {...invitationProps} headingRef={headingRef} />
