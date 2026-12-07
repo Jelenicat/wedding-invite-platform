@@ -13441,8 +13441,8 @@ musicSrc: "/music/matej-18.mp3",
         ],
         "carRental": {
           "url": "https://dsa-travel.com/carrental/",
-          "description": "Na sajtu DSA Travel možete uporediti ponude rent-a-car agencija u Crnoj Gori i izabrati automobil koji vam najviše odgovara.",
-          "bookingNote": "Nakon uplate avansa mejlom ćete dobiti potvrdu rezervacije i direktan kontakt agencije koja vam izdaje vozilo."
+          "description": "Na sajtu DSA Travel možete uporediti rent-a-car ponude u Crnoj Gori i rezervisati vozilo po želji.",
+          "bookingNote": "Nakon uplate avansa, mejlom dobijate potvrdu rezervacije i kontakt agencije."
         },
         "transfers": "",
         "flights": [],
@@ -13463,15 +13463,7 @@ musicSrc: "/music/matej-18.mp3",
             "location": "Kotor"
           },
           {
-            "name": "Boutique Hotel R Palazzo",
-            "location": "Kotor"
-          },
-          {
             "name": "Kotor Nest",
-            "location": "Kotor"
-          },
-          {
-            "name": "Villa Teona Kotor Bay Residence",
             "location": "Kotor"
           },
           {
@@ -13511,7 +13503,7 @@ musicSrc: "/music/matej-18.mp3",
       "guide": {
         "title": "Restorani i plaže",
         "lead": "",
-        "intro": "Ukoliko planirate da stignete nekoliko dana pre našeg venčanja ili da produžite svoj boravak nakon proslave, za vas smo izdvojili nekoliko preporuka za restorane i plaže, kako biste uživali u prelepim pogledima, lokalnim specijalitetima i opuštenim trenucima kraj mora.",
+        "intro": "Ukoliko planirate da dođete ranije ili produžite boravak nakon našeg venčanja, izdvojili smo za vas nekoliko restorana i plaža za uživanje u lokalnim specijalitetima i prelepim trenucima kraj mora.",
         "places": [
           {
             "name": "Verige 65",
@@ -13680,8 +13672,8 @@ musicSrc: "/music/matej-18.mp3",
                 }
               ],
               "carRental": {
-                "description": "Bei DSA Travel könnt ihr die Angebote verschiedener Autovermietungen in Montenegro vergleichen und den passenden Wagen für euren Aufenthalt auswählen.",
-                "bookingNote": "Nach der Anzahlung erhaltet ihr per E-Mail die Buchungsbestätigung und die Kontaktdaten eurer Autovermietung."
+                "description": "Bei DSA Travel könnt ihr Mietwagenangebote in Montenegro vergleichen und ein Fahrzeug nach Wahl buchen.",
+                "bookingNote": "Nach der Anzahlung erhaltet ihr per E-Mail die Buchungsbestätigung und die Kontaktdaten der Autovermietung."
               },
               "flightNote": "Für Gäste, die ab Zürich reisen, beinhalten die Flüge in der Regel einen kurzen Zwischenstopp in Belgrad. Bitte prüft bei der Buchung die Flugzeiten und die gesamte Reisedauer sorgfältig.",
               "boatArtworkAlt": "Aquarell des weißen Ausflugsboots mit blauem Rumpf in der Bucht von Kotor",
@@ -13690,7 +13682,7 @@ musicSrc: "/music/matej-18.mp3",
             "guide": {
               "title": "Restaurants und Strände",
               "lead": "",
-              "intro": "Falls ihr plant, schon ein paar Tage vor unserer Hochzeit anzureisen oder euren Aufenthalt nach der Feier zu verlängern, haben wir für euch einige Empfehlungen für Restaurants und Strände zusammengestellt, damit ihr wunderschöne Ausblicke, lokale Spezialitäten und entspannte Momente am Meer genießen könnt."
+              "intro": "Falls ihr früher anreisen oder euren Aufenthalt nach unserer Hochzeit verlängern möchtet, haben wir für euch einige Restaurants und Strände ausgesucht, an denen ihr lokale Spezialitäten und schöne Momente am Meer genießen könnt."
             },
             "contacts": [
               {
