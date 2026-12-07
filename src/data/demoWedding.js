@@ -13475,6 +13475,16 @@ musicSrc: "/music/matej-18.mp3",
             "location": "Kotor"
           },
           {
+            "name": "Apartments Olive",
+            "location": "Kotor",
+            "mapLink": "https://www.booking.com/Share-NYIkCR"
+          },
+          {
+            "name": "Apartments Amigo",
+            "location": "Kotor",
+            "mapLink": "https://www.booking.com/Share-YjeCXaN"
+          },
+          {
             "name": "The Quince, Porto Montenegro",
             "location": "Tivat"
           },
@@ -13485,13 +13495,23 @@ musicSrc: "/music/matej-18.mp3",
           {
             "name": "Porto Montenegro Residences",
             "location": "Tivat"
+          },
+          {
+            "name": "Waikiki Apartments",
+            "location": "Tivat",
+            "mapLink": "https://www.booking.com/Share-GOCxlk9"
+          },
+          {
+            "name": "Apartments Isja",
+            "location": "Tivat",
+            "mapLink": "https://www.booking.com/Share-Yj7RHa"
           }
         ]
       },
       "guide": {
         "title": "Restorani i plaže",
-        "lead": "Voleli bismo da Boku upoznate bez žurbe.",
-        "intro": "Za dane pre i posle našeg venčanja izdvojili smo nekoliko restorana za ručak uz more ili večeru s pogledom na zaliv. Tu su i naši predlozi za opušteno popodne na plaži.",
+        "lead": "",
+        "intro": "Ukoliko planirate da stignete nekoliko dana pre našeg venčanja ili da produžite svoj boravak nakon proslave, za vas smo izdvojili nekoliko preporuka za restorane i plaže, kako biste uživali u prelepim pogledima, lokalnim specijalitetima i opuštenim trenucima kraj mora.",
         "places": [
           {
             "name": "Verige 65",
@@ -13669,8 +13689,8 @@ musicSrc: "/music/matej-18.mp3",
             },
             "guide": {
               "title": "Restaurants und Strände",
-              "lead": "Wir hoffen, ihr könnt die Bucht von Kotor in aller Ruhe entdecken.",
-              "intro": "Vielleicht habt ihr vor oder nach unserer Hochzeit Lust auf ein Mittagessen am Meer, ein Abendessen mit Blick auf die Bucht oder einen entspannten Nachmittag am Strand. Dafür haben wir ein paar Restaurants und Strände für euch ausgesucht."
+              "lead": "",
+              "intro": "Falls ihr plant, schon ein paar Tage vor unserer Hochzeit anzureisen oder euren Aufenthalt nach der Feier zu verlängern, haben wir für euch einige Empfehlungen für Restaurants und Strände zusammengestellt, damit ihr wunderschöne Ausblicke, lokale Spezialitäten und entspannte Momente am Meer genießen könnt."
             },
             "contacts": [
               {
