@@ -13339,7 +13339,7 @@ musicSrc: "/music/matej-18.mp3",
     "mapLink": "https://www.google.com/maps/search/?api=1&query=Restoran%20Adriatica%2C%20Kamenari%2C%20Crna%20Gora",
     "showCalendarButton": true,
     "calendarDurationHours": 10,
-    "welcomeText": "Od zaveta u crkvi do večere kraj mora, želimo da ovaj dan provedemo sa ljudima koji su nam bliski. Biće nam drago da sa nama proslavite venčanje u Boki.",
+    "welcomeText": "Od venčanja u crkvi do večere kraj mora, želimo da ovaj dan provedemo sa ljudima koji su nam bliski. Biće nam drago da sa nama proslavite početak našeg zajedničkog života u Boki.",
     "showDressCode": false,
     "rsvpClosed": false,
     "rsvpOptions": {
@@ -13365,7 +13365,7 @@ musicSrc: "/music/matej-18.mp3",
         "mapLink": "https://www.google.com/maps/search/?api=1&query=Hram%20Sv.%20Nikole%2C%20Stari%20grad%20317%2C%2085330%20Kotor%2C%20Crna%20Gora"
       },
       {
-        "label": "Transfer do broda",
+        "label": "Boat transfer",
         "scheduleSummary": "Glavna marina u Kotoru, preko puta Starog grada.",
         "time": "14:10",
         "icon": "boat",
@@ -13395,7 +13395,7 @@ musicSrc: "/music/matej-18.mp3",
         "icon": "dinner"
       },
       {
-        "label": "Proslava i žurka",
+        "label": "Prvi ples i žurka",
         "time": "20:00",
         "icon": "party"
       }
@@ -13406,7 +13406,7 @@ musicSrc: "/music/matej-18.mp3",
       "artworkAlt": "Akvarel kamene fasade restorana Adriatica i terase sa maslinama",
       "timeZone": "Europe/Podgorica",
       "calendarLocation": "Hram Sv. Nikole, Stari grad 317, 85330 Kotor, Crna Gora",
-      "calendarNote": "13:00 Crkveno venčanje — Hram Sv. Nikole, Stari grad 317, Kotor. 14:10 transfer do broda, glavna marina u Kotoru, preko puta Starog grada; tačna lokacija ukrcavanja biće potvrđena na dan polaska. 15:30 doček gostiju u restoranu Adriatica, Kamenari. 16:20 građansko venčanje. 18:00 svečana večera. 20:00 proslava i žurka.",
+      "calendarNote": "13:00 Crkveno venčanje — Hram Sv. Nikole, Stari grad 317, Kotor. 14:10 Boat transfer, glavna marina u Kotoru, preko puta Starog grada; tačna lokacija ukrcavanja biće potvrđena na dan polaska. 15:30 doček gostiju u restoranu Adriatica, Kamenari. 16:20 građansko venčanje. 18:00 svečana večera. 20:00 prvi ples i žurka.",
       "transport": {
         "airports": [
           {
@@ -13585,7 +13585,7 @@ musicSrc: "/music/matej-18.mp3",
           "venue": "Restaurant Adriatica, Kamenari, Montenegro",
           "locationName": "Restaurant Adriatica",
           "locationAddress": "Kamenari, Montenegro",
-          "welcomeText": "Vom Ja-Wort in der Kirche bis zum Abendessen am Meer möchten wir diesen Tag mit den Menschen verbringen, die uns nahestehen. Wir freuen uns, mit euch in der Bucht von Kotor zu feiern.",
+          "welcomeText": "Von der kirchlichen Trauung bis zum Abendessen am Meer möchten wir diesen Tag mit den Menschen verbringen, die uns nahestehen. Wir freuen uns darauf, mit euch den Beginn unseres gemeinsamen Lebens in der Bucht von Kotor zu feiern.",
           "rsvpOptions": {
             "deadlineLabel": "20. Dezember 2026"
           },
@@ -13600,7 +13600,7 @@ musicSrc: "/music/matej-18.mp3",
               "mapLink": "https://www.google.com/maps/search/?api=1&query=Hram%20Sv.%20Nikole%2C%20Stari%20grad%20317%2C%2085330%20Kotor%2C%20Crna%20Gora"
             },
             {
-              "label": "Transfer zum Boot",
+              "label": "Boat transfer",
               "scheduleSummary": "Hauptmarina von Kotor, gegenüber der Altstadt.",
               "time": "14:10",
               "icon": "boat",
@@ -13630,7 +13630,7 @@ musicSrc: "/music/matej-18.mp3",
               "icon": "dinner"
             },
             {
-              "label": "Feier & Party",
+              "label": "Erster Tanz und Party",
               "time": "20:00",
               "icon": "party"
             }
@@ -13638,7 +13638,7 @@ musicSrc: "/music/matej-18.mp3",
           "adriatica": {
             "placeLine": "Bucht von Kotor · Montenegro",
             "artworkAlt": "Aquarell des Restaurants Adriatica mit Steinfassade und Oliventerrasse",
-            "calendarNote": "13:00 kirchliche Trauung — Kirche des Hl. Nikolaus, Stari grad 317, Kotor. 14:10 Transfer zum Boot, Hauptmarina von Kotor, gegenüber der Altstadt; der genaue Ort zum Einsteigen wird am Tag der Abfahrt bestätigt. 15:30 Empfang im Restaurant Adriatica, Kamenari. 16:20 standesamtliche Trauung. 18:00 festliches Abendessen. 20:00 Feier und Party.",
+            "calendarNote": "13:00 kirchliche Trauung — Kirche des Hl. Nikolaus, Stari grad 317, Kotor. 14:10 Boat transfer, Hauptmarina von Kotor, gegenüber der Altstadt; der genaue Ort zum Einsteigen wird am Tag der Abfahrt bestätigt. 15:30 Empfang im Restaurant Adriatica, Kamenari. 16:20 standesamtliche Trauung. 18:00 festliches Abendessen. 20:00 erster Tanz und Party.",
             "transport": {
               "airports": [
                 {
