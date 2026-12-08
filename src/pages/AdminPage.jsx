@@ -10,6 +10,7 @@ import {
   onSnapshot,
   getDocs,
   writeBatch,
+  runTransaction,
 } from "firebase/firestore";
 import { db } from "../firebase";
 import adminAccess from "../data/adminAccess";
@@ -66,6 +67,90 @@ function getAdriaticaGuests(response) {
       fasting: response.fasting,
       source: response.source,
     };
+  });
+}
+
+// Snapshot of the displayed group: prevents deleting a shifted index if the
+// same RSVP was changed in another tab after the confirmation was opened.
+function getAdriaticaGroupSignature(response) {
+  return JSON.stringify(getAdriaticaGuests(response).map(({ fullName, menu, allergies }) => [
+    fullName, menu ?? "", allergies,
+  ]));
+}
+
+function getAdriaticaRemainingDetails(response, removedIndex) {
+  const details = Array.isArray(response.guestDetails) ? response.guestDetails : [];
+  return getAdriaticaGuests(response)
+    .filter((person) => person.index !== removedIndex)
+    .map((person) => {
+      const saved = details[person.index];
+      const savedName = typeof saved?.fullName === "string" ? saved.fullName.trim() : "";
+      const legacyName = person.index === 0 && typeof response.fullName === "string"
+        ? response.fullName.trim() : "";
+      return {
+        ...saved,
+        fullName: savedName || legacyName,
+        menu: person.menu ?? "",
+        allergies: person.allergies,
+      };
+    });
+}
+
+async function deleteAdriaticaPerson(slug, payload) {
+  if (slug !== "valerija-marko") throw new Error("Invalid event for individual deletion");
+  const { guestId, guestIndex, groupSignature } = payload;
+  const responseRef = doc(db, "events", slug, "rsvps", guestId);
+  const assignments = await getDocs(collection(db, "events", slug, "tableGuests"));
+  const assignmentRefs = assignments.docs
+    .filter((item) => item.data().guestId === guestId)
+    .map((item) => item.ref);
+
+  await runTransaction(db, async (transaction) => {
+    const responseSnapshot = await transaction.get(responseRef);
+    const response = responseSnapshot.data();
+    if (!response || response.attending !== "da" ||
+        getAdriaticaGroupSignature(response) !== groupSignature ||
+        !Number.isInteger(guestIndex) || guestIndex < 0 ||
+        guestIndex >= getAdriaticaGuests(response).length) {
+      const error = new Error("RSVP changed before deletion");
+      error.code = "adriatica-stale-guest";
+      throw error;
+    }
+
+    const currentAssignments = await Promise.all(
+      assignmentRefs.map((ref) => transaction.get(ref))
+    );
+    const remaining = getAdriaticaRemainingDetails(response, guestIndex);
+
+    if (remaining.length === 0) {
+      transaction.delete(responseRef);
+    } else {
+      const first = remaining[0];
+      const changes = {
+        guestDetails: remaining,
+        guests: remaining.length,
+        fullName: first.fullName,
+        updatedAt: serverTimestamp(),
+      };
+      // Legacy records can also have menu/allergies on the parent document.
+      if (Object.hasOwn(response, "menu")) changes.menu = first.menu;
+      if (Object.hasOwn(response, "allergies")) changes.allergies = first.allergies;
+      transaction.update(responseRef, changes);
+    }
+
+    // Seating stores the RSVP document ID, not the index of each person.
+    // Keep the remaining group at the same table, with one fewer seat.
+    for (const assignment of currentAssignments) {
+      if (!assignment.exists() || assignment.data().guestId !== guestId) continue;
+      if (remaining.length === 0) {
+        transaction.delete(assignment.ref);
+      } else {
+        transaction.update(assignment.ref, {
+          fullName: remaining[0].fullName,
+          guests: remaining.length,
+        });
+      }
+    }
   });
 }
 
@@ -555,6 +640,22 @@ function AdminPanel({ slug }) {
     });
   };
 
+  const requestDeleteAdriaticaPerson = (response, guest) => {
+    const menuLabel = ADRIATICA_MENUS.get(guest.menu) || "Meni nije unet";
+    openConfirmModal({
+      title: "Obriši gosta?",
+      text: `Biće obrisan samo gost „${guest.fullName}“ (${menuLabel}), osoba ${guest.index + 1} iz prijave. Ostali gosti iz iste prijave ostaju sačuvani.`,
+      confirmText: "Obriši gosta",
+      variant: "danger",
+      actionType: "deleteAdriaticaPerson",
+      payload: {
+        guestId: response.id,
+        guestIndex: guest.index,
+        groupSignature: getAdriaticaGroupSignature(response),
+      },
+    });
+  };
+
   const handleSaveBudget = async () => {
     if (!slug) {
       openMessageModal({
@@ -738,6 +839,17 @@ function AdminPanel({ slug }) {
     try {
       setConfirmModal((prev) => ({ ...prev, loading: true }));
 
+      if (actionType === "deleteAdriaticaPerson" && usesIndividualGuests) {
+        await deleteAdriaticaPerson(slug, payload);
+        closeConfirmModal();
+        openMessageModal({
+          title: "Gost je obrisan",
+          text: "Izabrani gost je uklonjen. Ostali gosti iz prijave su sačuvani.",
+          variant: "success",
+        });
+        return;
+      }
+
       if (actionType === "deleteGuest") {
         const { guestId, groupSize } = payload;
 
@@ -782,7 +894,9 @@ function AdminPanel({ slug }) {
       closeConfirmModal();
       openMessageModal({
         title: "Akcija nije uspela",
-        text: "Došlo je do greške pri izvršavanju izabrane akcije.",
+        text: err?.code === "adriatica-stale-guest"
+          ? "Prijava je u međuvremenu promenjena. Proveri osveženu listu i ponovo izaberi gosta."
+          : "Došlo je do greške pri izvršavanju izabrane akcije.",
         variant: "danger",
       });
     }
@@ -2159,11 +2273,13 @@ function AdminPanel({ slug }) {
                               )}
                             </div>
 
-                            {groupSize === 1 && (
+                            {(usesIndividualGuests || groupSize === 1) && (
                               <button
                                 type="button"
                                 style={styles.deleteButton}
-                                onClick={() => requestDeleteGuest(response.id, guest.fullName)}
+                                onClick={() => usesIndividualGuests
+                                  ? requestDeleteAdriaticaPerson(response, guest)
+                                  : requestDeleteGuest(response.id, guest.fullName)}
                               >
                                 Obriši
                               </button>
@@ -2171,7 +2287,7 @@ function AdminPanel({ slug }) {
                           </div>
                         </div>
                       ))}
-                      {groupSize > 1 && (
+                      {!usesIndividualGuests && groupSize > 1 && (
                         <button
                           type="button"
                           style={{ ...styles.deleteButton, alignSelf: "flex-end" }}
