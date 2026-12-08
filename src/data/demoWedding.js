@@ -12300,7 +12300,7 @@ musicSrc: "/music/hana-1.mp3",
   script: "latin",
 
   musicSrc: "/music/andjela-andrija.mp3",
-
+uploadCoverImage: "/images/upload/birthday-glass-upload.jpg",
   brideName: "Andjela",
   groomName: "Andrija",
 
@@ -13323,6 +13323,7 @@ musicSrc: "/music/matej-18.mp3",
   "weddingDate": "12. jun 2027.",
   "weddingTime": "13:00",
   "venue": "Restoran Adriatica, Kamenari, Crna Gora",
+  uploadCoverImage: "/images/upload/birthday-glass-upload.jpg",
   "musicSrc": "/music/valerija-marko.mp3",
   "details": {
     "defaultLanguage": "sr",
