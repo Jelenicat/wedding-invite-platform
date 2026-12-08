@@ -19,6 +19,8 @@ const galleryAccess = {
     "nina-milan":"nina123",
      "nevena-aleksandar":"nevena123",
      "jovana-stefan":"jovana123",
+    "andjela-andrija-5":"andjela123",
+     "valerija-marko":"valerija123",
 };
 
 export default galleryAccess;
