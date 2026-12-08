@@ -12300,7 +12300,7 @@ musicSrc: "/music/hana-1.mp3",
   script: "latin",
 
   musicSrc: "/music/andjela-andrija.mp3",
-uploadCoverImage: "/images/upload/birthday-glass-upload.jpg",
+
   brideName: "Andjela",
   groomName: "Andrija",
 
@@ -12440,7 +12440,7 @@ weddingDate: "12.09.2027.",
   weddingTime: "",
 
   musicSrc: "/music/andjela-andrija.mp3",
-
+uploadCoverImage: "/images/upload/birthday-glass-upload.jpg",
   venue: "Hotel Izvor, Aranđelovac",
 
   /* =========================
