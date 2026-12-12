@@ -133,6 +133,9 @@ export function PerlaMonogram({ initials, engraving }) {
   if (!first && !second) return null;
   const pair = Boolean(first && second);
   const customLT = first === "L" && second === "T";
+  // Široko kaligrafsko M se preklapalo sa gornjim potezom L.
+  // Isti razmak važi za kovertu, film i završni monogram.
+  const customML = first === "M" && second === "L";
   return (
     <svg className="perla-letters" viewBox="0 0 263 320" aria-hidden="true" focusable="false">
       <defs>
@@ -149,10 +152,10 @@ export function PerlaMonogram({ initials, engraving }) {
           <g textAnchor="middle" fontWeight="400"
             style={{ fontFamily: "var(--perla-script, cursive)", fontStyle: "var(--perla-script-style, normal)" }}>
             {/* Ostali parovi: automatski, kompaktni inicijali bez &. */}
-            {first && <text className="perla-letter-a" x={pair ? 116 : 131.5}
-              y={pair ? 157 : 184} fontSize={pair ? 82 : 88}>{first}</text>}
-            {second && <text className="perla-letter-b" x={pair ? 146 : 131.5}
-              y={pair ? 185 : 184} fontSize={pair ? 82 : 88}>{second}</text>}
+            {first && <text className="perla-letter-a" x={customML ? 110 : pair ? 116 : 131.5}
+              y={customML ? 151 : pair ? 157 : 184} fontSize={customML ? 78 : pair ? 82 : 88}>{first}</text>}
+            {second && <text className="perla-letter-b" x={customML ? 154 : pair ? 146 : 131.5}
+              y={customML ? 197 : pair ? 185 : 184} fontSize={customML ? 78 : pair ? 82 : 88}>{second}</text>}
           </g>
         )}
       </g>
@@ -296,8 +299,8 @@ export default function PerlaIntro({
       <button type="button" className="perla-open" onClick={open} disabled={isOpen} aria-label={t.open}>
         <span className="perla-folds" aria-hidden="true">
           <svg className="perla-seams" viewBox="0 0 1000 1000" preserveAspectRatio="none" focusable="false">
-            <path d="M-4 1004 500 625 1004 1004" vectorEffect="non-scaling-stroke" />
-            <path d="M-4 1005.4 500 626.4 1004 1005.4" vectorEffect="non-scaling-stroke" />
+            <path d="M-4 1004 500 762 1004 1004" vectorEffect="non-scaling-stroke" />
+            <path d="M-4 1005.4 500 763.4 1004 1005.4" vectorEffect="non-scaling-stroke" />
           </svg>
           <span className="perla-hinge">
             <span className="perla-flap-shadow"><span className="perla-flap" /></span>

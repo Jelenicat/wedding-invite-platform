@@ -7065,3 +7065,16 @@ html:has(.bb.bb-card) {
   -webkit-mask: var(--fds-bloom) var(--fds-mask-offset) / var(--fds-mask-size) no-repeat;
   mask: var(--fds-bloom) var(--fds-mask-offset) / var(--fds-mask-size) no-repeat;
 }
+
+
+/* =========================================
+   PERLA RELJEF — VEĆI POKLOPAC KOVERTE
+========================================= */
+
+.perla-intro .perla-hinge {
+  height: 77.5%;
+}
+
+.perla-intro .perla-emblem {
+  top: 43.5%;
+}
