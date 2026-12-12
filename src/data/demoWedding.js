@@ -13864,6 +13864,66 @@ musicSrc: "/music/matej-18.mp3",
   },
 },
 
+// Martina i Lakić — Perla reljef
+{
+  slug: "martina-lakic",
+  type: "wedding",
+  template: "perla-reljef",
+  script: "latin",
+  brideName: "Martina",
+  groomName: "Lakić",
+  weddingDate: "09.05.2027.",
+  weddingTime: "13:00",
+  venue: "Hotel Berane, Berane",
+  musicSrc: "/music/martina-lakic.mp3",
+  rsvpDeadline: "15. marta 2027.",
+  rsvpDeadlineISO: "2027-03-15",
+  details: {
+    ...createDetails({
+      welcomeText: "Dva srca, jedna ljubav i zajednički san.\nLjubav nas je spojila, a sad želimo da našu sreću podijelimo sa vama.\nBudite uz nas na dan kada počinjemo pisati najljepše poglavlje naše priče.",
+      date: "09.05.2027.",
+      dateISO: "2027-05-09T13:00:00+02:00",
+      venue: "Hotel Berane, Berane",
+      churchVenue: "Manastir Đurđevi stupovi",
+      churchTime: "13:00",
+      events: [
+        {
+          icon: "church",
+          iconSrc: "/icons/crkva.svg",
+          label: "Crkveno vjenčanje",
+          time: "13:00 h",
+          location: "Manastir Đurđevi stupovi",
+          mapLink: "https://www.google.com/maps/search/?api=1&query=Manastir%20%C4%90ur%C4%91evi%20stupovi%2C%20Berane%2C%20Crna%20Gora",
+        },
+        {
+          icon: "celebration",
+          label: "Ulazak u salu",
+          time: "15:00 – 16:00 h",
+          location: "Hotel Berane",
+          mapLink: "https://www.google.com/maps/search/?api=1&query=Hotel%20Berane%2C%20Berane%2C%20Crna%20Gora",
+        },
+      ],
+      rsvpText: "Molimo vas da svoj dolazak potvrdite najkasnije do 15. marta 2027.",
+      rsvpOptions: { fasting: false },
+      rsvpClosed: false,
+      showDressCode: false,
+      showCalendarButton: false,
+      showLocationButton: false,
+      showLanguageSwitcher: false,
+    }),
+    countdownIntro: "Sa radošću odbrojavamo dane do trenutka kada ćemo izgovoriti sudbonosno da.",
+    countdownNote: "Biće nam posebno zadovoljstvo da ovaj dan podijelimo sa vama.",
+    perla: {
+      groomFirst: false,
+      nameLines: ["Martina i", "Lakić"],
+      portraitSrc: "/images/perla/martina-lakic/portret.webp",
+      portraitAlt: "Martina i Lakić u reljefnom ramu",
+      finalGreeting: "Do skorog viđenja",
+    },
+  },
+},
+
+
 
   // =========================
   // BIRTHDAY TEMPLATES

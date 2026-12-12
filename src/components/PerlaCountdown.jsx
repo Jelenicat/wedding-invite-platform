@@ -37,12 +37,13 @@ const countdownLabels = {
 };
 
 export default function PerlaCountdown({
-  targetDate, brideName, groomName, venue, details = {}, language = "sr", script = "latin",
+  slug, targetDate, brideName, groomName, venue, details = {}, language = "sr", script = "latin",
 }) {
   const t = language === "en" || language === "de"
     ? countdownLabels[language]
     : countdownLabels[script === "cyrillic" ? "cyrillic" : "latin"];
 
+  const isMartinaLakic = slug === "martina-lakic" && language === "sr" && script === "latin";
   const target = Date.parse(targetDate);
   const [now, setNow] = useState(Date.now);
 
@@ -87,7 +88,7 @@ export default function PerlaCountdown({
 
   return (
     <section className="perla-countdown">
-      <h2 className="perla-heading">{seconds ? t.remaining : t.archive}</h2>
+      <h2 className="perla-heading">{seconds ? (isMartinaLakic ? "Do našeg vjenčanja" : t.remaining) : t.archive}</h2>
       <p className="perla-countdown-copy">{introText}</p>
 
       {seconds > 0 && (

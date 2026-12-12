@@ -13935,7 +13935,8 @@ html:has(.ariel-card) {
     #000 85%
   );
 
-  animation: perla-frame-light 12s ease-in-out infinite;
+  opacity: 0;
+  animation: none;
 }
 
 @keyframes perla-frame-light {
@@ -15032,4 +15033,123 @@ html:has(.ariel-card) {
     animation: none;
   }
   .fds-root :is(.fds-scroll-indicator .fds-icon, .fds-action, .fds-floral-band) { transition: none; }
+}
+
+/* Martina i Lakić — Perla reljef: samo ovaj slug. */
+.perla-invitation[data-slug="martina-lakic"] .perla-martina-portrait {
+  width: min(72%, 314px);
+  margin: clamp(22px, 6vw, 38px) auto clamp(6px, 2vw, 12px);
+  padding: 0;
+  aspect-ratio: 1122 / 1402;
+}
+.perla-invitation[data-slug="martina-lakic"] .perla-martina-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 7px rgb(105 83 61 / 14%));
+}
+.perla-invitation[data-slug="martina-lakic"] .perla-sheet .perla-welcome {
+  font-size: clamp(16px, 4.1vw, 20px);
+  line-height: 1.48;
+}
+/* ============================================================
+   PERLA RELJEF — jednokratno otkrivanje i odsjaj, svi slugovi.
+   Portret se prikazuje samo ako details.perla.portraitSrc postoji.
+   Bez promene boja, pozicije ili dimenzija postojećeg portreta.
+   ============================================================ */
+.perla-invitation .perla-portrait {
+  position: relative;
+  width: min(72vw, 314px);
+  max-width: 100%;
+  margin: clamp(22px, 6vw, 38px) auto clamp(6px, 2vw, 12px);
+  padding: 0;
+  isolation: isolate;
+}
+.perla-invitation .perla-portrait > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 7px rgb(105 83 61 / 14%));
+}
+
+/* Light layer is decorative, never covers text or receives touch input. */
+.perla-invitation .perla-portrait::after,
+.perla-invitation .perla-finale-emblem::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(118deg, transparent 37%,
+    rgb(255 250 232 / 8%) 45%, rgb(255 253 244 / 38%) 50%,
+    rgb(255 250 232 / 8%) 55%, transparent 63%);
+  background-size: 260% 100%;
+  background-repeat: no-repeat;
+  background-position: 100% 50%;
+}
+/* Mask keeps the final glint inside the relief ornament silhouette. */
+.perla-invitation .perla-finale-emblem::after {
+  -webkit-mask: url("/images/perla/ornament.webp") center / 100% 100% no-repeat;
+  mask: url("/images/perla/ornament.webp") center / 100% 100% no-repeat;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Override the original infinite sheet sheen: one pass after card reveal. */
+  .perla-invitation .perla-content .perla-sheet[data-perla-reveal="shown"] > .perla-sheet-art::after {
+    animation: perla-single-glint 1900ms ease-in-out 2100ms both;
+  }
+  /* Stable layout: only opacity animates on the photo, no scroll-linked transforms. */
+  .perla-invitation .perla-content .perla-portrait[data-perla-reveal="shown"][data-perla-reveal-kind="portrait"] {
+    animation: perla-portrait-develop 1150ms cubic-bezier(.22,.72,.25,1) backwards;
+  }
+  /* Final ornament appears first, then initials emerge in a single gentle press. */
+  .perla-invitation .perla-content .perla-finale-emblem[data-perla-reveal="shown"] > .perla-finale-ornament {
+    animation: perla-portrait-develop 950ms ease-out backwards;
+  }
+  .perla-invitation .perla-content .perla-finale-emblem[data-perla-reveal="shown"] > .perla-letters {
+    animation: perla-monogram-press 1450ms cubic-bezier(.22,.72,.25,1) 350ms backwards;
+  }
+  .perla-invitation .perla-content .perla-finale-emblem[data-perla-reveal="shown"]::after {
+    animation: perla-single-glint 1500ms ease-in-out 1250ms both;
+  }
+  /* If mask compositing is unavailable, skip the portrait sheen rather than
+     overlaying the faces or the transparent area outside the frame. */
+  @supports (mask-composite: intersect) or (-webkit-mask-composite: source-in) {
+    .perla-invitation .perla-portrait::after {
+      -webkit-mask-image: radial-gradient(ellipse 33% 32% at 50% 50%, transparent 96%, #000 103%), var(--perla-portrait-mask);
+      mask-image: radial-gradient(ellipse 33% 32% at 50% 50%, transparent 96%, #000 103%), var(--perla-portrait-mask);
+      -webkit-mask-size: 100% 100%, 100% 100%;
+      mask-size: 100% 100%, 100% 100%;
+      -webkit-mask-repeat: no-repeat, no-repeat;
+      mask-repeat: no-repeat, no-repeat;
+      -webkit-mask-composite: source-in;
+      mask-composite: intersect;
+    }
+    .perla-invitation .perla-content .perla-portrait[data-perla-reveal="shown"]::after {
+      animation: perla-single-glint 1600ms ease-in-out 650ms both;
+    }
+  }
+}
+@keyframes perla-portrait-develop {
+  from { opacity: 0; }
+  40% { opacity: .48; }
+  to { opacity: 1; }
+}
+@keyframes perla-single-glint {
+  0% { background-position: 100% 50%; opacity: 0; }
+  23% { opacity: .72; }
+  76% { opacity: .72; }
+  100% { background-position: 0% 50%; opacity: 0; }
+}
+@keyframes perla-monogram-press {
+  0% { opacity: 0; clip-path: inset(-10% 100% -10% -10%); }
+  40% { opacity: .45; }
+  75% { opacity: .82; }
+  100% { opacity: 1; clip-path: inset(-10% -10% -10% -10%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .perla-invitation .perla-portrait::after,
+  .perla-invitation .perla-finale-emblem::after { display: none; animation: none; }
 }

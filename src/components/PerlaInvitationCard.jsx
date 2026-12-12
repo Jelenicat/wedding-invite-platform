@@ -110,6 +110,7 @@ function PerlaOpenReply({ heading, children }) {
 const perlaRevealRules = [
   // Glavna pozivnica nastaje kao jedan list papira, bez animiranja delova.
   [".perla-sheet", "sheet"],
+  [".perla-portrait", "portrait"],
   [".perla-program > .perla-heading, .perla-dress > .perla-heading, .perla-countdown > .perla-heading", "title"],
   [".perla-event > .perla-picto", "engrave"],
   [".perla-event .perla-time", "ink"],
@@ -254,6 +255,7 @@ export default function PerlaInvitationCard({
   const t = language === "en" || language === "de"
     ? cardLabels[language]
     : cardLabels[script === "cyrillic" ? "cyrillic" : "latin"];
+  const isMartinaLakic = slug === "martina-lakic" && language === "sr" && script === "latin";
   const paper = useRef(null);
   const title = useRef(null);
   const sectionId = useId();
@@ -267,7 +269,7 @@ export default function PerlaInvitationCard({
     .map((name) => Array.from(String(name || "").trim().normalize("NFC"))[0]?.toLocaleUpperCase() || "");
   const configured = print.nameLines?.filter(Boolean);
   const names = configured?.length ? configured : [brideName, groomName].filter(Boolean);
-  const joiner = names.length === 2 && /\s+(sa|са)$/iu.exec(names[0]);
+  const joiner = names.length === 2 && (isMartinaLakic ? /\s+(i)$/iu : /\s+(sa|са)$/iu).exec(names[0]);
   const date = details.date || weddingDate || printedDate(details.dateISO);
   const events = (details.events || []).filter((e) => e && (e.label || e.time || e.location || e.address));
   const map = details.locationButtonLink || details.mapLink;
@@ -278,7 +280,7 @@ export default function PerlaInvitationCard({
     paper.current?.scrollIntoView({ block:"start", behavior: window.matchMedia("(prefers-reduced-motion:reduce)").matches ? "instant" : "smooth" });
   }
   return (
-    <main className="perla perla-invitation" lang={language} data-script={script}>
+    <main className="perla perla-invitation" lang={language} data-script={script} data-slug={slug === "martina-lakic" ? slug : undefined}>
       <PerlaMonogramFilm
         key={visit}
         brideName={brideName}
@@ -302,7 +304,7 @@ export default function PerlaInvitationCard({
           {details.rsvpSignature && <p className="perla-signature">{details.rsvpSignature}</p>}
         </article>
         <div className="perla-below">
-          {events.length > 0 && <section className="perla-program"><h2 className="perla-heading">{t.schedule}</h2>
+          {events.length > 0 && <section className="perla-program"><h2 className="perla-heading">{isMartinaLakic ? "Raspored vjenčanja" : t.schedule}</h2>
             <ol className="perla-events">{events.map((item,i) => <ProgramItem key={i} item={item} mapLabel={t.map} />)}</ol></section>}
           {!events.length && (weddingTime || location) && <p>{[weddingTime, location].filter(Boolean).join(" · ")}</p>}
           {map && (details.showLocationButton || !events.length) && <a className="perla-text-link" href={map} target="_blank" rel="noopener noreferrer">{details.locationButtonText || t.map}</a>}
@@ -310,10 +312,17 @@ export default function PerlaInvitationCard({
             {[details.dressCodeNote,details.dressCodeWomen,details.dressCodeMen].filter(Boolean).map((note,i) => <p key={i}>{note}</p>)}
             {!!details.dressCodePalette?.length && <div className="perla-colors">{details.dressCodePalette.map((c,i) => <i key={i} title={c} style={{backgroundColor:c}} />)}</div>}
           </section>}
+          {print.portraitSrc && (
+            <figure className={`perla-portrait${slug === "martina-lakic" ? " perla-martina-portrait" : ""}`}
+              style={{ width: "min(72vw, 314px)", "--perla-portrait-mask": `url(${JSON.stringify(print.portraitSrc)})` }}>
+              <img src={print.portraitSrc} alt={print.portraitAlt || `${brideName} i ${groomName}`}
+                width={print.portraitWidth || 1122} height={print.portraitHeight || 1402} loading="lazy" decoding="async" />
+            </figure>
+          )}
           <PerlaOpenReply heading={t.reply}>
             <PerlaRSVP key={visit} slug={slug} eventType={type} brideName={brideName} groomName={groomName} details={details} script={script} language={language} />
           </PerlaOpenReply>
-          <PerlaCountdown targetDate={details.dateISO} brideName={brideName} groomName={groomName} venue={venue} details={details} script={script} language={language} />
+          <PerlaCountdown slug={slug} targetDate={details.dateISO} brideName={brideName} groomName={groomName} venue={venue} details={details} script={script} language={language} />
           <footer className="perla-finale">
             <p className="perla-finale-greeting">{print.finalGreeting || t.finalGreeting}</p>
             <div className="perla-finale-emblem" aria-hidden="true">

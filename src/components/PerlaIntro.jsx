@@ -1,4 +1,4 @@
-import { useEffect, useId, useLayoutEffect, useRef } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import "../styles/newcard.css";
 import "../styles/newintro.css";
 
@@ -169,36 +169,70 @@ export function PerlaMonogramFilm({
   const letters = useRef(null);
   const stage = useRef(null);
   const source = perlaFilm();
+  const [cueHidden, setCueHidden] = useState(false);
+  const [filmFallback, setFilmFallback] = useState(false);
+  const completed = useRef(false);
+
+  // CSS završava otkrivanje drugog inicijala na približno 3.47 s;
+  // dodatnih ~0.3 s ostavlja prostor za postojeći opacity transition.
+  const cueTime = 3.8;
+
+  function completeFilm() {
+    if (completed.current) return;
+    completed.current = true;
+    finish();
+  }
 
   function videoUnavailable() {
-    if (!finished) finish();
+    setFilmFallback(true);
+    completeFilm();
   }
 
   useLayoutEffect(() => { window.scrollTo(0, 0); stage.current?.focus({ preventScroll: true }); }, []);
+  // Perla: tekst i strelica nestaju pri prvom skrolovanju nadole.
+  // Mesto u grid-u ostaje rezervisano, tako da se monogram ne pomera.
+  useEffect(() => {
+    if (!finished || cueHidden || !stage.current) return;
+    const initialTop = stage.current.getBoundingClientRect().top;
+    const hideOnScroll = () => {
+      const top = stage.current?.getBoundingClientRect().top;
+      if (window.scrollY > 8 || (top != null && top < initialTop - 8)) {
+        setCueHidden(true);
+      }
+    };
+    window.addEventListener("scroll", hideOnScroll, { passive: true, capture: true });
+    hideOnScroll();
+    return () => window.removeEventListener("scroll", hideOnScroll, true);
+  }, [finished, cueHidden]);
+
   useEffect(() => {
     const video = film.current;
-    if (finished || !video) return;
+    if (finished || filmFallback || !video) return;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (motion.matches) { finish(); return; }
+    if (motion.matches) { videoUnavailable(); return; }
     let active = true;
     let timer;
     function unavailable() {
       if (!active) return;
-      finish();
+      videoUnavailable();
     }
     function progress() {
       clearTimeout(timer);
       timer = window.setTimeout(unavailable, 3500);
-      letters.current?.style.setProperty("--perla-write", video.currentTime.toFixed(3));
+      const time = video.currentTime;
+      letters.current?.style.setProperty("--perla-write", time.toFixed(3));
+      // Otključaj sadržaj i natpis čim su inicijali potpuno vidljivi.
+      // Video ostaje u DOM-u, nastavlja do kraja i zadržava poslednji kadar.
+      if (time >= cueTime) completeFilm();
     }
-    function change(e) { if (e.matches && active) finish(); }
+    function change(e) { if (e.matches && active) videoUnavailable(); }
     video.addEventListener("timeupdate", progress);
     motion.addEventListener("change", change);
     progress();
     video.muted = true;
     video.play()?.catch((e) => {
       if (!active || e.name === "AbortError") return;
-      if (e.name === "NotAllowedError") finish();
+      if (e.name === "NotAllowedError") videoUnavailable();
       else unavailable();
     });
     return () => {
@@ -207,29 +241,32 @@ export function PerlaMonogramFilm({
       video.removeEventListener("timeupdate", progress);
       motion.removeEventListener("change", change);
     };
-  }, [source, finished, finish]);
+  }, [source, finished, filmFallback, finish]);
   return (
     <section className="perla-film" ref={stage} tabIndex={-1} aria-label={[t.film, initials.filter(Boolean).join(" ")].join(" · ")}>
       <div className="perla-film-art" aria-hidden="true"
-        style={finished ? { maskImage: "none", WebkitMaskImage: "none" } : undefined}>
-        {finished ? (
-          // Isti provereni ornament kao na koverti; nema posebnih film-*.webp slika.
-          <div className="perla-film-type" data-finished="true">
-            <img className="perla-film-frame" src={perlaMedia + "ornament.webp"} alt="" style={{ objectFit: "fill" }} />
-            <PerlaMonogram initials={initials} engraving="large" />
-          </div>
-        ) : (
-          <>
-            <video key={source} className="perla-film-frame" ref={film} autoPlay muted playsInline preload="auto"
-              disablePictureInPicture onEnded={finish} onError={(e) => { if (e.target === e.currentTarget) videoUnavailable(); }}>
-              <source src={source} type="video/mp4" />
-              <source src={perlaFilm("webm")} type="video/webm" onError={videoUnavailable} />
-            </video>
-            <div key={source + "-letters"} className="perla-film-type" ref={letters} data-finished="false"><PerlaMonogram initials={initials} engraving="large" /></div>
-          </>
+        style={filmFallback ? { maskImage: "none", WebkitMaskImage: "none" } : undefined}>
+        {!filmFallback && (
+          <video key={source} className="perla-film-frame" ref={film} autoPlay muted playsInline preload="auto"
+            disablePictureInPicture onEnded={completeFilm}
+            onError={(e) => { if (e.target === e.currentTarget) videoUnavailable(); }}>
+            <source src={source} type="video/mp4" />
+            <source src={perlaFilm("webm")} type="video/webm" onError={videoUnavailable} />
+          </video>
         )}
+        {/* Isti SVG i isti položaj tokom celog filma i nakon završetka. */}
+        <div className="perla-film-type" ref={letters} data-finished={finished || filmFallback}>
+          {filmFallback && <img className="perla-film-frame" src={perlaMedia + "ornament.webp"} alt="" style={{ objectFit: "fill" }} />}
+          <PerlaMonogram initials={initials} engraving="large" />
+        </div>
       </div>
-      {finished && <button type="button" className="perla-next" aria-controls={sectionId} onClick={scroll}>
+      {finished && <button type="button" className="perla-next" aria-controls={sectionId}
+        disabled={cueHidden} aria-hidden={cueHidden || undefined}
+        style={{
+          transition: typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "none" : "opacity .22s ease, visibility .22s",
+          ...(cueHidden ? { animation: "none", opacity: 0, visibility: "hidden", pointerEvents: "none" } : {}),
+        }}
+        onClick={() => { setCueHidden(true); scroll?.(); }}>
         <span className="perla-cue-label">{t.next}</span>
         <svg viewBox="0 0 30 20" aria-hidden="true" focusable="false">
           <path d="M15 2v14m-5-5 5 5 5-5" />
