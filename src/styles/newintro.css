@@ -7067,14 +7067,29 @@ html:has(.bb.bb-card) {
 }
 
 
+
 /* =========================================
-   PERLA RELJEF — VEĆI POKLOPAC KOVERTE
+   PERLA RELJEF — KOREKCIJA KOVERTE
 ========================================= */
 
 .perla-intro .perla-hinge {
-  height: 77.5%;
+  height: 75%;
+}
+
+.perla-intro .perla-flap {
+  clip-path: polygon(
+    -24% -10%,
+    124% -10%,
+    50.55% 99.8%,
+    50% 100%,
+    49.45% 99.8%
+  );
 }
 
 .perla-intro .perla-emblem {
-  top: 43.5%;
+  top: 45%;
+}
+
+.perla-intro .perla-pearl {
+  top: 100%;
 }

@@ -133,8 +133,8 @@ export function PerlaMonogram({ initials, engraving }) {
   if (!first && !second) return null;
   const pair = Boolean(first && second);
   const customLT = first === "L" && second === "T";
-  // Široko kaligrafsko M se preklapalo sa gornjim potezom L.
-  // Isti razmak važi za kovertu, film i završni monogram.
+  // ML: zbijeni kaligrafski monogram, sa malim razmakom između poteza.
+  // Iste koordinate na koverti, filmu i završnom ornamentu.
   const customML = first === "M" && second === "L";
   return (
     <svg className="perla-letters" viewBox="0 0 263 320" aria-hidden="true" focusable="false">
@@ -152,10 +152,10 @@ export function PerlaMonogram({ initials, engraving }) {
           <g textAnchor="middle" fontWeight="400"
             style={{ fontFamily: "var(--perla-script, cursive)", fontStyle: "var(--perla-script-style, normal)" }}>
             {/* Ostali parovi: automatski, kompaktni inicijali bez &. */}
-            {first && <text className="perla-letter-a" x={customML ? 110 : pair ? 116 : 131.5}
-              y={customML ? 151 : pair ? 157 : 184} fontSize={customML ? 78 : pair ? 82 : 88}>{first}</text>}
-            {second && <text className="perla-letter-b" x={customML ? 154 : pair ? 146 : 131.5}
-              y={customML ? 197 : pair ? 185 : 184} fontSize={customML ? 78 : pair ? 82 : 88}>{second}</text>}
+            {first && <text className="perla-letter-a" x={customML ? 115 : pair ? 116 : 131.5}
+              y={customML ? 156 : pair ? 157 : 184} fontSize={pair ? 82 : 88}>{first}</text>}
+            {second && <text className="perla-letter-b" x={customML ? 148 : pair ? 146 : 131.5}
+              y={customML ? 191 : pair ? 185 : 184} fontSize={pair ? 82 : 88}>{second}</text>}
           </g>
         )}
       </g>
@@ -285,6 +285,10 @@ export default function PerlaIntro({
 }) {
   const t = introText(language, script);
   const initials = perlaInitials(brideName, groomName, details.perla?.groomFirst);
+  // Jedna visina spoja za poklopac, biser i SVG pregibe.
+  // Inline geometrija ima prednost nad prethodnim CSS override-ima.
+  const flapHeight = 75;
+  const seamY = flapHeight * 10;
   function open() {
     if (isOpen) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) (onEnter || onOpen)?.();
@@ -299,16 +303,16 @@ export default function PerlaIntro({
       <button type="button" className="perla-open" onClick={open} disabled={isOpen} aria-label={t.open}>
         <span className="perla-folds" aria-hidden="true">
           <svg className="perla-seams" viewBox="0 0 1000 1000" preserveAspectRatio="none" focusable="false">
-            <path d="M-4 1004 500 762 1004 1004" vectorEffect="non-scaling-stroke" />
-            <path d="M-4 1005.4 500 763.4 1004 1005.4" vectorEffect="non-scaling-stroke" />
+            <path d={`M-4 1004 500 ${seamY} 1004 1004`} vectorEffect="non-scaling-stroke" />
+            <path d={`M-4 1005.4 500 ${seamY + 1.4} 1004 1005.4`} vectorEffect="non-scaling-stroke" />
           </svg>
-          <span className="perla-hinge">
-            <span className="perla-flap-shadow"><span className="perla-flap" /></span>
-            <span className="perla-emblem">
+          <span className="perla-hinge" style={{ height: `${flapHeight}%` }}>
+            <span className="perla-flap-shadow"><span className="perla-flap" style={{ clipPath: "polygon(-24% -10%,124% -10%,50.55% 99.8%,50% 100%,49.45% 99.8%)" }} /></span>
+            <span className="perla-emblem" style={{ top: "45%" }}>
               <img src={perlaMedia + "ornament.webp"} alt="" fetchPriority="high" />
               <PerlaMonogram initials={initials} engraving="large" />
             </span>
-            <img className="perla-pearl" src={perlaMedia + "biser.webp"} alt="" />
+            <img className="perla-pearl" style={{ top: "100%" }} src={perlaMedia + "biser.webp"} alt="" />
           </span>
         </span>
         <span className="perla-open-label perla-cue-label">{t.open}</span>
