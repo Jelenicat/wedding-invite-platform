@@ -15153,3 +15153,2360 @@ html:has(.ariel-card) {
   .perla-invitation .perla-portrait::after,
   .perla-invitation .perla-finale-emblem::after { display: none; animation: none; }
 }
+
+/* Portrait Blanc — nalepi na kraj src/styles/newcard.css */
+.portrait-blanc .pb-letter {
+  background: #f1f0ed;
+}
+
+.portrait-blanc .pb-paper {
+  --pb-section-space: clamp(2.8rem, 10vw, 4.4rem);
+  width: min(100%, 38rem);
+  margin-inline: auto;
+  padding: clamp(1.5rem, 6vw, 3.1rem) clamp(1rem, 5.6vw, 2.8rem) 0;
+  background: radial-gradient(ellipse at 50% 0%, #fff, transparent 48%), var(--pb-paper);
+  box-shadow: 0 0 36px #2926220a;
+}
+
+.portrait-blanc .pb-section {
+  margin: 0;
+  padding-block: var(--pb-section-space);
+}
+
+.portrait-blanc .pb-section :where(h1, h2, h3, p, figure, ol, ul, dl, dd) {
+  margin: 0;
+}
+
+.portrait-blanc .pb-section :where(ol, ul) {
+  padding: 0;
+  list-style: none;
+}
+
+.portrait-blanc .pb-section .pb-script {
+  padding-inline: 0.10em;
+  color: var(--pb-ink);
+  font: 400 clamp(2.9rem, 11vw, 4rem)/1.16 var(--pb-script);
+  letter-spacing: normal;
+  text-transform: none;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.portrait-blanc .pb-welcome {
+  padding-top: 0;
+}
+
+.portrait-blanc .pb-portrait {
+  position: relative;
+  width: clamp(9.9rem, 51vw, 14rem);
+  aspect-ratio: 1122 / 1402;
+  margin: 0 auto clamp(0.9rem, 4.5vw, 1.75rem);
+  isolation: isolate;
+}
+
+.portrait-blanc :is(.pb-portrait-photo, .pb-portrait-frame) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.portrait-blanc .pb-portrait-photo[hidden] {
+  display: none;
+}
+
+.portrait-blanc .pb-portrait-photo {
+  object-fit: cover;
+  object-position: 50% 47%;
+  /* Rub fotografije ulazi ispod originalnog ruba rama i mašne. */
+  clip-path: polygon(
+    92.5% 52.2%, 92% 57%, 90.9% 61.8%, 89.2% 66.5%, 86.7% 71%,
+    83.6% 75.4%, 79.9% 79.6%, 75.5% 83.5%, 70.4% 87.1%, 64.6% 90.3%,
+    58% 92.6%, 50.9% 93.2%, 43.7% 93.1%, 36.9% 91.5%, 30.6% 88.8%,
+    25.3% 85.2%, 19.9% 82.1%, 17.6% 80.2%, 15.5% 78.1%,
+    12.3% 76.9%, 11.2% 74.3%, 10.8% 71.4%, 10.4% 68.7%,
+    8.3% 64.1%, 6.9% 59.4%, 6.2% 54.6%, 6.2% 49.8%, 6.7% 45%,
+    8.1% 40.3%, 10.1% 35.6%, 12.9% 31.2%, 16.3% 26.9%, 20.4% 22.8%,
+    25.2% 19%, 30.7% 15.7%, 36.9% 13%, 43.7% 11.3%, 50.9% 11.5%,
+    58% 11.7%, 64.7% 13.7%, 70.7% 16.7%, 76% 20.3%, 80.5% 24.3%,
+    84.1% 28.7%, 87.2% 33.2%, 89.5% 37.8%, 91.1% 42.6%, 92.2% 47.4%
+  );
+}
+
+.portrait-blanc .pb-portrait-frame {
+  pointer-events: none;
+}
+
+.portrait-blanc .pb-welcome-text,
+.portrait-blanc :is(.pb-venue, .pb-dress) > p {
+  max-width: 31ch;
+  margin-inline: auto;
+  color: var(--pb-muted);
+  font: 400 clamp(1.05rem, 4.3vw, 1.27rem)/1.56 var(--pb-serif);
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+.portrait-blanc .pb-welcome-text {
+  max-width: 34ch;
+  margin-top: 0.38rem;
+}
+
+.portrait-blanc .pb-tiny-heart {
+  display: block;
+  width: 15px;
+  height: 15px;
+  margin: 0.95rem auto 0.38rem;
+  opacity: 0.66;
+}
+
+.portrait-blanc .pb-welcome .pb-signature {
+  font-size: clamp(2.45rem, 9vw, 3.4rem);
+}
+
+.portrait-blanc .pb-date {
+  width: min(100%, 16.5rem);
+  margin: clamp(1.35rem, 5.4vw, 1.9rem) auto 0;
+}
+
+.portrait-blanc .pb-date .pb-month {
+  font-size: clamp(2.35rem, 8.8vw, 3rem);
+  text-transform: capitalize;
+}
+
+.portrait-blanc .pb-date-days {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 0.35rem auto 0.55rem;
+  color: var(--pb-ink);
+}
+
+.portrait-blanc .pb-date-days time {
+  display: grid;
+  justify-items: center;
+  gap: 0.23rem;
+  padding-block: 0.2rem;
+}
+
+.portrait-blanc .pb-date-days span {
+  color: var(--pb-muted);
+  font: italic 400 0.83rem/1 var(--pb-serif);
+}
+
+.portrait-blanc .pb-date-days b {
+  isolation: isolate;
+  position: relative;
+  display: grid;
+  width: clamp(1.78rem, 8vw, 2.2rem);
+  aspect-ratio: 1;
+  place-items: center;
+  font: 400 1.07rem/1 var(--pb-serif);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.portrait-blanc .pb-date-days [aria-current="date"] b {
+  font-weight: 650;
+}
+
+.portrait-blanc .pb-date-days [aria-current="date"] b::before,
+.portrait-blanc .pb-date-days [aria-current="date"] b::after {
+  position: absolute;
+  inset: 0;
+  border: 1px solid #77716a;
+  border-radius: 53% 46% 52% 48%;
+  content: "";
+}
+
+.portrait-blanc .pb-date-days [aria-current="date"] b::after {
+  inset: 2px -2px -1px 1px;
+  border-color: #aaa39b;
+  transform: rotate(-14deg);
+}
+
+.portrait-blanc .pb-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  min-height: 44px;
+  margin-top: 0.4rem;
+  padding: 0.32rem 0.55rem;
+  border: 0;
+  background: transparent;
+  color: var(--pb-ink);
+  font: 500 1rem/1.2 var(--pb-serif);
+  text-decoration: underline;
+  text-decoration-color: #8d867e;
+  text-underline-offset: 0.28em;
+  text-transform: none;
+  cursor: pointer;
+}
+
+.portrait-blanc .pb-link:focus-visible,
+.portrait-blanc .pb-event-location:focus-visible {
+  outline: 2px solid #71695f;
+  outline-offset: 3px;
+}
+
+.portrait-blanc .pb-program {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  padding: clamp(1.8rem, 7vw, 2.8rem) 0.65rem clamp(1.9rem, 7vw, 3.25rem);
+  border: 1px solid #cfcac4;
+  background: linear-gradient(166deg, #fdfdfc, #f9f8f7 62%, #fff);
+}
+
+.portrait-blanc .pb-program::before {
+  position: absolute;
+  z-index: -1;
+  inset: 5px;
+  border: 1px solid #e5e1dd;
+  content: "";
+}
+
+.portrait-blanc .pb-program-watermark {
+  position: absolute;
+  z-index: -1;
+  inset: 18% 2.2% 12%;
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+  place-items: center;
+  gap: 0.1em;
+  color: #e0dcd7;
+  font: 650 clamp(1rem, 17vw, 6.1rem)/0.94 var(--pb-serif);
+  font-size: clamp(0.9rem, var(--pb-watermark-size), 6.9rem);
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.portrait-blanc .pb-program-watermark span {
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.portrait-blanc .pb-program-watermark i {
+  color: #e8e5e0;
+  font: 400 0.78em/1 var(--pb-script);
+}
+
+.portrait-blanc .pb-timeline {
+  display: grid;
+  gap: clamp(1rem, 4vw, 1.45rem);
+  width: min(100%, 24rem);
+  margin: clamp(0.85rem, 4vw, 1.4rem) auto 0;
+}
+
+.portrait-blanc .pb-timeline > li {
+  display: grid;
+  justify-items: center;
+  gap: 0.11rem;
+  min-width: 0;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.portrait-blanc .pb-event-icon,
+.portrait-blanc .pb-section-icon {
+  display: block;
+  width: clamp(2.15rem, 9.8vw, 2.7rem);
+  height: auto;
+  margin: 0 auto 0.13rem;
+}
+
+.portrait-blanc .pb-event-time {
+  color: var(--pb-muted);
+  font: 650 0.72rem/1.35 var(--pb-sans);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.11em;
+}
+
+.portrait-blanc .pb-timeline h3 {
+  color: var(--pb-ink);
+  font: 600 clamp(1.05rem, 4.5vw, 1.3rem)/1.22 var(--pb-serif);
+}
+
+.portrait-blanc .pb-timeline :is(p, .pb-event-location) {
+  color: var(--pb-muted);
+  font: 400 0.96rem/1.35 var(--pb-serif);
+}
+
+.portrait-blanc .pb-event-location {
+  padding: 0.25rem 0.45rem;
+  text-decoration: underline;
+  text-underline-offset: 0.23em;
+}
+
+.portrait-blanc .pb-venue .pb-venue-name {
+  color: var(--pb-ink);
+  font-size: calc(clamp(1.18rem, 5vw, 1.52rem) * var(--pb-text-scale, 1));
+  font-weight: 650;
+}
+
+.portrait-blanc :is(.pb-venue, .pb-dress, .pb-countdown) .pb-script {
+  margin-bottom: 0.4rem;
+}
+
+.portrait-blanc :is(.pb-venue, .pb-dress) > p {
+  white-space: pre-line;
+}
+
+.portrait-blanc .pb-palette {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(0.37rem, 2vw, 0.74rem);
+  margin: 1.2rem 0 0.2rem;
+}
+
+.portrait-blanc .pb-palette-swatch {
+  display: block;
+  width: clamp(1.55rem, 7.6vw, 2.18rem);
+  aspect-ratio: 1;
+  border: 1px solid #4d49434d;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px #fff5;
+}
+
+.portrait-blanc .pb-dress-notes {
+  display: grid;
+  gap: 0.7rem;
+  max-width: 23rem;
+  margin: 1.15rem auto 0;
+  color: var(--pb-muted);
+  font: 400 1rem/1.4 var(--pb-serif);
+  text-wrap: pretty;
+}
+
+.portrait-blanc .pb-dress-notes dt {
+  color: var(--pb-ink);
+  font-weight: 650;
+}
+
+.portrait-blanc .pb-countdown .pb-script {
+  font-size: clamp(2.5rem, 9.6vw, 3.62rem);
+}
+
+.portrait-blanc .pb-countdown-clock {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: min(100%, 25rem);
+  margin: 1rem auto 0;
+}
+
+.portrait-blanc .pb-countdown-clock > div {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.portrait-blanc .pb-countdown-clock dd {
+  grid-row: 1;
+  color: var(--pb-ink);
+  font: 400 clamp(1.5rem, 6.4vw, 2.35rem)/1.2 var(--pb-serif);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.portrait-blanc .pb-countdown-clock dt {
+  color: var(--pb-muted);
+  font: 500 0.62rem/1 var(--pb-sans);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.portrait-blanc .pb-footer {
+  padding-block: 0 max(3rem, calc(env(safe-area-inset-bottom, 0px) + 2rem));
+}
+
+.portrait-blanc .pb-footer .pb-tiny-heart {
+  margin-top: 0;
+}
+
+.portrait-blanc .pb-footer-names {
+  color: var(--pb-muted);
+  font: 500 0.68rem/1.3 var(--pb-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.portrait-blanc .pb-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* Portrait Blanc — početak */
+.portrait-blanc .pb-letter {
+  background: #f1f0ed;
+}
+
+.portrait-blanc .pb-paper {
+  --pb-section-space: clamp(2.8rem, 10vw, 4.4rem);
+  width: min(100%, 38rem);
+  margin-inline: auto;
+  padding: clamp(1.5rem, 6vw, 3.1rem) clamp(1rem, 5.6vw, 2.8rem) 0;
+  background: radial-gradient(ellipse at 50% 0%, #fff, transparent 48%), var(--pb-paper);
+  box-shadow: 0 0 36px #2926220a;
+}
+
+.portrait-blanc .pb-section {
+  margin: 0;
+  padding-block: var(--pb-section-space);
+}
+
+.portrait-blanc .pb-section :where(h1, h2, h3, p, figure, ol, ul, dl, dd) {
+  margin: 0;
+}
+
+.portrait-blanc .pb-section :where(ol, ul) {
+  padding: 0;
+  list-style: none;
+}
+
+.portrait-blanc .pb-section .pb-script {
+  padding-inline: 0.10em;
+  color: var(--pb-ink);
+  font: 400 clamp(2.9rem, 11vw, 4rem)/1.16 var(--pb-script);
+  letter-spacing: normal;
+  text-transform: none;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.portrait-blanc .pb-welcome {
+  padding-top: 0;
+}
+
+.portrait-blanc .pb-portrait {
+  position: relative;
+  width: clamp(9.9rem, 51vw, 14rem);
+  aspect-ratio: 1122 / 1402;
+  margin: 0 auto clamp(0.9rem, 4.5vw, 1.75rem);
+  isolation: isolate;
+}
+
+.portrait-blanc :is(.pb-portrait-photo, .pb-portrait-frame) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.portrait-blanc .pb-portrait-photo[hidden] {
+  display: none;
+}
+
+.portrait-blanc .pb-portrait-photo {
+  object-fit: cover;
+  object-position: 50% 47%;
+  /* Rub fotografije ulazi ispod originalnog ruba rama i mašne. */
+  clip-path: polygon(
+    92.5% 52.2%, 92% 57%, 90.9% 61.8%, 89.2% 66.5%, 86.7% 71%,
+    83.6% 75.4%, 79.9% 79.6%, 75.5% 83.5%, 70.4% 87.1%, 64.6% 90.3%,
+    58% 92.6%, 50.9% 93.2%, 43.7% 93.1%, 36.9% 91.5%, 30.6% 88.8%,
+    25.3% 85.2%, 19.9% 82.1%, 17.6% 80.2%, 15.5% 78.1%,
+    12.3% 76.9%, 11.2% 74.3%, 10.8% 71.4%, 10.4% 68.7%,
+    8.3% 64.1%, 6.9% 59.4%, 6.2% 54.6%, 6.2% 49.8%, 6.7% 45%,
+    8.1% 40.3%, 10.1% 35.6%, 12.9% 31.2%, 16.3% 26.9%, 20.4% 22.8%,
+    25.2% 19%, 30.7% 15.7%, 36.9% 13%, 43.7% 11.3%, 50.9% 11.5%,
+    58% 11.7%, 64.7% 13.7%, 70.7% 16.7%, 76% 20.3%, 80.5% 24.3%,
+    84.1% 28.7%, 87.2% 33.2%, 89.5% 37.8%, 91.1% 42.6%, 92.2% 47.4%
+  );
+}
+
+.portrait-blanc .pb-portrait-frame {
+  pointer-events: none;
+}
+
+.portrait-blanc .pb-welcome-text,
+.portrait-blanc .pb-dress > p {
+  max-width: 31ch;
+  margin-inline: auto;
+  color: var(--pb-muted);
+  font: 400 clamp(1.05rem, 4.3vw, 1.27rem)/1.56 var(--pb-serif);
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+.portrait-blanc .pb-welcome-text {
+  max-width: 34ch;
+  margin-top: 0.38rem;
+}
+
+.portrait-blanc .pb-tiny-heart {
+  display: block;
+  width: 15px;
+  height: 15px;
+  margin: 0.95rem auto 0.38rem;
+  opacity: 0.66;
+}
+
+.portrait-blanc .pb-welcome .pb-signature {
+  font-size: clamp(2.45rem, 9vw, 3.4rem);
+}
+
+.portrait-blanc .pb-date {
+  width: min(100%, 16.5rem);
+  margin: clamp(1.35rem, 5.4vw, 1.9rem) auto 0;
+}
+
+.portrait-blanc .pb-date .pb-month {
+  font-size: clamp(2.35rem, 8.8vw, 3rem);
+  text-transform: capitalize;
+}
+
+.portrait-blanc .pb-date-days {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 0.35rem auto 0.55rem;
+  color: var(--pb-ink);
+}
+
+.portrait-blanc .pb-date-days time {
+  display: grid;
+  justify-items: center;
+  gap: 0.23rem;
+  padding-block: 0.2rem;
+}
+
+.portrait-blanc .pb-date-days span {
+  color: var(--pb-muted);
+  font: italic 400 0.83rem/1 var(--pb-serif);
+}
+
+.portrait-blanc .pb-date-days b {
+  isolation: isolate;
+  position: relative;
+  display: grid;
+  width: clamp(1.78rem, 8vw, 2.2rem);
+  aspect-ratio: 1;
+  place-items: center;
+  font: 400 1.07rem/1 var(--pb-serif);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.portrait-blanc .pb-date-days [aria-current="date"] b {
+  font-weight: 650;
+}
+
+.portrait-blanc .pb-date-days [aria-current="date"] b::before,
+.portrait-blanc .pb-date-days [aria-current="date"] b::after {
+  position: absolute;
+  inset: 0;
+  border: 1px solid #77716a;
+  border-radius: 53% 46% 52% 48%;
+  content: "";
+}
+
+.portrait-blanc .pb-date-days [aria-current="date"] b::after {
+  inset: 2px -2px -1px 1px;
+  border-color: #aaa39b;
+  transform: rotate(-14deg);
+}
+
+.portrait-blanc .pb-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  min-height: 44px;
+  margin-top: 0.4rem;
+  padding: 0.32rem 0.55rem;
+  border: 0;
+  background: transparent;
+  color: var(--pb-ink);
+  font: 500 1rem/1.2 var(--pb-serif);
+  text-decoration: underline;
+  text-decoration-color: #8d867e;
+  text-underline-offset: 0.28em;
+  text-transform: none;
+  cursor: pointer;
+}
+
+.portrait-blanc .pb-link:focus-visible,
+.portrait-blanc .pb-event-location:focus-visible {
+  outline: 2px solid #71695f;
+  outline-offset: 3px;
+}
+
+.portrait-blanc .pb-paper-ornament {
+  display: block;
+  width: clamp(4rem, 24vw, 7rem);
+  height: auto;
+  aspect-ratio: 3.4;
+  object-fit: contain;
+  margin-inline: auto;
+}
+
+.portrait-blanc .pb-program {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  padding: clamp(1.45rem, 6vw, 2.25rem) clamp(0.75rem, 4.6vw, 2.3rem)
+    clamp(1.55rem, 6.5vw, 2.65rem);
+  border: 1px solid #c8c6c1;
+  border-radius: 50% 50% 1.2rem 1.2rem / 2.6rem 2.6rem 1.2rem 1.2rem;
+  background: radial-gradient(ellipse at 50% 2%, #fff 22%, transparent 68%),
+    linear-gradient(160deg, #fdfcfb, #f3f2f0 90%);
+  box-shadow: 0 7px 17px #2625240b;
+}
+
+.portrait-blanc .pb-program::before {
+  position: absolute;
+  inset: 5px;
+  border: 1px solid #e0ded9;
+  border-radius: inherit;
+  pointer-events: none;
+  content: "";
+}
+
+.portrait-blanc .pb-program-header {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+}
+
+.portrait-blanc .pb-program-watermark {
+  position: absolute;
+  z-index: -1;
+  inset: 30% 1rem 9%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  color: #2c2a27;
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+.portrait-blanc .pb-program-watermark span {
+  display: block;
+  width: 100%;
+  font: 650 clamp(1rem, 16vw, 6.1rem)/0.98 var(--pb-serif);
+  font-size: clamp(0.8rem, var(--pb-watermark-size), 7rem);
+  letter-spacing: -0.042em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.portrait-blanc .pb-timeline {
+  --pb-timeline-gap: clamp(0.42rem, 2.25vw, 0.9rem);
+  --pb-medal-size: clamp(2.25rem, 10vw, 2.85rem);
+  --pb-time-width: clamp(2.65rem, 11vw, 3.35rem);
+  position: relative;
+  display: grid;
+  width: min(100%, 27rem);
+  margin: clamp(0.55rem, 3vw, 1.04rem) auto 0;
+}
+
+.portrait-blanc .pb-timeline::before {
+  position: absolute;
+  inset-block: 2rem;
+  inset-inline-start: calc(var(--pb-time-width) + var(--pb-timeline-gap) + var(--pb-medal-size) / 2);
+  width: 1px;
+  background: linear-gradient(180deg, #bdb9b2, #d7d2cb);
+  content: "";
+}
+
+.portrait-blanc .pb-timeline > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--pb-time-width) var(--pb-medal-size) minmax(0, 1fr);
+  gap: var(--pb-timeline-gap);
+  align-items: center;
+  min-width: 0;
+  min-height: clamp(3.6rem, 14vw, 4.35rem);
+  padding-block: 0.45rem;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.portrait-blanc .pb-event-time {
+  color: var(--pb-muted);
+  font: 600 clamp(1.11rem, 4.45vw, 1.38rem)/1.08 var(--pb-serif);
+  font-variant-numeric: lining-nums tabular-nums;
+  text-align: right;
+}
+
+.portrait-blanc .pb-event-medallion {
+  display: grid;
+  width: var(--pb-medal-size);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid #c3c0ba;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 40% 30%, #fff, #f5f4f1 84%);
+  box-shadow: inset 0 0 0 2px #fdfdfc, 0 2px 4px #25231f10;
+}
+
+.portrait-blanc .pb-event-icon {
+  display: block;
+  width: 76%;
+  height: auto;
+}
+
+.portrait-blanc .pb-section-icon {
+  display: block;
+  width: clamp(2rem, 9.8vw, 2.7rem);
+  height: auto;
+  margin: 0 auto 0.13rem;
+}
+
+.portrait-blanc .pb-event-copy {
+  display: grid;
+  justify-items: start;
+  gap: 0.16rem;
+  min-width: 0;
+}
+
+.portrait-blanc .pb-event-copy h3 {
+  color: var(--pb-ink);
+  font: 600 clamp(1.16rem, 5.1vw, 1.43rem)/1.12 var(--pb-serif);
+  text-wrap: pretty;
+}
+
+.portrait-blanc .pb-event-copy :is(p, .pb-event-location) {
+  color: var(--pb-muted);
+  font: 400 0.96rem/1.2 var(--pb-serif);
+}
+
+.portrait-blanc .pb-event-location {
+  padding-block: 0.2rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.portrait-blanc .pb-venue {
+  padding-block: var(--pb-section-space) 0;
+}
+
+.portrait-blanc .pb-venue-paper {
+  padding: clamp(1.25rem, 5.2vw, 2.3rem) clamp(0.62rem, 3.1vw, 1.55rem);
+  border-block: 1px solid #cbc7c1;
+  background: linear-gradient(180deg, #f4f3f0, #fff 51%, #f7f6f4);
+}
+
+.portrait-blanc .pb-venue-art {
+  display: block;
+  width: min(100%, 28rem);
+  height: auto;
+  aspect-ratio: 2.45;
+  object-fit: contain;
+  margin: 0.1rem auto 0.4rem;
+  mix-blend-mode: multiply;
+}
+
+.portrait-blanc .pb-venue-art[data-custom="true"] {
+  object-fit: cover;
+  border-radius: 50% 50% 0.3rem 0.3rem / 0.9rem 0.9rem 0.3rem 0.3rem;
+  mix-blend-mode: normal;
+}
+
+.portrait-blanc .pb-venue-art[hidden] {
+  display: none;
+}
+
+.portrait-blanc .pb-venue-copy {
+  display: grid;
+  justify-items: center;
+  gap: 0.22rem;
+  max-width: 29rem;
+  margin-inline: auto;
+  padding-inline: 0.3rem;
+  overflow-wrap: anywhere;
+}
+
+.portrait-blanc .pb-venue-name {
+  color: var(--pb-ink);
+  font: 600 clamp(1.8rem, 7.3vw, 2.35rem)/1.1 var(--pb-serif);
+  text-wrap: balance;
+}
+
+.portrait-blanc .pb-venue-address {
+  color: var(--pb-muted);
+  font: italic 400 clamp(1.06rem, 4.6vw, 1.25rem)/1.3 var(--pb-serif);
+  white-space: pre-line;
+}
+
+.portrait-blanc .pb-venue .pb-venue-link {
+  gap: 0.55rem;
+  margin-top: 0.62rem;
+  min-width: min(100%, 10.5rem);
+  padding: 0.42rem 1.18rem;
+  border: 1px solid #827f78;
+  font-size: 1.12rem;
+  text-decoration: none;
+}
+
+.portrait-blanc .pb-venue-link img {
+  display: block;
+  flex: none;
+}
+
+.portrait-blanc .pb-dress > p {
+  white-space: pre-line;
+}
+
+.portrait-blanc .pb-dress .pb-script {
+  margin-bottom: 0.4rem;
+}
+
+.portrait-blanc .pb-palette {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(0.37rem, 2vw, 0.74rem);
+  margin: 1.2rem 0 0.2rem;
+}
+
+.portrait-blanc .pb-palette-swatch {
+  display: block;
+  width: clamp(1.55rem, 7.6vw, 2.18rem);
+  aspect-ratio: 1;
+  border: 1px solid #4d49434d;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px #fff5;
+}
+
+.portrait-blanc .pb-dress-notes {
+  display: grid;
+  gap: 0.7rem;
+  max-width: 23rem;
+  margin: 1.15rem auto 0;
+  color: var(--pb-muted);
+  font: 400 1rem/1.4 var(--pb-serif);
+  text-wrap: pretty;
+}
+
+.portrait-blanc .pb-dress-notes dt {
+  color: var(--pb-ink);
+  font-weight: 650;
+}
+
+.portrait-blanc .pb-countdown {
+  padding-top: clamp(1rem, 4vw, 2rem);
+}
+
+.portrait-blanc .pb-countdown-rule {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: min(100%, 14rem);
+  margin: 0 auto 0.5rem;
+}
+
+.portrait-blanc .pb-countdown-rule::before,
+.portrait-blanc .pb-countdown-rule::after {
+  flex: 1;
+  height: 1px;
+  background: var(--pb-rule);
+  content: "";
+}
+
+.portrait-blanc .pb-countdown .pb-script {
+  font-size: clamp(2.5rem, 9.6vw, 3.62rem);
+}
+
+.portrait-blanc .pb-countdown-clock {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.27rem, 1.7vw, 0.65rem);
+  width: min(100%, 24rem);
+  margin: 0.8rem auto 0;
+}
+
+.portrait-blanc .pb-countdown-clock > div {
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.3rem;
+}
+
+.portrait-blanc .pb-countdown-clock dd {
+  grid-row: 1;
+  color: var(--pb-ink);
+  font: 400 clamp(1.46rem, 7vw, 2.15rem)/0.98 var(--pb-serif);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.portrait-blanc .pb-countdown-clock dt {
+  color: var(--pb-muted);
+  font: 500 clamp(0.57rem, 2.35vw, 0.66rem)/1 var(--pb-sans);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.portrait-blanc .pb-footer {
+  padding-block: 0 max(2.5rem, calc(env(safe-area-inset-bottom, 0px) + 2rem));
+}
+
+.portrait-blanc .pb-footer .pb-paper-ornament {
+  width: clamp(3.3rem, 18vw, 5rem);
+  opacity: 0.82;
+}
+
+.portrait-blanc .pb-footer .pb-footer-closing {
+  margin-top: 0.36rem;
+  color: var(--pb-muted);
+  font: italic 400 1.18rem/1.25 var(--pb-serif);
+  text-wrap: pretty;
+}
+
+.portrait-blanc .pb-footer .pb-footer-names {
+  margin-top: 0.35rem;
+  font-size: clamp(2.5rem, 10vw, 3.65rem);
+}
+
+.portrait-blanc .pb-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+/* Portrait Blanc — kraj */
+
+/* Portrait Blanc — početak */
+.portrait-blanc .pb-letter {
+  background: var(--pb-paper);
+}
+
+.portrait-blanc .pb-paper {
+  --pb-section-space: clamp(2.8rem, 10vw, 4.4rem);
+  width: min(100%, 38rem);
+  margin-inline: auto;
+  padding: clamp(1.5rem, 6vw, 3.1rem) clamp(1rem, 5.6vw, 2.8rem) 0;
+  background: radial-gradient(ellipse at 50% 0%, #fff, transparent 48%), var(--pb-paper);
+}
+
+.portrait-blanc .pb-section {
+  margin: 0;
+  padding-block: var(--pb-section-space);
+}
+
+.portrait-blanc .pb-section :where(h1, h2, h3, p, figure, ol, ul, dl, dd) {
+  margin: 0;
+}
+
+.portrait-blanc .pb-section :where(ol, ul) {
+  padding: 0;
+  list-style: none;
+}
+
+.portrait-blanc .pb-section .pb-script {
+  padding-inline: 0.10em;
+  color: var(--pb-ink);
+  font: 400 clamp(2.9rem, 11vw, 4rem)/1.16 var(--pb-script);
+  letter-spacing: normal;
+  text-transform: none;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.portrait-blanc .pb-welcome {
+  padding-top: 0;
+}
+
+.portrait-blanc .pb-portrait {
+  position: relative;
+  width: clamp(9.9rem, 51vw, 14rem);
+  aspect-ratio: 1122 / 1402;
+  margin: 0 auto clamp(0.9rem, 4.5vw, 1.75rem);
+  isolation: isolate;
+}
+
+.portrait-blanc :is(.pb-portrait-photo, .pb-portrait-frame) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.portrait-blanc .pb-portrait-photo[hidden] {
+  display: none;
+}
+
+.portrait-blanc .pb-portrait-photo {
+  object-fit: cover;
+  object-position: 50% 47%;
+  /* Rub fotografije ulazi ispod originalnog ruba rama i mašne. */
+  clip-path: polygon(
+    92.5% 52.2%, 92% 57%, 90.9% 61.8%, 89.2% 66.5%, 86.7% 71%,
+    83.6% 75.4%, 79.9% 79.6%, 75.5% 83.5%, 70.4% 87.1%, 64.6% 90.3%,
+    58% 92.6%, 50.9% 93.2%, 43.7% 93.1%, 36.9% 91.5%, 30.6% 88.8%,
+    25.3% 85.2%, 19.9% 82.1%, 17.6% 80.2%, 15.5% 78.1%,
+    12.3% 76.9%, 11.2% 74.3%, 10.8% 71.4%, 10.4% 68.7%,
+    8.3% 64.1%, 6.9% 59.4%, 6.2% 54.6%, 6.2% 49.8%, 6.7% 45%,
+    8.1% 40.3%, 10.1% 35.6%, 12.9% 31.2%, 16.3% 26.9%, 20.4% 22.8%,
+    25.2% 19%, 30.7% 15.7%, 36.9% 13%, 43.7% 11.3%, 50.9% 11.5%,
+    58% 11.7%, 64.7% 13.7%, 70.7% 16.7%, 76% 20.3%, 80.5% 24.3%,
+    84.1% 28.7%, 87.2% 33.2%, 89.5% 37.8%, 91.1% 42.6%, 92.2% 47.4%
+  );
+}
+
+.portrait-blanc .pb-portrait-frame {
+  pointer-events: none;
+}
+
+.portrait-blanc .pb-welcome-text,
+.portrait-blanc .pb-dress > p {
+  max-width: 31ch;
+  margin-inline: auto;
+  color: var(--pb-muted);
+  font: 400 clamp(1.05rem, 4.3vw, 1.27rem)/1.56 var(--pb-serif);
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+.portrait-blanc .pb-welcome-text {
+  max-width: 34ch;
+  margin-top: 0.38rem;
+}
+
+.portrait-blanc .pb-tiny-heart {
+  display: block;
+  width: 15px;
+  height: 15px;
+  margin: 0.95rem auto 0.38rem;
+  opacity: 0.66;
+}
+
+.portrait-blanc .pb-welcome .pb-signature {
+  font-size: clamp(2.45rem, 9vw, 3.4rem);
+}
+
+.portrait-blanc .pb-date {
+  width: min(100%, 16.5rem);
+  margin: 0.5rem auto 0;
+}
+
+.portrait-blanc .pb-date .pb-month {
+  font-size: clamp(2.35rem, 8.8vw, 3rem);
+  text-transform: capitalize;
+}
+
+.portrait-blanc .pb-date-days {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 0.35rem auto 0.55rem;
+  color: var(--pb-ink);
+}
+
+.portrait-blanc .pb-date-days time {
+  display: grid;
+  justify-items: center;
+  gap: 0.23rem;
+  padding-block: 0.2rem;
+}
+
+.portrait-blanc .pb-date-days span {
+  color: var(--pb-muted);
+  font: italic 400 0.83rem/1 var(--pb-serif);
+}
+
+.portrait-blanc .pb-date-days b {
+  isolation: isolate;
+  position: relative;
+  display: grid;
+  width: clamp(1.78rem, 8vw, 2.2rem);
+  aspect-ratio: 1;
+  place-items: center;
+  font: 400 1.07rem/1 var(--pb-serif);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.portrait-blanc .pb-date-days [aria-current="date"] b {
+  font-weight: 650;
+}
+
+.portrait-blanc .pb-date-days [aria-current="date"] b::before {
+  position: absolute;
+  inset: 0;
+  border: 1px solid #9d968d;
+  border-radius: 53% 46% 52% 48%;
+  content: "";
+}
+
+.portrait-blanc .pb-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  margin-top: 0.55rem;
+  padding: 0.38rem 0.9rem;
+  border: 0;
+  border-radius: 2rem;
+  background: #f1eeea;
+  color: var(--pb-ink);
+  font: 400 1.06rem/1.15 var(--pb-serif);
+  letter-spacing: normal;
+  text-decoration: none;
+  text-transform: none;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+.portrait-blanc .pb-link:focus-visible,
+.portrait-blanc .pb-event-location:focus-visible {
+  outline: 2px solid #71695f;
+  outline-offset: 3px;
+}
+
+.portrait-blanc .pb-paper-ornament {
+  display: block;
+  width: clamp(4.1rem, 23vw, 6.8rem);
+  height: auto;
+  aspect-ratio: 3.4;
+  object-fit: contain;
+  margin-inline: auto;
+}
+
+.portrait-blanc .pb-welcome-ornament {
+  width: clamp(3.3rem, 17vw, 5.4rem);
+  margin-top: clamp(0.62rem, 3vw, 1.05rem);
+  opacity: 0.82;
+}
+
+.portrait-blanc .pb-program {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  padding: clamp(1.25rem, 6vw, 2.3rem) 0.8rem clamp(1.7rem, 6.6vw, 2.7rem);
+  border-radius: 50% 50% 1rem 1rem / 2.4rem 2.4rem 1rem 1rem;
+  background: radial-gradient(ellipse at 50% 55%, #fff 24%, #f8f6f3 91%);
+}
+
+.portrait-blanc .pb-program-header {
+  display: grid;
+  justify-items: center;
+  gap: 0.18rem;
+}
+
+.portrait-blanc .pb-program-watermark {
+  position: absolute;
+  z-index: -1;
+  inset: 23% 0.45rem 8%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  color: #302c29;
+  opacity: 0.077;
+  pointer-events: none;
+}
+
+.portrait-blanc .pb-program-watermark span {
+  display: block;
+  width: 100%;
+  font: 300 clamp(1.1rem, 16vw, 6.1rem)/1 var(--pb-light);
+  font-size: clamp(0.88rem, var(--pb-watermark-size), 7.6rem);
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.portrait-blanc .pb-timeline {
+  display: grid;
+  gap: clamp(0.74rem, 3vw, 1.38rem);
+  width: min(100%, 24rem);
+  margin: clamp(0.6rem, 3vw, 1.1rem) auto 0;
+}
+
+.portrait-blanc .pb-timeline > li {
+  display: grid;
+  justify-items: center;
+  gap: 0.05rem;
+  min-width: 0;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.portrait-blanc .pb-event-icon {
+  display: block;
+  width: clamp(2.08rem, 9.6vw, 2.65rem);
+  height: auto;
+  margin: 0 auto 0.14rem;
+  opacity: 0.91;
+}
+
+.portrait-blanc .pb-section-icon {
+  display: block;
+  width: clamp(1.85rem, 8.9vw, 2.4rem);
+  height: auto;
+  margin: 0 auto 0.26rem;
+}
+
+.portrait-blanc .pb-event-time {
+  color: #5d5650;
+  font: 300 clamp(1.09rem, 4.6vw, 1.23rem)/1.15 var(--pb-light);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: 0.07em;
+  white-space: nowrap;
+}
+
+.portrait-blanc .pb-event-copy {
+  display: grid;
+  justify-items: center;
+  gap: 0.14rem;
+  min-width: 0;
+}
+
+.portrait-blanc .pb-event-copy h3 {
+  color: #38322e;
+  font: 300 clamp(1.36rem, 6vw, 1.72rem)/1.16 var(--pb-light);
+  letter-spacing: normal;
+  text-transform: none;
+  text-wrap: balance;
+}
+
+.portrait-blanc .pb-event-copy :is(p, .pb-event-location) {
+  color: var(--pb-muted);
+  font: 400 1rem/1.25 var(--pb-serif);
+  text-wrap: pretty;
+}
+
+.portrait-blanc .pb-event-location {
+  padding: 0.2rem 0.34rem;
+  border-radius: 0.48rem;
+  background: #f1ede8a6;
+  text-decoration: none;
+}
+
+.portrait-blanc .pb-venue {
+  display: grid;
+  justify-items: center;
+  gap: 0.18rem;
+  padding: var(--pb-section-space) clamp(0.8rem, 4vw, 1.55rem);
+  background: radial-gradient(ellipse at center, #f4f0ec 3%, var(--pb-paper) 72%);
+}
+
+.portrait-blanc .pb-venue-copy {
+  display: grid;
+  justify-items: center;
+  gap: 0.16rem;
+  max-width: 28rem;
+  padding-inline: 0.3rem;
+  overflow-wrap: anywhere;
+}
+
+.portrait-blanc .pb-venue-name {
+  color: var(--pb-ink);
+  font: 300 clamp(1.88rem, 7.4vw, 2.45rem)/1.12 var(--pb-light);
+  text-wrap: balance;
+}
+
+.portrait-blanc .pb-venue-address {
+  color: var(--pb-muted);
+  font: italic 400 clamp(1.08rem, 4.6vw, 1.25rem)/1.3 var(--pb-serif);
+  white-space: pre-line;
+}
+
+.portrait-blanc .pb-venue .pb-venue-link {
+  gap: 0.5rem;
+  margin-top: 0.68rem;
+  min-width: min(100%, 10rem);
+  padding: 0.42rem 1.1rem;
+  font-size: 1.12rem;
+}
+
+.portrait-blanc .pb-venue-link img {
+  display: block;
+  flex: none;
+}
+
+.portrait-blanc .pb-dress > p {
+  white-space: pre-line;
+}
+
+.portrait-blanc .pb-dress .pb-script {
+  margin-bottom: 0.4rem;
+}
+
+.portrait-blanc .pb-palette {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(0.37rem, 2vw, 0.74rem);
+  margin: 1.2rem 0 0.2rem;
+}
+
+.portrait-blanc .pb-palette-swatch {
+  display: block;
+  width: clamp(1.55rem, 7.6vw, 2.18rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px #fff5;
+}
+
+.portrait-blanc .pb-dress-notes {
+  display: grid;
+  gap: 0.7rem;
+  max-width: 23rem;
+  margin: 1.15rem auto 0;
+  color: var(--pb-muted);
+  font: 400 1rem/1.4 var(--pb-serif);
+  text-wrap: pretty;
+}
+
+.portrait-blanc .pb-dress-notes dt {
+  color: var(--pb-ink);
+  font-weight: 650;
+}
+
+.portrait-blanc .pb-countdown {
+  padding-top: clamp(1rem, 4vw, 2rem);
+}
+
+.portrait-blanc .pb-countdown .pb-section-icon {
+  width: 29px;
+}
+
+.portrait-blanc .pb-countdown .pb-script {
+  font-size: clamp(2.5rem, 9.6vw, 3.62rem);
+}
+
+.portrait-blanc .pb-countdown-clock {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.25rem, 1.7vw, 0.65rem);
+  width: min(100%, 24rem);
+  margin: 0.8rem auto 0;
+}
+
+.portrait-blanc .pb-countdown-clock > div {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.32rem;
+}
+
+.portrait-blanc .pb-countdown-clock dd {
+  grid-row: 1;
+  color: var(--pb-ink);
+  font: 300 clamp(1.48rem, 7vw, 2.15rem)/1.05 var(--pb-light);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.portrait-blanc .pb-countdown-clock dd span {
+  display: block;
+}
+
+.portrait-blanc .pb-countdown-clock dt {
+  color: var(--pb-muted);
+  font: 500 clamp(0.57rem, 2.35vw, 0.66rem)/1 var(--pb-sans);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.portrait-blanc .pb-footer {
+  padding-block: 0 max(2.5rem, calc(env(safe-area-inset-bottom, 0px) + 2rem));
+}
+
+.portrait-blanc .pb-footer .pb-paper-ornament {
+  width: clamp(3.3rem, 18vw, 5rem);
+  opacity: 0.82;
+}
+
+.portrait-blanc .pb-footer .pb-footer-closing {
+  margin-top: 0.36rem;
+  color: var(--pb-muted);
+  font: italic 400 1.18rem/1.25 var(--pb-serif);
+  text-wrap: pretty;
+}
+
+.portrait-blanc .pb-footer .pb-footer-names {
+  margin-top: 0.35rem;
+  font-size: clamp(2.5rem, 10vw, 3.65rem);
+}
+
+.portrait-blanc .pb-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portrait-blanc .pb-link {
+    transition: background-color 180ms ease, scale 180ms ease;
+  }
+
+  .portrait-blanc .pb-link:active {
+    scale: 0.97;
+  }
+}
+/* Portrait Blanc — kraj */
+/* Portrait Blanc — početak */
+.wedding-page--portrait-blanc .portrait-blanc .pb-letter {
+  background: var(--pb-paper);
+}
+
+.wedding-page--portrait-blanc .portrait-blanc .pb-paper {
+  --pb-section-space: clamp(2.8rem, 10vw, 4.4rem);
+  width: min(100%, 38rem);
+  margin-inline: auto;
+  padding: clamp(1.5rem, 6vw, 3.1rem) clamp(1rem, 5.6vw, 2.8rem) 0;
+  background: var(--pb-paper);
+  box-shadow: none;
+}
+
+.portrait-blanc .pb-section {
+  margin: 0;
+  padding-block: var(--pb-section-space);
+}
+
+.portrait-blanc .pb-section :where(h1, h2, h3, p, figure, ol, ul, dl, dd) {
+  margin: 0;
+}
+
+.portrait-blanc .pb-section :where(ol, ul) {
+  padding: 0;
+  list-style: none;
+}
+
+.portrait-blanc .pb-section .pb-script {
+  padding-inline: 0.10em;
+  color: var(--pb-ink);
+  font: 400 calc(clamp(2.9rem, 11vw, 4rem) * var(--pb-text-scale, 1))/1.16 var(--pb-script);
+  letter-spacing: normal;
+  text-transform: none;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.portrait-blanc .pb-welcome {
+  padding-top: 0;
+}
+
+.portrait-blanc .pb-portrait {
+  position: relative;
+  width: clamp(9.9rem, 51vw, 14rem);
+  aspect-ratio: 1122 / 1402;
+  margin: clamp(1.65rem, 7.4vw, 2.6rem) auto 0;
+  isolation: isolate;
+}
+
+.portrait-blanc :is(.pb-portrait-photo, .pb-portrait-frame) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.portrait-blanc .pb-portrait-photo[hidden] {
+  display: none;
+}
+
+.portrait-blanc .pb-portrait-photo {
+  object-fit: cover;
+  object-position: 50% 47%;
+  /* Rub fotografije ulazi ispod originalnog ruba rama i mašne. */
+  clip-path: polygon(
+    92.5% 52.2%, 92% 57%, 90.9% 61.8%, 89.2% 66.5%, 86.7% 71%,
+    83.6% 75.4%, 79.9% 79.6%, 75.5% 83.5%, 70.4% 87.1%, 64.6% 90.3%,
+    58% 92.6%, 50.9% 93.2%, 43.7% 93.1%, 36.9% 91.5%, 30.6% 88.8%,
+    25.3% 85.2%, 19.9% 82.1%, 17.6% 80.2%, 15.5% 78.1%,
+    12.3% 76.9%, 11.2% 74.3%, 10.8% 71.4%, 10.4% 68.7%,
+    8.3% 64.1%, 6.9% 59.4%, 6.2% 54.6%, 6.2% 49.8%, 6.7% 45%,
+    8.1% 40.3%, 10.1% 35.6%, 12.9% 31.2%, 16.3% 26.9%, 20.4% 22.8%,
+    25.2% 19%, 30.7% 15.7%, 36.9% 13%, 43.7% 11.3%, 50.9% 11.5%,
+    58% 11.7%, 64.7% 13.7%, 70.7% 16.7%, 76% 20.3%, 80.5% 24.3%,
+    84.1% 28.7%, 87.2% 33.2%, 89.5% 37.8%, 91.1% 42.6%, 92.2% 47.4%
+  );
+}
+
+.portrait-blanc .pb-portrait-frame {
+  pointer-events: none;
+}
+
+.portrait-blanc .pb-welcome-text,
+.portrait-blanc .pb-dress > p {
+  max-width: 31ch;
+  margin-inline: auto;
+  color: var(--pb-muted);
+  font: 400 calc(clamp(1.05rem, 4.3vw, 1.27rem) * var(--pb-text-scale, 1))/1.56 var(--pb-serif);
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+.portrait-blanc .pb-welcome-text {
+  max-width: 34ch;
+  margin-top: 0.38rem;
+}
+
+.portrait-blanc .pb-tiny-heart {
+  display: block;
+  width: 15px;
+  height: 15px;
+  margin: 0.95rem auto 0.38rem;
+  opacity: 0.66;
+}
+
+.portrait-blanc .pb-welcome .pb-signature {
+  font-size: clamp(2.45rem, 9vw, 3.4rem);
+}
+
+.portrait-blanc .pb-date {
+  width: min(100%, 16.5rem);
+  margin: 0.5rem auto 0;
+}
+
+.portrait-blanc .pb-date .pb-month {
+  font-size: clamp(2.35rem, 8.8vw, 3rem);
+  text-transform: capitalize;
+}
+
+.portrait-blanc .pb-date-days {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 0.35rem auto 0.55rem;
+  color: var(--pb-ink);
+}
+
+.portrait-blanc .pb-date-days time {
+  display: grid;
+  justify-items: center;
+  gap: 0.23rem;
+  padding-block: 0.2rem;
+}
+
+.portrait-blanc .pb-date-days span {
+  color: var(--pb-muted);
+  font: italic 400 0.83rem/1 var(--pb-serif);
+}
+
+.portrait-blanc .pb-date-days b {
+  isolation: isolate;
+  position: relative;
+  display: grid;
+  width: clamp(1.78rem, 8vw, 2.2rem);
+  aspect-ratio: 1;
+  place-items: center;
+  font: 400 1.07rem/1 var(--pb-serif);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.portrait-blanc .pb-date-days [aria-current="date"] b {
+  font-weight: 650;
+}
+
+.portrait-blanc .pb-date-days [aria-current="date"] b::before {
+  position: absolute;
+  inset: 0;
+  border: 1px solid #9d968d;
+  border-radius: 53% 46% 52% 48%;
+  content: "";
+}
+
+.portrait-blanc .pb-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  margin-top: 0.55rem;
+  padding: 0.38rem 0.9rem;
+  border: 0;
+  border-radius: 2rem;
+  background: #f1eeea;
+  color: var(--pb-ink);
+  font: 400 1.06rem/1.15 var(--pb-serif);
+  letter-spacing: normal;
+  text-decoration: none;
+  text-transform: none;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+.portrait-blanc .pb-link:focus-visible,
+.portrait-blanc .pb-program-map:focus-visible {
+  outline: 2px solid #71695f;
+  outline-offset: 3px;
+}
+
+.portrait-blanc .pb-paper-ornament {
+  display: block;
+  width: clamp(4.1rem, 23vw, 6.8rem);
+  height: auto;
+  aspect-ratio: 3.4;
+  object-fit: contain;
+  margin-inline: auto;
+}
+
+.portrait-blanc .pb-welcome-ornament {
+  width: clamp(3.3rem, 17vw, 5.4rem);
+  margin-top: clamp(0.62rem, 3vw, 1.05rem);
+  opacity: 0.82;
+}
+
+.portrait-blanc .pb-program-card {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  padding: clamp(1.25rem, 6vw, 2.3rem) 0.8rem clamp(1.7rem, 6.6vw, 2.7rem);
+  border-radius: 50% 50% 1rem 1rem / 2.4rem 2.4rem 1rem 1rem;
+  background: radial-gradient(ellipse at 50% 55%, #fff 24%, #f8f6f3 91%);
+}
+
+.portrait-blanc .pb-program-heading {
+  display: grid;
+  justify-items: center;
+  gap: 0.18rem;
+}
+
+.portrait-blanc .pb-program-names {
+  position: absolute;
+  z-index: -1;
+  inset: 23% 0.45rem 8%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  color: #302c29;
+  opacity: 0.077;
+  pointer-events: none;
+}
+
+.portrait-blanc .pb-program-names span {
+  display: block;
+  width: 100%;
+  font: 300 clamp(1.1rem, 16vw, 6.1rem)/1 var(--pb-light);
+  font-size: clamp(0.88rem, var(--pb-watermark-size), 7.6rem);
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.portrait-blanc .pb-program-events {
+  display: grid;
+  gap: clamp(0.74rem, 3vw, 1.38rem);
+  width: min(100%, 24rem);
+  margin: clamp(0.6rem, 3vw, 1.1rem) auto 0;
+}
+
+.portrait-blanc .pb-program-events .pb-program-event {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.portrait-blanc .pb-program-icon {
+  display: block;
+  width: clamp(2.08rem, 9.6vw, 2.65rem);
+  height: auto;
+  margin: 0 auto 0.14rem;
+  opacity: 0.91;
+}
+
+.portrait-blanc .pb-section-icon {
+  display: block;
+  width: clamp(1.85rem, 8.9vw, 2.4rem);
+  height: auto;
+  margin: 0 auto 0.26rem;
+}
+
+.portrait-blanc .pb-program-time {
+  display: block;
+  color: #5d5650;
+  font: 300 clamp(1.09rem, 4.6vw, 1.23rem)/1.15 var(--pb-light);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: 0.07em;
+  white-space: nowrap;
+}
+
+.portrait-blanc .pb-program-description {
+  display: grid;
+  justify-items: center;
+  gap: 0.14rem;
+  min-width: 0;
+}
+
+.portrait-blanc .pb-program-description h3 {
+  color: #38322e;
+  font: 300 clamp(1.36rem, 6vw, 1.72rem)/1.16 var(--pb-light);
+  letter-spacing: normal;
+  text-transform: none;
+  text-wrap: balance;
+}
+
+.portrait-blanc .pb-program-description :is(p, .pb-program-map) {
+  color: var(--pb-muted);
+  font: 400 1rem/1.25 var(--pb-serif);
+  text-wrap: pretty;
+}
+
+.portrait-blanc .pb-program-map {
+  padding: 0.2rem 0.34rem;
+  border-radius: 0.48rem;
+  background: #f1ede8a6;
+  text-decoration: none;
+}
+
+.portrait-blanc .pb-venue {
+  display: grid;
+  justify-items: center;
+  gap: 0.18rem;
+  padding: var(--pb-section-space) clamp(0.8rem, 4vw, 1.55rem);
+  background: radial-gradient(ellipse at center, #f4f0ec 3%, var(--pb-paper) 72%);
+}
+
+.portrait-blanc .pb-venue-copy {
+  display: grid;
+  justify-items: center;
+  gap: 0.16rem;
+  max-width: 28rem;
+  padding-inline: 0.3rem;
+  overflow-wrap: anywhere;
+}
+
+.portrait-blanc .pb-venue-name {
+  color: var(--pb-ink);
+  font: 300 clamp(1.88rem, 7.4vw, 2.45rem)/1.12 var(--pb-light);
+  text-wrap: balance;
+}
+
+.portrait-blanc .pb-venue-address {
+  color: var(--pb-muted);
+  font: italic 400 clamp(1.08rem, 4.6vw, 1.25rem)/1.3 var(--pb-serif);
+  white-space: pre-line;
+}
+
+.portrait-blanc .pb-venue .pb-venue-link {
+  gap: 0.5rem;
+  margin-top: 0.68rem;
+  min-width: min(100%, 10rem);
+  padding: 0.42rem 1.1rem;
+  font-size: 1.12rem;
+}
+
+.portrait-blanc .pb-venue-link img {
+  display: block;
+  flex: none;
+}
+
+.portrait-blanc .pb-stationery {
+  border: 0;
+  border-radius: 0;
+  background:
+    linear-gradient(90deg, #fefdfc25, #fefdfc9c 48%, #fefdfc25),
+    url("/images/portrait-blanc/papir-bleda-botanika.webp") center / cover no-repeat,
+    var(--pb-paper);
+}
+
+.portrait-blanc .pb-dress > p {
+  max-width: 31ch;
+  margin-inline: auto;
+  color: var(--pb-muted);
+  font: 400 calc(clamp(1.05rem, 4.3vw, 1.27rem) * var(--pb-text-scale, 1))/1.56 var(--pb-serif);
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+.portrait-blanc .pb-welcome-text {
+  max-width: 34ch;
+  margin-top: 0.38rem;
+}
+
+.portrait-blanc .pb-tiny-heart {
+  display: block;
+  width: 15px;
+  height: 15px;
+  margin: 0.95rem auto 0.38rem;
+  opacity: 0.66;
+}
+
+.portrait-blanc .pb-welcome .pb-signature {
+  font-size: calc(clamp(2.45rem, 9vw, 3.4rem) * var(--pb-text-scale, 1));
+}
+
+.portrait-blanc .pb-date {
+  width: min(100%, 16.5rem);
+  margin: 0.5rem auto 0;
+}
+
+.portrait-blanc .pb-date .pb-month {
+  font-size: clamp(2.35rem, 8.8vw, 3rem);
+  text-transform: capitalize;
+}
+
+.portrait-blanc .pb-date-days {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 0.35rem auto 0.55rem;
+  color: var(--pb-ink);
+}
+
+.portrait-blanc .pb-date-days time {
+  display: grid;
+  justify-items: center;
+  gap: 0.23rem;
+  padding-block: 0.2rem;
+}
+
+.portrait-blanc .pb-date-days span {
+  color: var(--pb-muted);
+  font: italic 400 0.83rem/1 var(--pb-serif);
+}
+
+.portrait-blanc .pb-date-days b {
+  isolation: isolate;
+  position: relative;
+  display: grid;
+  width: clamp(1.78rem, 8vw, 2.2rem);
+  aspect-ratio: 1;
+  place-items: center;
+  font: 400 1.07rem/1 var(--pb-serif);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.portrait-blanc .pb-date-days [aria-current="date"] b {
+  font-weight: 650;
+}
+
+.portrait-blanc .pb-date-days [aria-current="date"] b::before {
+  position: absolute;
+  inset: 0;
+  border: 1px solid #9d968d;
+  border-radius: 53% 46% 52% 48%;
+  content: "";
+}
+
+.portrait-blanc .pb-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  margin-top: 0.55rem;
+  padding: 0.38rem 0.9rem;
+  border: 0;
+  border-radius: 2rem;
+  background: #f1eeea;
+  color: var(--pb-ink);
+  font: 400 calc(1.06rem * var(--pb-text-scale, 1))/1.15 var(--pb-serif);
+  letter-spacing: normal;
+  text-decoration: none;
+  text-transform: none;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+.portrait-blanc .pb-link:focus-visible,
+.portrait-blanc .pb-program-map:focus-visible {
+  outline: 2px solid #71695f;
+  outline-offset: 3px;
+}
+
+.portrait-blanc .pb-paper-ornament {
+  display: block;
+  width: clamp(4.1rem, 23vw, 6.8rem);
+  height: auto;
+  aspect-ratio: 3.4;
+  object-fit: contain;
+  margin-inline: auto;
+}
+
+.portrait-blanc .pb-welcome-ornament {
+  width: clamp(3.3rem, 17vw, 5.4rem);
+  margin-top: clamp(0.62rem, 3vw, 1.05rem);
+  opacity: 0.82;
+}
+
+.portrait-blanc .pb-program-card {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  padding: clamp(1.25rem, 6vw, 2.3rem) 0.8rem clamp(1.7rem, 6.6vw, 2.7rem);
+  border-radius: 50% 50% 1rem 1rem / 2.4rem 2.4rem 1rem 1rem;
+  background: radial-gradient(ellipse at 50% 55%, #fff 24%, #f8f6f3 91%);
+}
+
+.portrait-blanc .pb-program-heading {
+  display: grid;
+  justify-items: center;
+  gap: 0.18rem;
+}
+
+.portrait-blanc .pb-program-names {
+  position: absolute;
+  z-index: -1;
+  inset: 23% 0.45rem 8%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  color: #302c29;
+  opacity: 0.077;
+  pointer-events: none;
+}
+
+.portrait-blanc .pb-program-names span {
+  display: block;
+  width: 100%;
+  font: 300 clamp(1.1rem, 16vw, 6.1rem)/1 var(--pb-light);
+  font-size: clamp(0.88rem, var(--pb-watermark-size), 7.6rem);
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.portrait-blanc .pb-program-events {
+  display: grid;
+  gap: clamp(0.74rem, 3vw, 1.38rem);
+  width: min(100%, 24rem);
+  margin: clamp(0.6rem, 3vw, 1.1rem) auto 0;
+}
+
+.portrait-blanc .pb-program-events .pb-program-event {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.portrait-blanc .pb-program-icon {
+  display: block;
+  width: clamp(2.08rem, 9.6vw, 2.65rem);
+  height: auto;
+  margin: 0 auto 0.14rem;
+  opacity: 0.91;
+}
+
+.portrait-blanc .pb-section-icon {
+  display: block;
+  width: clamp(1.85rem, 8.9vw, 2.4rem);
+  height: auto;
+  margin: 0 auto 0.26rem;
+}
+
+.portrait-blanc .pb-program-time {
+  display: block;
+  color: #5d5650;
+  font: 300 calc(clamp(1.09rem, 4.6vw, 1.23rem) * var(--pb-text-scale, 1))/1.15 var(--pb-light);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: 0.07em;
+  white-space: nowrap;
+}
+
+.portrait-blanc .pb-program-description {
+  display: grid;
+  justify-items: center;
+  gap: 0.14rem;
+  min-width: 0;
+}
+
+.portrait-blanc .pb-program-description h3 {
+  color: #38322e;
+  font: 300 calc(clamp(1.36rem, 6vw, 1.72rem) * var(--pb-text-scale, 1))/1.16 var(--pb-light);
+  letter-spacing: normal;
+  text-transform: none;
+  text-wrap: balance;
+}
+
+.portrait-blanc .pb-program-description :is(p, .pb-program-map) {
+  color: var(--pb-muted);
+  font: 400 calc(1rem * var(--pb-text-scale, 1))/1.25 var(--pb-serif);
+  text-wrap: pretty;
+}
+
+.portrait-blanc .pb-program-map {
+  padding: 0.2rem 0.34rem;
+  border-radius: 0.48rem;
+  background: #f1ede8a6;
+  text-decoration: none;
+}
+
+.portrait-blanc .pb-venue {
+  display: grid;
+  justify-items: center;
+  gap: 0.18rem;
+  padding: var(--pb-section-space) clamp(0.8rem, 4vw, 1.55rem);
+  background: radial-gradient(ellipse at center, #f4f0ec 3%, var(--pb-paper) 72%);
+}
+
+.portrait-blanc .pb-venue-copy {
+  display: grid;
+  justify-items: center;
+  gap: 0.16rem;
+  max-width: 28rem;
+  padding-inline: 0.3rem;
+  overflow-wrap: anywhere;
+}
+
+.portrait-blanc .pb-venue-name {
+  color: var(--pb-ink);
+  font: 300 calc(clamp(1.88rem, 7.4vw, 2.45rem) * var(--pb-text-scale, 1))/1.12 var(--pb-light);
+  text-wrap: balance;
+}
+
+.portrait-blanc .pb-venue-address {
+  color: var(--pb-muted);
+  font: italic 400 calc(clamp(1.08rem, 4.6vw, 1.25rem) * var(--pb-text-scale, 1))/1.3 var(--pb-serif);
+  white-space: pre-line;
+}
+
+.portrait-blanc .pb-venue .pb-venue-link {
+  gap: 0.5rem;
+  margin-top: 0.68rem;
+  min-width: min(100%, 10rem);
+  padding: 0.42rem 1.1rem;
+  font-size: calc(1.12rem * var(--pb-text-scale, 1));
+  border-radius: 0;
+  background: transparent;
+}
+
+.portrait-blanc .pb-venue-link img {
+  display: block;
+  flex: none;
+}
+
+.portrait-blanc .pb-stationery {
+  border: 0;
+  border-radius: 0;
+  background:
+    linear-gradient(90deg, #fefdfc25, #fefdfc9c 48%, #fefdfc25),
+    url("/images/portrait-blanc/papir-bleda-botanika.webp") center / cover no-repeat,
+    var(--pb-paper);
+}
+
+.portrait-blanc .pb-details-sheet {
+  width: 100%;
+}
+
+.portrait-blanc .pb-details-sheet > :is(.pb-dress, .pb-countdown) {
+  padding: clamp(1.65rem, 7vw, 3rem) clamp(0.7rem, 3.4vw, 1.7rem);
+  border: 0;
+  background: transparent;
+}
+
+.portrait-blanc .pb-details-sheet > .pb-dress + .pb-countdown {
+  padding-top: clamp(1.08rem, 4.5vw, 1.85rem);
+}
+
+.portrait-blanc .pb-dress > p {
+  white-space: pre-line;
+}
+
+.portrait-blanc .pb-dress .pb-script {
+  margin-bottom: 0.4rem;
+}
+
+.portrait-blanc .pb-palette {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(0.37rem, 2vw, 0.74rem);
+  margin: 1.2rem 0 0.2rem;
+}
+
+.portrait-blanc .pb-palette-swatch {
+  display: block;
+  width: clamp(1.55rem, 7.6vw, 2.18rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px #fff5;
+}
+
+.portrait-blanc .pb-dress-notes {
+  display: grid;
+  gap: 0.7rem;
+  max-width: 23rem;
+  margin: 1.15rem auto 0;
+  color: var(--pb-muted);
+  font: 400 calc(1rem * var(--pb-text-scale, 1))/1.4 var(--pb-serif);
+  text-wrap: pretty;
+}
+
+.portrait-blanc .pb-dress-notes dt {
+  color: var(--pb-ink);
+  font-weight: 650;
+}
+
+.portrait-blanc .pb-countdown {
+  padding-top: clamp(1rem, 4vw, 2rem);
+}
+
+.portrait-blanc .pb-countdown .pb-section-icon {
+  width: 29px;
+  margin-bottom: 0.68rem;
+}
+
+.portrait-blanc .pb-countdown .pb-script {
+  font-size: calc(clamp(2.5rem, 9.6vw, 3.62rem) * var(--pb-text-scale, 1));
+}
+
+.portrait-blanc .pb-countdown-clock {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.55rem, 3vw, 1.15rem);
+  width: min(100%, 25rem);
+  margin: clamp(1.45rem, 5.75vw, 2.25rem) auto 0;
+}
+
+.portrait-blanc .pb-countdown-clock > div {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.52rem;
+}
+
+.portrait-blanc .pb-countdown-clock dd {
+  grid-row: 1;
+  color: var(--pb-ink);
+  font: 300 calc(clamp(1.48rem, 7vw, 2.15rem) * var(--pb-text-scale, 1))/1.05 var(--pb-light);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.portrait-blanc .pb-countdown-clock dd span {
+  display: block;
+}
+
+.portrait-blanc .pb-countdown-clock dt {
+  color: var(--pb-muted);
+  font: 500 calc(clamp(0.57rem, 2.35vw, 0.66rem) * var(--pb-text-scale, 1))/1 var(--pb-sans);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.portrait-blanc .pb-footer {
+  padding-block: 0 max(2.5rem, calc(env(safe-area-inset-bottom, 0px) + 2rem));
+}
+
+.portrait-blanc .pb-footer .pb-paper-ornament {
+  width: clamp(3.3rem, 18vw, 5rem);
+  opacity: 0.82;
+}
+
+.portrait-blanc .pb-footer .pb-footer-closing {
+  margin-top: 0.55rem;
+  color: var(--pb-muted);
+  font: italic 400 calc(1.18rem * var(--pb-text-scale, 1))/1.25 var(--pb-serif);
+  text-wrap: pretty;
+}
+
+.portrait-blanc .pb-footer .pb-footer-names {
+  margin-top: 0.52rem;
+  font-size: calc(clamp(2.5rem, 10vw, 3.65rem) * var(--pb-text-scale, 1));
+}
+
+.portrait-blanc .pb-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portrait-blanc .pb-link {
+    transition: background-color 180ms ease, scale 180ms ease;
+  }
+
+  .portrait-blanc .pb-link:active {
+    scale: 0.97;
+  }
+}
+
+.wedding-page--portrait-blanc .portrait-blanc .pb-welcome .pb-portrait::before,
+.wedding-page--portrait-blanc .portrait-blanc .pb-welcome .pb-portrait::after {
+  position: absolute;
+  z-index: 1;
+  inset: auto -0.45rem -0.34rem;
+  height: 27%;
+  pointer-events: none;
+  content: "";
+}
+
+.wedding-page--portrait-blanc .portrait-blanc .pb-welcome .pb-portrait::before {
+  background: #fefdfc02;
+  -webkit-backdrop-filter: blur(clamp(4px, 1.3vw, 6px));
+  backdrop-filter: blur(clamp(4px, 1.3vw, 6px));
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #0006 35%, #000 84%);
+  mask-image: linear-gradient(to bottom, transparent, #0006 35%, #000 84%);
+}
+
+.wedding-page--portrait-blanc .portrait-blanc .pb-welcome .pb-portrait::after {
+  background: linear-gradient(
+    to bottom,
+    #fefdfc00 0%,
+    #fefdfc00 19%,
+    #fefdfc30 44%,
+    #fefdfc82 64%,
+    #fefdfccf 81%,
+    var(--pb-paper, #fefdfc) 98%
+  );
+}
+
+.portrait-blanc .pb-welcome {
+  padding-block: clamp(0.65rem, 3.3vw, 1.4rem) clamp(3.55rem, 14.5vw, 4.85rem);
+}
+
+.portrait-blanc .pb-welcome-text {
+  margin-top: clamp(0.8rem, 3.45vw, 1.12rem);
+}
+
+.portrait-blanc .pb-tiny-heart {
+  margin-block: clamp(1.45rem, 6.15vw, 1.9rem) clamp(0.75rem, 3.2vw, 1.03rem);
+}
+
+.portrait-blanc .pb-welcome-ornament {
+  margin-top: clamp(2.15rem, 9vw, 3.1rem);
+}
+
+.portrait-blanc .pb-date {
+  width: min(100%, 20rem);
+  margin-top: clamp(0.9rem, 3.7vw, 1.2rem);
+}
+
+.portrait-blanc .pb-date .pb-month {
+  font-size: calc(clamp(2.55rem, 10.5vw, 3.5rem) * var(--pb-text-scale, 1));
+}
+
+.portrait-blanc .pb-date-days {
+  margin-block: clamp(0.92rem, 4vw, 1.35rem) 0;
+}
+
+.portrait-blanc .pb-date-days time {
+  gap: 0.52rem;
+}
+
+.portrait-blanc .pb-date-days span {
+  font-size: calc(clamp(0.9rem, 3.8vw, 1rem) * var(--pb-text-scale, 1));
+}
+
+.portrait-blanc .pb-date-days b {
+  width: clamp(2.05rem, 9.3vw, 2.5rem);
+  font-size: calc(clamp(1.17rem, 4.85vw, 1.34rem) * var(--pb-text-scale, 1));
+}
+
+.portrait-blanc .pb-program-card {
+  padding-block: clamp(4.1rem, 17vw, 5.8rem) clamp(3.9rem, 15vw, 5.5rem);
+  padding-inline: clamp(1.25rem, 5.5vw, 2rem);
+  border-radius: 0;
+  background: transparent;
+}
+
+.portrait-blanc .pb-program-card::before {
+  position: absolute;
+  z-index: -2;
+  inset: 0 -0.55rem;
+  border: solid transparent;
+  border-width: clamp(3.5rem, 17.5vw, 5rem) clamp(3rem, 15vw, 4.3rem) clamp(3.125rem, 15.8vw, 4.5rem);
+  /* Resizing the rails separately preserves the engraved ornaments. */
+  border-image: url("/images/portrait-blanc/program-ram.webp") 210 180 190 stretch;
+  pointer-events: none;
+  content: "";
+}
+
+.portrait-blanc .pb-program-events {
+  gap: clamp(1.25rem, 5.15vw, 1.95rem);
+  margin-block-start: clamp(1.2rem, 5.4vw, 2rem);
+}
+
+.portrait-blanc .pb-program-events .pb-program-event {
+  gap: 0.26rem;
+}
+
+.portrait-blanc .pb-floral-band {
+  position: relative;
+  isolation: isolate;
+  clip-path: inset(0);
+  background: var(--pb-paper);
+}
+
+.portrait-blanc .pb-floral-band .pb-floral-wallpaper {
+  position: fixed;
+  z-index: -2;
+  inset: 0;
+  background-size: auto, 100% 100%;
+  pointer-events: none;
+}
+
+.portrait-blanc .pb-floral-band::before {
+  position: absolute;
+  z-index: -1;
+  inset: -2px 0;
+  background: linear-gradient(
+    180deg,
+    var(--pb-paper) 3px,
+    transparent clamp(1.8rem, 10vw, 4rem),
+    transparent max(72%, calc(100% - 3.4rem)),
+    var(--pb-paper) calc(100% - 3px)
+  );
+  pointer-events: none;
+  content: "";
+}
+
+.wedding-page--portrait-blanc .portrait-blanc .pb-paper.pb-floral-content {
+  padding-block: clamp(0.72rem, 3.6vw, 1.4rem) clamp(3.65rem, 13vw, 5.5rem);
+  background: transparent;
+}
+
+.portrait-blanc .pb-floral-content > .pb-dress {
+  padding: clamp(1.65rem, 7vw, 3rem) clamp(0.7rem, 3.4vw, 1.7rem);
+}
+
+.portrait-blanc .pb-floral-content > .pb-countdown {
+  padding: clamp(4.25rem, 15.8vw, 6rem) clamp(0.4rem, 2.4vw, 1.05rem) 0;
+}
+
+.portrait-blanc .pb-floral-content > .pb-save-date {
+  margin-top: clamp(1.75rem, 7vw, 2.65rem);
+}
+
+.wedding-page--portrait-blanc .portrait-blanc .pb-paper.pb-closing-paper {
+  padding-top: clamp(2.35rem, 8.8vw, 3.6rem);
+}
+
+.portrait-blanc[data-variant="gold"] :is(
+  .pb-portrait-frame, .pb-paper-ornament, .pb-tiny-heart,
+  .pb-section-icon, .pb-program-icon, .pb-link img
+) {
+  filter: var(--pb-warm-metal);
+}
+
+.portrait-blanc[data-variant="gold"] .pb-program-card::before,
+.portrait-blanc[data-variant="gold"] .pb-paper-ornament.pb-welcome-ornament {
+  filter: grayscale(1) sepia(0.38) saturate(0.88);
+}
+
+.portrait-blanc[data-variant="gold"] .pb-floral-wallpaper {
+  filter: sepia(0.18);
+}
+
+.portrait-blanc[data-variant="gold"] .pb-date-days [aria-current="date"] b::before {
+  border-color: #ac8c61;
+}
+
+.portrait-blanc[data-variant="gold"] .pb-program-names {
+  color: #86633e;
+}
+
+.portrait-blanc[data-variant="gold"] .pb-link:not(.pb-venue-link) {
+  background-color: #f3ebde;
+}
+/* Portrait Blanc — kraj */
+

@@ -6836,3 +6836,878 @@ button.bno-button-outline svg.bno-arrow path {
 .fds-root .fds-rsvp-status .fds-icon { font-size: 1.9rem; }
 .fds-root .fds-rsvp-status h3 { margin-block: .43rem; font: 620 1.45rem/1.21 var(--fds-sans); }
 .fds-root .fds-rsvp-status p { font-size: .85rem; }
+
+
+/* Portrait Blanc — nalepi na kraj src/styles/newrsvp.css */
+.portrait-blanc .pb-rsvp {
+  padding: 0 0 var(--pb-section-space);
+}
+
+.portrait-blanc .pb-rsvp-paper {
+  position: relative;
+  padding: clamp(1.5rem, 6.2vw, 2.45rem) clamp(0.95rem, 4.2vw, 2.8rem);
+  border: 1px solid #cfcac4;
+  background: linear-gradient(145deg, #fff, #faf9f8);
+}
+
+.portrait-blanc .pb-rsvp-paper::before {
+  position: absolute;
+  inset: 5px;
+  border: 1px solid #e5e1dd;
+  pointer-events: none;
+  content: "";
+}
+
+.portrait-blanc .pb-rsvp-heart {
+  display: block;
+  width: 17px;
+  height: 17px;
+  margin: 0 auto 0.65rem;
+  opacity: 0.66;
+}
+
+.portrait-blanc .pb-rsvp-note {
+  max-width: 32ch;
+  margin: 0.32rem auto 0;
+  color: var(--pb-muted);
+  font: 400 1.03rem/1.45 var(--pb-serif);
+  font-variant-numeric: lining-nums;
+  text-wrap: pretty;
+}
+
+.portrait-blanc .pb-rsvp :is(.minimal-rsvp-section, .minimal-rsvp-shell, .minimal-rsvp-box) {
+  position: relative;
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--pb-ink);
+  box-shadow: none;
+  backdrop-filter: none;
+  overflow: visible;
+}
+
+.portrait-blanc .pb-rsvp .minimal-rsvp-section {
+  margin-top: 1.15rem;
+}
+
+.portrait-blanc .pb-rsvp :is(.minimal-rsvp-section, .minimal-rsvp-box)::before,
+.portrait-blanc .pb-rsvp :is(.minimal-rsvp-section, .minimal-rsvp-box)::after,
+.portrait-blanc .pb-rsvp :is(
+  .minimal-rsvp-kicker, .minimal-rsvp-title, .minimal-rsvp-subtitle,
+  .minimal-rsvp-divider, .minimal-choice-text, .minimal-rsvp-success-heart,
+  .minimal-confetti-wrap
+) {
+  display: none;
+}
+
+.portrait-blanc .pb-rsvp .minimal-rsvp-form {
+  display: grid;
+  gap: 1rem;
+  width: min(100%, 25rem);
+  margin: 0 auto;
+  padding: 0;
+  text-align: left;
+}
+
+.portrait-blanc .pb-rsvp :is(.minimal-rsvp-field, .minimal-rsvp-choice-block) {
+  display: grid;
+  gap: 0.33rem;
+  min-width: 0;
+  margin: 0;
+}
+
+.portrait-blanc .pb-rsvp :is(.minimal-rsvp-field label, .minimal-rsvp-choice-label) {
+  margin: 0;
+  color: var(--pb-ink);
+  font: 550 1.03rem/1.3 var(--pb-serif);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.portrait-blanc .pb-rsvp .minimal-rsvp-field input {
+  width: 100%;
+  min-height: 45px;
+  padding: 0.65rem 0.72rem;
+  border: 1px solid #b2ada7;
+  border-radius: 0;
+  background: #fff;
+  color: var(--pb-ink);
+  box-shadow: none;
+  font: 400 1rem/1.22 var(--pb-serif);
+}
+
+.portrait-blanc .pb-rsvp .minimal-rsvp-field input::placeholder {
+  color: #706b64;
+  opacity: 1;
+}
+
+.portrait-blanc .pb-rsvp .minimal-rsvp-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.47rem;
+  margin: 0;
+}
+
+.portrait-blanc .pb-rsvp .minimal-choice-card {
+  display: grid;
+  place-items: center;
+  min-height: 45px;
+  min-width: 0;
+  margin: 0;
+  padding: 0.42rem 0.28rem;
+  border: 1px solid #b2ada7;
+  border-radius: 0;
+  background: transparent;
+  color: var(--pb-ink);
+  box-shadow: none;
+  text-align: center;
+  cursor: pointer;
+}
+
+.portrait-blanc .pb-rsvp .minimal-choice-title {
+  margin: 0;
+  color: inherit;
+  font: 550 1rem/1.25 var(--pb-serif);
+  letter-spacing: normal;
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+
+.portrait-blanc .pb-rsvp .minimal-choice-card.is-active,
+.portrait-blanc .pb-rsvp .minimal-rsvp-button {
+  border: 1px solid #43413c;
+  background: #43413c;
+  color: #fff;
+  box-shadow: none;
+}
+
+.portrait-blanc .pb-rsvp .minimal-rsvp-button {
+  width: 100%;
+  min-height: 47px;
+  margin: 0.15rem 0 0;
+  padding: 0.62rem 0.75rem;
+  border-radius: 0;
+  font: 500 1.08rem/1.2 var(--pb-serif);
+  letter-spacing: 0.02em;
+  text-transform: none;
+  cursor: pointer;
+}
+
+.portrait-blanc .pb-rsvp .minimal-rsvp-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.portrait-blanc .pb-rsvp :is(button, input):focus-visible {
+  outline: 2px solid #71695f;
+  outline-offset: 3px;
+}
+
+.portrait-blanc .pb-rsvp .minimal-rsvp-success {
+  color: var(--pb-ink);
+}
+
+.portrait-blanc .pb-rsvp .minimal-rsvp-success :is(h3, p) {
+  color: inherit;
+  margin: 0;
+}
+
+.portrait-blanc .pb-rsvp .minimal-rsvp-success h3 {
+  font: 400 clamp(2.7rem, 9vw, 3.4rem)/1.2 var(--pb-script);
+}
+
+/* Portrait Blanc — početak */
+.portrait-blanc .pb-rsvp {
+  padding: 1.2rem 0 var(--pb-section-space);
+}
+
+.portrait-blanc .pb-rsvp-paper {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(2.45rem, 10.5vw, 3.25rem)
+    clamp(0.95rem, 4.65vw, 2.8rem) clamp(1.35rem, 5.8vw, 2.25rem);
+  border: 1px solid #c9c6c0;
+  border-radius: 0.3rem 0.3rem 0.93rem 0.93rem;
+  background:
+    radial-gradient(ellipse at 50% 0%, #fff 8%, transparent 64%),
+    linear-gradient(160deg, #f7f6f3, #fefdfc 60%, #f5f4f0);
+  box-shadow: 0 8px 21px #342f2810;
+}
+
+.portrait-blanc .pb-rsvp-paper::before {
+  position: absolute;
+  z-index: -1;
+  inset: 5px;
+  border: 1px solid #e1ded7;
+  border-radius: 0.15rem 0.15rem 0.7rem 0.7rem;
+  pointer-events: none;
+  content: "";
+}
+
+.portrait-blanc .pb-rsvp-seal {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 50%;
+  display: grid;
+  place-items: center;
+  width: clamp(2.95rem, 13vw, 3.55rem);
+  aspect-ratio: 1;
+  border: 1px solid #aba8a0;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 35% 28%, #fff, #e6e4df 84%);
+  box-shadow: inset 0 0 0 3px #f6f5f2, inset 0 0 0 4px #c8c6c0, 0 3px 7px #2826241d;
+  transform: translate(-50%, -48%) rotate(-7deg);
+}
+
+.portrait-blanc .pb-rsvp-seal img {
+  display: block;
+  width: 58%;
+  height: auto;
+}
+
+.portrait-blanc .pb-rsvp .pb-rsvp-paper > .pb-script {
+  font-size: clamp(2.55rem, 10.3vw, 3.85rem);
+}
+
+.portrait-blanc .pb-rsvp-paper .pb-rsvp-note {
+  max-width: 30ch;
+  margin: 0.28rem auto 0;
+  color: var(--pb-muted);
+  font: 400 1.06rem/1.35 var(--pb-serif);
+  font-variant-numeric: lining-nums;
+  text-wrap: balance;
+}
+
+.portrait-blanc .pb-rsvp-note span {
+  color: var(--pb-ink);
+  font-weight: 650;
+}
+
+.portrait-blanc .pb-rsvp :is(.minimal-rsvp-section, .minimal-rsvp-shell, .minimal-rsvp-box) {
+  position: relative;
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--pb-ink);
+  box-shadow: none;
+  backdrop-filter: none;
+  overflow: visible;
+}
+
+.portrait-blanc .pb-rsvp .minimal-rsvp-section {
+  margin-top: 1.25rem;
+}
+
+.portrait-blanc .pb-rsvp :is(.minimal-rsvp-section, .minimal-rsvp-box)::before,
+.portrait-blanc .pb-rsvp :is(.minimal-rsvp-section, .minimal-rsvp-box)::after,
+.portrait-blanc .pb-rsvp :is(
+  .minimal-rsvp-kicker, .minimal-rsvp-title, .minimal-rsvp-subtitle,
+  .minimal-rsvp-divider, .minimal-choice-text, .minimal-rsvp-success-heart,
+  .minimal-confetti-wrap
+) {
+  display: none;
+}
+
+.portrait-blanc .pb-rsvp .minimal-rsvp-form {
+  display: grid;
+  gap: 1.06rem;
+  width: min(100%, 25rem);
+  margin: 0 auto;
+  padding: 0;
+  text-align: left;
+}
+
+.portrait-blanc .pb-rsvp :is(.minimal-rsvp-field, .minimal-rsvp-choice-block) {
+  display: grid;
+  gap: 0.37rem;
+  min-width: 0;
+  margin: 0;
+}
+
+.portrait-blanc .pb-rsvp :is(.minimal-rsvp-field label, .minimal-rsvp-choice-label) {
+  margin: 0;
+  color: var(--pb-ink);
+  font: 650 1.07rem/1.18 var(--pb-serif);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.portrait-blanc .pb-rsvp .minimal-rsvp-field input {
+  width: 100%;
+  min-height: 47px;
+  padding: 0.65rem 0.72rem;
+  border: 1px solid #b2afa9;
+  border-radius: 0.38rem;
+  background: #fff;
+  color: var(--pb-ink);
+  box-shadow: inset 0 1px 2px #28231f0a;
+  font: 400 1.05rem/1.22 var(--pb-serif);
+}
+
+.portrait-blanc .pb-rsvp .minimal-rsvp-field input::placeholder {
+  color: #706b65;
+  opacity: 1;
+}
+
+.portrait-blanc .pb-rsvp .minimal-rsvp-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.44rem;
+  margin: 0;
+}
+
+.portrait-blanc .pb-rsvp .minimal-choice-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.36rem;
+  min-height: 45px;
+  min-width: 0;
+  margin: 0;
+  padding: 0.44rem 0.3rem;
+  border: 1px solid #b2afa9;
+  border-radius: 1.6rem;
+  background: #fff9;
+  color: var(--pb-ink);
+  box-shadow: none;
+  text-align: center;
+  cursor: pointer;
+}
+
+.portrait-blanc .pb-rsvp .minimal-choice-card::before {
+  flex: none;
+  width: 0.7rem;
+  aspect-ratio: 1;
+  border: 1px solid #817b74;
+  border-radius: 50%;
+  content: "";
+}
+
+.portrait-blanc .pb-rsvp .minimal-choice-title {
+  margin: 0;
+  color: inherit;
+  font: 600 1.02rem/1.15 var(--pb-serif);
+  letter-spacing: normal;
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+
+.portrait-blanc .pb-rsvp .minimal-choice-card.is-active {
+  border-color: #5a5752;
+  background: #eae8e3;
+  color: #2f2c29;
+}
+
+.portrait-blanc .pb-rsvp .minimal-choice-card.is-active::before {
+  background: #514e4a;
+  box-shadow: inset 0 0 0 2px #eae8e3;
+}
+
+.portrait-blanc .pb-rsvp .minimal-rsvp-button {
+  width: 100%;
+  min-height: 48px;
+  margin: 0.12rem 0 0;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #393633;
+  border-radius: 1.65rem;
+  background: #393633;
+  color: #fff;
+  box-shadow: inset 0 0 0 2px #393633, inset 0 0 0 3px #827e75;
+  font: 500 1.12rem/1.16 var(--pb-serif);
+  letter-spacing: 0.025em;
+  text-transform: none;
+  cursor: pointer;
+}
+
+.portrait-blanc .pb-rsvp .minimal-rsvp-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.portrait-blanc .pb-rsvp :is(button, input):focus-visible {
+  outline: 2px solid #71695f;
+  outline-offset: 3px;
+}
+
+.portrait-blanc .pb-rsvp .minimal-rsvp-success {
+  color: var(--pb-ink);
+}
+
+.portrait-blanc .pb-rsvp .minimal-rsvp-success :is(h3, p) {
+  color: inherit;
+  margin: 0;
+}
+
+.portrait-blanc .pb-rsvp .minimal-rsvp-success h3 {
+  font: 400 clamp(2.7rem, 9vw, 3.4rem)/1.2 var(--pb-script);
+}
+/* Portrait Blanc — kraj */
+
+/* Portrait Blanc — početak */
+.portrait-blanc .pb-rsvp {
+  padding: 1.2rem 0 var(--pb-section-space);
+}
+
+.portrait-blanc .pb-rsvp-paper {
+  padding: clamp(1.35rem, 6vw, 2.4rem)
+    clamp(0.95rem, 4.65vw, 2.8rem) clamp(1.35rem, 5.8vw, 2.25rem);
+  border-radius: 1.5rem;
+  background: radial-gradient(ellipse at 50% 0%, #fff, #f6f3ef 93%);
+  box-shadow: 0 8px 24px #342f280a;
+}
+
+.portrait-blanc .pb-rsvp-emblem {
+  display: block;
+  width: 2rem;
+  height: auto;
+  margin: 0 auto 0.28rem;
+}
+
+.portrait-blanc .pb-rsvp .pb-rsvp-paper > .pb-script {
+  font-size: clamp(2.55rem, 10.3vw, 3.85rem);
+}
+
+.portrait-blanc .pb-rsvp-paper .pb-rsvp-note {
+  max-width: 30ch;
+  margin: 0.28rem auto 0;
+  color: var(--pb-muted);
+  font: 400 1.06rem/1.35 var(--pb-serif);
+  font-variant-numeric: lining-nums;
+  text-wrap: balance;
+}
+
+.portrait-blanc .pb-rsvp-note span {
+  color: var(--pb-ink);
+  font-weight: 500;
+}
+
+.portrait-blanc .pb-rsvp :is(.minimal-rsvp-section, .minimal-rsvp-shell, .minimal-rsvp-box) {
+  position: relative;
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--pb-ink);
+  box-shadow: none;
+  backdrop-filter: none;
+  overflow: visible;
+}
+
+.portrait-blanc .pb-rsvp .minimal-rsvp-section {
+  margin-top: 1.25rem;
+}
+
+.portrait-blanc .pb-rsvp :is(.minimal-rsvp-section, .minimal-rsvp-box)::before,
+.portrait-blanc .pb-rsvp :is(.minimal-rsvp-section, .minimal-rsvp-box)::after,
+.portrait-blanc .pb-rsvp :is(
+  .minimal-rsvp-kicker, .minimal-rsvp-title, .minimal-rsvp-subtitle,
+  .minimal-rsvp-divider, .minimal-choice-text, .minimal-rsvp-success-heart,
+  .minimal-confetti-wrap
+) {
+  display: none;
+}
+
+.portrait-blanc .pb-rsvp .minimal-rsvp-form {
+  display: grid;
+  gap: 1.06rem;
+  width: min(100%, 25rem);
+  margin: 0 auto;
+  padding: 0;
+  text-align: left;
+}
+
+.portrait-blanc .pb-rsvp :is(.minimal-rsvp-field, .minimal-rsvp-choice-block) {
+  display: grid;
+  gap: 0.37rem;
+  min-width: 0;
+  margin: 0;
+}
+
+.portrait-blanc .pb-rsvp :is(.minimal-rsvp-field label, .minimal-rsvp-choice-label) {
+  margin: 0;
+  color: var(--pb-ink);
+  font: 400 1.12rem/1.2 var(--pb-serif);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.portrait-blanc .pb-rsvp .minimal-rsvp-field input {
+  width: 100%;
+  min-height: 47px;
+  padding: 0.65rem 0.72rem;
+  border: 1px solid #bfb9b1;
+  border-radius: 0.38rem;
+  background: #fff;
+  color: var(--pb-ink);
+  box-shadow: none;
+  font: 400 1.05rem/1.22 var(--pb-serif);
+}
+
+.portrait-blanc .pb-rsvp .minimal-rsvp-field input::placeholder {
+  color: #706b65;
+  opacity: 1;
+}
+
+.portrait-blanc .pb-rsvp .minimal-rsvp-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.44rem;
+  margin: 0;
+}
+
+.portrait-blanc .pb-rsvp .minimal-choice-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.36rem;
+  min-height: 45px;
+  min-width: 0;
+  margin: 0;
+  padding: 0.44rem 0.3rem;
+  border: 1px solid #bfb9b1;
+  border-radius: 1.6rem;
+  background: #fff9;
+  color: var(--pb-ink);
+  box-shadow: none;
+  text-align: center;
+  cursor: pointer;
+}
+
+.portrait-blanc .pb-rsvp .minimal-choice-card::before {
+  flex: none;
+  width: 0.7rem;
+  aspect-ratio: 1;
+  border: 1px solid #817b74;
+  border-radius: 50%;
+  content: "";
+}
+
+.portrait-blanc .pb-rsvp .minimal-choice-title {
+  margin: 0;
+  color: inherit;
+  font: 400 1.06rem/1.15 var(--pb-serif);
+  letter-spacing: normal;
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+
+.portrait-blanc .pb-rsvp .minimal-choice-card.is-active {
+  border-color: #5a5752;
+  background: #eae8e3;
+  color: #2f2c29;
+}
+
+.portrait-blanc .pb-rsvp .minimal-choice-card.is-active::before {
+  background: #514e4a;
+  box-shadow: inset 0 0 0 2px #eae8e3;
+}
+
+.portrait-blanc .pb-rsvp .minimal-rsvp-button {
+  width: 100%;
+  min-height: 48px;
+  margin: 0.12rem 0 0;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #393633;
+  border-radius: 1.65rem;
+  background: #393633;
+  color: #fff;
+  box-shadow: none;
+  font: 500 1.12rem/1.16 var(--pb-serif);
+  letter-spacing: 0.025em;
+  text-transform: none;
+  cursor: pointer;
+}
+
+.portrait-blanc .pb-rsvp .minimal-rsvp-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.portrait-blanc .pb-rsvp :is(button, input):focus-visible {
+  outline: 2px solid #71695f;
+  outline-offset: 3px;
+}
+
+.portrait-blanc .pb-rsvp .minimal-rsvp-success {
+  color: var(--pb-ink);
+}
+
+.portrait-blanc .pb-rsvp .minimal-rsvp-success :is(h3, p) {
+  color: inherit;
+  margin: 0;
+}
+
+.portrait-blanc .pb-rsvp .minimal-rsvp-success h3 {
+  font: 400 clamp(2.7rem, 9vw, 3.4rem)/1.2 var(--pb-script);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portrait-blanc .pb-rsvp :is(.minimal-choice-card, .minimal-rsvp-button) {
+    transition: background-color 180ms ease, scale 180ms ease;
+  }
+
+  .portrait-blanc .pb-rsvp :is(.minimal-choice-card, .minimal-rsvp-button):active {
+    scale: 0.975;
+  }
+}
+/* Portrait Blanc — kraj */
+
+
+/* Portrait Blanc — početak */
+.portrait-blanc .pb-rsvp {
+  padding: clamp(2rem, 8vw, 3.45rem) 0 var(--pb-section-space);
+}
+
+.portrait-blanc .pb-rsvp .pb-rsvp-sheet {
+  padding: clamp(1.35rem, 6vw, 2.4rem)
+    clamp(0.95rem, 4.65vw, 2.8rem) clamp(1.35rem, 5.8vw, 2.25rem);
+  border-radius: 0;
+  box-shadow: 0 5px 24px #342f280d;
+}
+
+.portrait-blanc .pb-rsvp-emblem {
+  display: block;
+  width: 2rem;
+  height: auto;
+  margin: 0 auto 0.28rem;
+}
+
+.portrait-blanc .pb-rsvp .pb-rsvp-sheet > .pb-script {
+  font-size: calc(clamp(2.55rem, 10.3vw, 3.85rem) * var(--pb-text-scale, 1));
+}
+
+.portrait-blanc .pb-rsvp .pb-rsvp-sheet .pb-rsvp-note {
+  max-width: 30ch;
+  margin: 0.28rem auto 0;
+  color: var(--pb-muted);
+  font: 400 calc(1.06rem * var(--pb-text-scale, 1))/1.35 var(--pb-serif);
+  font-variant-numeric: lining-nums;
+  text-wrap: balance;
+}
+
+.portrait-blanc .pb-rsvp-note span {
+  color: var(--pb-ink);
+  font-weight: 500;
+}
+
+.portrait-blanc .pb-rsvp .pb-rsvp-sheet :is(.minimal-rsvp-section, .minimal-rsvp-shell, .minimal-rsvp-box) {
+  position: relative;
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--pb-ink);
+  box-shadow: none;
+  backdrop-filter: none;
+  overflow: visible;
+}
+
+.portrait-blanc .pb-rsvp .pb-rsvp-sheet .minimal-rsvp-section {
+  margin-top: 1.25rem;
+}
+
+.portrait-blanc .pb-rsvp .pb-rsvp-sheet :is(.minimal-rsvp-section, .minimal-rsvp-box)::before,
+.portrait-blanc .pb-rsvp .pb-rsvp-sheet :is(.minimal-rsvp-section, .minimal-rsvp-box)::after,
+.portrait-blanc .pb-rsvp .pb-rsvp-sheet :is(
+  .minimal-rsvp-kicker, .minimal-rsvp-title, .minimal-rsvp-subtitle,
+  .minimal-rsvp-divider, .minimal-choice-text, .minimal-rsvp-success-heart,
+  .minimal-confetti-wrap
+) {
+  display: none;
+}
+
+.portrait-blanc .pb-rsvp .pb-rsvp-sheet .minimal-rsvp-form {
+  display: grid;
+  gap: 1.06rem;
+  width: min(100%, 25rem);
+  margin: 0 auto;
+  padding: 0;
+  text-align: left;
+}
+
+.portrait-blanc .pb-rsvp .pb-rsvp-sheet :is(.minimal-rsvp-field, .minimal-rsvp-choice-block) {
+  display: grid;
+  gap: 0.37rem;
+  min-width: 0;
+  margin: 0;
+}
+
+.portrait-blanc .pb-rsvp .pb-rsvp-sheet :is(.minimal-rsvp-field label, .minimal-rsvp-choice-label) {
+  margin: 0;
+  color: var(--pb-ink);
+  font: 400 calc(1.12rem * var(--pb-text-scale, 1))/1.2 var(--pb-serif);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.portrait-blanc .pb-rsvp .pb-rsvp-sheet .minimal-rsvp-field input {
+  width: 100%;
+  min-height: 47px;
+  padding: 0.65rem 0.72rem;
+  border: 1px solid #bfb9b1;
+  border-radius: 0;
+  background: #fff;
+  color: var(--pb-ink);
+  box-shadow: none;
+  font: 400 calc(1.05rem * var(--pb-text-scale, 1))/1.22 var(--pb-serif);
+}
+
+.portrait-blanc .pb-rsvp .pb-rsvp-sheet .minimal-rsvp-field input::placeholder {
+  color: #706b65;
+  opacity: 1;
+}
+
+.portrait-blanc .pb-rsvp .pb-rsvp-sheet .minimal-rsvp-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.44rem;
+  margin: 0;
+}
+
+.portrait-blanc .pb-rsvp .pb-rsvp-sheet .minimal-choice-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.36rem;
+  min-height: 45px;
+  min-width: 0;
+  margin: 0;
+  padding: 0.44rem 0.3rem;
+  border: 1px solid #bfb9b1;
+  border-radius: 0;
+  background: #fff9;
+  color: var(--pb-ink);
+  box-shadow: none;
+  text-align: center;
+  cursor: pointer;
+}
+
+.portrait-blanc .pb-rsvp .pb-rsvp-sheet .minimal-choice-card::before {
+  flex: none;
+  width: 0.7rem;
+  aspect-ratio: 1;
+  border: 1px solid #817b74;
+  border-radius: 50%;
+  content: "";
+}
+
+.portrait-blanc .pb-rsvp .pb-rsvp-sheet .minimal-choice-title {
+  margin: 0;
+  color: inherit;
+  font: 400 calc(1.06rem * var(--pb-text-scale, 1))/1.15 var(--pb-serif);
+  letter-spacing: normal;
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+
+.portrait-blanc .pb-rsvp .pb-rsvp-sheet .minimal-choice-card.is-active {
+  border-color: #5a5752;
+  background: #eae8e3;
+  color: #2f2c29;
+}
+
+.portrait-blanc .pb-rsvp .pb-rsvp-sheet .minimal-choice-card.is-active::before {
+  background: #514e4a;
+  box-shadow: inset 0 0 0 2px #eae8e3;
+}
+
+.portrait-blanc .pb-rsvp .pb-rsvp-sheet .minimal-rsvp-button {
+  width: 100%;
+  min-height: 48px;
+  margin: 0.12rem 0 0;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #393633;
+  border-radius: 0;
+  background: #393633;
+  color: #fff;
+  box-shadow: none;
+  font: 500 calc(1.12rem * var(--pb-text-scale, 1))/1.16 var(--pb-serif);
+  letter-spacing: 0.025em;
+  text-transform: none;
+  cursor: pointer;
+}
+
+.portrait-blanc .pb-rsvp .pb-rsvp-sheet .minimal-rsvp-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.portrait-blanc .pb-rsvp .pb-rsvp-sheet :is(button, input):focus-visible {
+  outline: 2px solid #71695f;
+  outline-offset: 3px;
+}
+
+.portrait-blanc .pb-rsvp .pb-rsvp-sheet .minimal-rsvp-success {
+  color: var(--pb-ink);
+}
+
+.portrait-blanc .pb-rsvp .pb-rsvp-sheet .minimal-rsvp-success :is(h3, p) {
+  color: inherit;
+  margin: 0;
+}
+
+.portrait-blanc .pb-rsvp .pb-rsvp-sheet .minimal-rsvp-success h3 {
+  font: 400 calc(clamp(2.7rem, 9vw, 3.4rem) * var(--pb-text-scale, 1))/1.2 var(--pb-script);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portrait-blanc .pb-rsvp .pb-rsvp-sheet :is(.minimal-choice-card, .minimal-rsvp-button) {
+    transition: background-color 180ms ease, scale 180ms ease;
+  }
+
+  .portrait-blanc .pb-rsvp .pb-rsvp-sheet :is(.minimal-choice-card, .minimal-rsvp-button):active {
+    scale: 0.975;
+  }
+}
+
+.portrait-blanc .pb-floral-content .pb-rsvp {
+  padding-block: clamp(1.5rem, 6vw, 2.4rem) 0;
+}
+
+.portrait-blanc .pb-floral-content .pb-rsvp .pb-rsvp-sheet {
+  padding: 0.45rem clamp(0.28rem, 2.5vw, 0.82rem) 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.portrait-blanc[data-variant="gold"] .pb-rsvp-emblem {
+  filter: var(--pb-warm-metal);
+}
+
+.portrait-blanc[data-variant="gold"] .pb-rsvp .pb-rsvp-sheet :is(.minimal-rsvp-field input, .minimal-choice-card) {
+  border-color: #c8b496;
+}
+
+.portrait-blanc[data-variant="gold"] .pb-rsvp .pb-rsvp-sheet .minimal-choice-card.is-active {
+  border-color: #977953;
+  background: #f2e8d8;
+  color: var(--pb-ink);
+}
+
+.portrait-blanc[data-variant="gold"] .pb-rsvp .pb-rsvp-sheet .minimal-choice-card.is-active::before {
+  border-color: #856842;
+  background: #856842;
+  box-shadow: inset 0 0 0 2px #f2e8d8;
+}
+
+.portrait-blanc[data-variant="gold"] .pb-rsvp .pb-rsvp-sheet .minimal-rsvp-button {
+  border-color: #6f5437;
+  background: #6f5437;
+}
+/* Portrait Blanc — kraj */

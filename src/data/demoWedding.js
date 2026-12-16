@@ -7368,6 +7368,73 @@ musicSrc: "/music/mina-dragan.mp3",
 },
 
 
+{
+  slug: "portrait-blanc-demo",
+  type: "wedding",
+  template: "portrait-blanc",
+  script: "latin",
+
+  brideName: "Aleksandra",
+  groomName: "Stefan",
+  weddingDate: "18. septembar 2027.",
+  weddingTime: "15:30",
+  venue: "Hotel Izvor",
+
+  // Za svoj snimak upiši njegovu putanju iz public/videos.
+  videoSrc: "/videos/portrait-blanc.mp4",
+  introPreviewImage: "/images/portrait-blanc/demo-portret.webp",
+  image: "/images/portrait-blanc/demo-portret.webp",
+  musicSrc: "",
+
+  details: {
+    date: "18. septembar 2027.",
+    dateISO: "2027-09-18T15:30:00+02:00",
+    welcomeText:
+      "Pozivamo vas da sa nama proslavite venčanje. Radujemo se što ćemo ovaj dan podeliti sa ljudima koji su nam najbliži.",
+
+    locationName: "Hotel Izvor",
+    locationAddress: "Aranđelovac",
+    showLocationButton: true,
+    showCalendarButton: true,
+    calendarDurationHours: 6,
+
+    events: [
+      { time: "15:30", label: "Dolazak gostiju", icon: "clock" },
+      { time: "16:00", label: "Piće dobrodošlice", icon: "toast" },
+      { time: "16:30", label: "Građansko venčanje", icon: "rings" },
+      { time: "18:00", label: "Svečana večera", icon: "dinner" },
+      { time: "21:00", label: "Sečenje torte", icon: "cake" },
+    ],
+
+    showDressCode: true,
+    dressCodeTitle: "Dress code",
+    dressCodeNote:
+      "Predlažemo svečanu odeću u prigušenim tonovima. Ispod su nijanse koje smo odabrali za proslavu.",
+    dressCodePalette: [
+      { color: "#444340", label: "Ugljenosiva" },
+      { color: "#85827e", label: "Siva" },
+      { color: "#a89d90", label: "Sivobež" },
+      { color: "#a6aca3", label: "Sivozelena" },
+      { color: "#c5b4b9", label: "Puder roze" },
+    ],
+
+    rsvpOptions: {
+      deadlineLabel: "1. septembra 2027.",
+      closesAt: "2027-09-02T00:00:00+02:00",
+      fasting: false,
+    },
+
+    portraitBlanc: {
+      variant: "silver", // "silver" ili "gold"
+      salutation: "Dragi naši,",
+      photoPosition: "50% 47%",
+      videoPosition: "50% 50%",
+      showCountdown: true,
+      closing: "Vidimo se!",
+    },
+  },
+},
+
 
 
 // =========================

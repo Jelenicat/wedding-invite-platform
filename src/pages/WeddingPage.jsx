@@ -109,6 +109,8 @@ import AureaIntro from "../components/AureaIntro";
 import AureaInvitationCard from "../components/AureaInvitationCard";
 import PerlaIntro from "../components/PerlaIntro";
 import PerlaInvitationCard from "../components/PerlaInvitationCard";
+import PortraitBlancIntro from "../components/PortraitBlancIntro";
+import PortraitBlancInvitationCard from "../components/PortraitBlancInvitationCard";
 
 import SaveTheDatePetals from "../components/SaveTheDatePetals";
 import SaveTheDateEnvelope from "../components/SaveTheDateEnvelope";
@@ -524,7 +526,10 @@ const TEMPLATE_COMPONENTS = {
     Intro: PerlaIntro,
     Invitation: PerlaInvitationCard,
   },
-
+"portrait-blanc": {
+  Intro: PortraitBlancIntro,
+  Invitation: PortraitBlancInvitationCard,
+},
 };
 
 const isObject = (value) =>
@@ -1405,6 +1410,16 @@ if (templateKey === "photo-zoom-minimal") {
     );
   }
 
+  if (templateKey === "portrait-blanc") {
+  return (
+    <div className="wedding-page wedding-page--portrait-blanc">
+      {audioNode}
+      <IntroComponent key={slug} {...introProps}>
+        <InvitationComponent {...invitationProps} />
+      </IntroComponent>
+    </div>
+  );
+}
 
   if (templateKey === "adriatica-destination" && slug === "valerija-marko") {
     return (
