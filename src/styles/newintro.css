@@ -7215,10 +7215,6 @@ html:has(.bb.bb-card) {
   animation-delay: 300ms;
 }
 
-.portrait-blanc .pb-cover-initials span:last-child {
-  animation-delay: 370ms;
-}
-
 .portrait-blanc .pb-cover-scroll {
   grid-row: 3;
   align-self: end;
@@ -7405,7 +7401,6 @@ html:has(.bb.bb-card) {
 
 .portrait-blanc .pb-cover-initials[data-pair="true"] span:last-child {
   transform: translate(29%, 21%);
-  animation-delay: 490ms;
 }
 
 .portrait-blanc :is(.pb-cover-play, .pb-cover-scroll) {
@@ -7672,7 +7667,6 @@ html:has(.bb.bb-card) {
 .portrait-blanc .pb-cover-initials[data-pair="true"] span:last-child {
   --pb-initial-x: 27%;
   --pb-initial-y: 21%;
-  animation-delay: 670ms;
 }
 
 .portrait-blanc :is(.pb-cover-play, .pb-cover-scroll) {
@@ -8114,7 +8108,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .portrait-blanc .pb-cover-initials[data-pair="true"] span:last-child {
   --pb-initial-x: 27%;
   --pb-initial-y: 21%;
-  animation-delay: 670ms;
 }
 
 .portrait-blanc :is(.pb-cover-play, .pb-cover-scroll) {
@@ -8346,10 +8339,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 @media (prefers-reduced-motion: no-preference) {
   .portrait-blanc .pb-cover[data-playback="ended"] {
-    --pb-first-initial-delay: 0.92s;
-    --pb-last-initial-delay: 1.8s;
+    --pb-initial-delay: 0.92s;
     --pb-initial-duration: 2.8s;
-    --pb-scroll-delay: calc(var(--pb-last-initial-delay) + var(--pb-initial-duration) + 0.15s);
+    --pb-scroll-delay: calc(var(--pb-initial-delay) + var(--pb-initial-duration) + 0.15s);
   }
 
   .portrait-blanc .pb-cover[data-playback="ended"] .pb-cover-ornament {
@@ -8365,12 +8357,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
   .portrait-blanc .pb-cover[data-playback="ended"] .pb-cover-initials span {
     animation-duration: var(--pb-initial-duration);
-    animation-delay: var(--pb-first-initial-delay);
+    animation-delay: var(--pb-initial-delay);
     animation-timing-function: cubic-bezier(.45, 0, .35, 1);
-  }
-
-  .portrait-blanc .pb-cover[data-playback="ended"] .pb-cover-initials[data-pair="true"] span:last-child {
-    animation-delay: var(--pb-last-initial-delay);
   }
 
   .wedding-page--portrait-blanc .portrait-blanc .pb-cover[data-playback="ended"] .pb-cover-scroll {
