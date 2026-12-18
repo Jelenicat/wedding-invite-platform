@@ -7435,6 +7435,142 @@ musicSrc: "/music/mina-dragan.mp3",
   },
 },
 
+{
+  slug: "portrait-blanc-demo-gold",
+  type: "wedding",
+  template: "portrait-blanc",
+  script: "latin",
+
+  brideName: "Aleksandra",
+  groomName: "Stefan",
+  weddingDate: "18. septembar 2027.",
+  weddingTime: "15:30",
+  venue: "Hotel Izvor",
+
+  // Za svoj snimak upiši njegovu putanju iz public/videos.
+  videoSrc: "/videos/andrijana-marko.mp4",
+  introPreviewImage: "/images/portrait-blanc/demo-portret.webp",
+  image: "/images/portrait-blanc/demo-portret.webp",
+  musicSrc: "",
+
+  details: {
+    date: "18. septembar 2027.",
+    dateISO: "2027-09-18T15:30:00+02:00",
+    welcomeText:
+      "Pozivamo vas da sa nama proslavite venčanje. Radujemo se što ćemo ovaj dan podeliti sa ljudima koji su nam najbliži.",
+
+    locationName: "Hotel Izvor",
+    locationAddress: "Aranđelovac",
+    showLocationButton: true,
+    showCalendarButton: true,
+    calendarDurationHours: 6,
+
+    events: [
+      { time: "15:30", label: "Dolazak gostiju", icon: "clock" },
+      { time: "16:00", label: "Piće dobrodošlice", icon: "toast" },
+      { time: "16:30", label: "Građansko venčanje", icon: "rings" },
+      { time: "18:00", label: "Svečana večera", icon: "dinner" },
+      { time: "21:00", label: "Sečenje torte", icon: "cake" },
+    ],
+
+    showDressCode: true,
+    dressCodeTitle: "Dress code",
+    dressCodeNote:
+      "Predlažemo svečanu odeću u prigušenim tonovima. Ispod su nijanse koje smo odabrali za proslavu.",
+    dressCodePalette: [
+      { color: "#444340", label: "Ugljenosiva" },
+      { color: "#85827e", label: "Siva" },
+      { color: "#a89d90", label: "Sivobež" },
+      { color: "#a6aca3", label: "Sivozelena" },
+      { color: "#c5b4b9", label: "Puder roze" },
+    ],
+
+    rsvpOptions: {
+      deadlineLabel: "1. septembra 2027.",
+      closesAt: "2027-09-02T00:00:00+02:00",
+      fasting: false,
+    },
+
+    portraitBlanc: {
+      variant: "gold", // "silver" ili "gold"
+      salutation: "Dragi naši,",
+      photoPosition: "50% 47%",
+      videoPosition: "50% 50%",
+      showCountdown: true,
+      closing: "Vidimo se!",
+    },
+  },
+},
+
+
+{
+  slug: "labudovi-demo",
+  type: "wedding",
+  template: "labudovi",
+  script: "latin",
+
+  groomName: "Danilo",
+  brideName: "Sofija",
+  weddingDate: "19. jun 2027.",
+  weddingTime: "16:30",
+  venue: "Mala gostiona, Palić",
+  musicSrc: "",
+
+  details: {
+    dateISO: "2027-06-19T16:30:00+02:00",
+    welcomeText:
+      "Sa radošću vas pozivamo da budete uz nas kada jedno drugom kažemo „da“.",
+    locationName: "Mala gostiona",
+    locationAddress: "Palić",
+    showLocationButton: true,
+    locationButtonText: "Otvori mapu",
+    locationButtonLink:
+      "https://www.google.com/maps/search/?api=1&query=Mala+gostiona%2C+Park+heroja+15%2C+Pali%C4%87%2C+Srbija",
+    showCalendarButton: true,
+    calendarDurationHours: 6,
+    calendarLocation: "Velika terasa, Palić",
+
+    events: [
+      {
+        time: "16:30",
+        label: "Građansko venčanje",
+        location: "Velika terasa",
+        mapLink: "https://www.google.com/maps/search/?api=1&query=Velika+terasa%2C+Park+heroja+bb%2C+Pali%C4%87",
+        icon: "rings",
+      },
+      {
+        time: "17:30",
+        label: "Koktel kraj jezera",
+        location: "Riblja čarda",
+        mapLink: "https://www.google.com/maps/search/?api=1&query=Riblja+%C4%8Darda%2C+Obala+Lajo%C5%A1a+Verme%C5%A1a+bb%2C+Pali%C4%87",
+        icon: "toast",
+      },
+      {
+        time: "19:00",
+        label: "Večera i slavlje",
+        location: "Mala gostiona",
+        mapLink: "https://www.google.com/maps/search/?api=1&query=Mala+gostiona%2C+Park+heroja+15%2C+Pali%C4%87%2C+Srbija",
+        icon: "dinner",
+      },
+    ],
+
+    rsvpOptions: {
+      demoMode: true,
+      deadlineLabel: "5. juna 2027.",
+      deadlineDate: "2027-06-05",
+      closesAt: "2027-06-06T00:00:00+02:00",
+      maxGuests: 4,
+    },
+
+    labudovi: {
+      timeZone: "Europe/Belgrade",
+      salutation: "Dragi naši,",
+      closing: "Jedva čekamo da se vidimo na Paliću i zajedno nazdravimo kraj jezera.",
+    },
+  },
+},
+
+
 
 
 // =========================

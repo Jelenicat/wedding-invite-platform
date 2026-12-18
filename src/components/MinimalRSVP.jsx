@@ -19,6 +19,7 @@ function MinimalRSVP({
   details = {},
   script = "latin",
   language = "sr",
+  renderConfirmation,
 }) {
   const t =
     language === "de"
@@ -143,12 +144,12 @@ function MinimalRSVP({
   });
 
   const [loading, setLoading] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
+  const [submitted, setSubmitted] = useState(null);
 
   useEffect(() => {
-    if (submitted) {
+    if (submitted && !renderConfirmation) {
       const timer = setTimeout(() => {
-        setSubmitted(false);
+        setSubmitted(null);
 
         setFormData({
           fullName: "",
@@ -160,7 +161,7 @@ function MinimalRSVP({
 
       return () => clearTimeout(timer);
     }
-  }, [submitted]);
+  }, [submitted, renderConfirmation]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -248,7 +249,7 @@ function MinimalRSVP({
         }
       );
 
-      setSubmitted(true);
+      setSubmitted(formData);
     } catch (error) {
       console.error("Greška pri slanju RSVP:", error);
       alert(t.submitError);
@@ -256,6 +257,8 @@ function MinimalRSVP({
       setLoading(false);
     }
   };
+
+  const confirmation = submitted ? renderConfirmation?.(submitted) : null;
 
   return (
     <motion.section
@@ -283,7 +286,7 @@ function MinimalRSVP({
           viewport={{ once: true }}
         >
           <AnimatePresence mode="wait">
-            {submitted ? (
+            {confirmation ?? (submitted ? (
               <motion.div
                 key="success"
                 role={isAndjelaAndrija5 ? "status" : undefined}
@@ -409,7 +412,7 @@ function MinimalRSVP({
                       eventType={eventType}
                       labels={t}
                       showFasting={showFastingOption}
-                      onSaved={() => setSubmitted(true)}
+                      onSaved={() => setSubmitted(formData)}
                     />
                   )
                 ) : (
@@ -610,7 +613,7 @@ function MinimalRSVP({
                   </form>
                 )}
               </motion.div>
-            )}
+            ))}
           </AnimatePresence>
         </motion.div>
 

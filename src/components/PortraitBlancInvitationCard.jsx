@@ -73,6 +73,9 @@ export default function PortraitBlancInvitationCard({
   const locationQuery = [location, details.locationAddress].filter(Boolean).join(", ");
   const mapLink = details.locationButtonLink || details.mapLink || getMapLink(locationQuery);
   const palette = details.dressCodePalette || [];
+  const floralBackground = typeof options.floralBackground === "string"
+    ? options.floralBackground.trim()
+    : "";
   const showCountdown = options.showCountdown !== false && Boolean(details.dateISO);
 
   const reducedMotion = useReducedMotion();
@@ -213,7 +216,14 @@ export default function PortraitBlancInvitationCard({
       </div>
 
       <div className="pb-floral-band">
-        <div className="pb-stationery pb-floral-wallpaper" aria-hidden="true" />
+        <div
+          className="pb-stationery pb-floral-wallpaper"
+          data-custom-background={floralBackground ? "" : undefined}
+          style={floralBackground
+            ? { "--pb-floral-image": `url(${JSON.stringify(floralBackground)})` }
+            : undefined}
+          aria-hidden="true"
+        />
         <div className="pb-paper pb-floral-content">
           {details.showDressCode && (
             <motion.section className="pb-section pb-dress" aria-labelledby="pb-dress-title" {...reveal}>

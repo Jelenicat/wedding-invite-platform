@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import AdriaticaIntro from "./AdriaticaIntro.jsx";
+import { PortraitBlancFrameTransfer, PortraitBlancInitials, PortraitBlancRingTrace } from "./PortraitBlancGoldTransition.jsx";
 import "../styles/newintro.css";
 
 function drawVideoFrame(video, canvas) {
@@ -30,6 +31,7 @@ export default function PortraitBlancIntro({
   brideName,
   groomName,
   videoSrc,
+  image,
   details = {},
   onStartMusic,
   children,
@@ -37,6 +39,7 @@ export default function PortraitBlancIntro({
   const [envelopeOpened, setEnvelopeOpened] = useState(false);
   const [playback, setPlayback] = useState("waiting");
   const [buffering, setBuffering] = useState(true);
+  const [hasFinalFrame, setHasFinalFrame] = useState(false);
   const [scrollCueHidden, setScrollCueHidden] = useState(false);
   const coverRef = useRef(null);
   const videoRef = useRef(null);
@@ -51,6 +54,7 @@ export default function PortraitBlancIntro({
   const hasFilm = Boolean(videoSrc) && !reducedMotion;
   const showVideo = hasFilm && playback !== "failed" && playback !== "ended";
   const canRead = envelopeOpened && !showVideo;
+  const showRingTrace = variant === "gold" && playback === "ended" && hasFinalFrame && !reducedMotion;
   const names = [brideName, groomName].map((name) => name?.trim()).filter(Boolean);
   const initials = names.map((name) => Array.from(name)[0].toLocaleUpperCase("sr-Latn"));
 
@@ -122,6 +126,7 @@ export default function PortraitBlancIntro({
 
     filmFinishedRef.current = true;
     rememberFrame(video);
+    setHasFinalFrame(frameTimeRef.current > 0);
     video.pause();
     setBuffering(false);
     setPlayback("ended");
@@ -143,6 +148,7 @@ export default function PortraitBlancIntro({
         className="pb-cover"
         data-letter-ready={canRead}
         data-playback={playback}
+        data-ring-trace={showRingTrace ? "true" : undefined}
         tabIndex={-1}
         aria-label={names.join(" i ") || "Pozivnica"}
         style={{ "--pb-video-position": options?.videoPosition }}
@@ -183,6 +189,9 @@ export default function PortraitBlancIntro({
         )}
         <div className="pb-cover-shade" aria-hidden="true" />
         <div className="pb-cover-paper-fade" aria-hidden="true" />
+        {showRingTrace && (
+          <PortraitBlancRingTrace coverRef={coverRef} frameRef={frameRef} ringOrigin={options?.ringOrigin} />
+        )}
 
         {envelopeOpened && playback === "blocked" && !canRead && (
           <button
@@ -201,9 +210,7 @@ export default function PortraitBlancIntro({
           <div className="pb-cover-overlay">
             <div className="pb-cover-monogram" aria-hidden="true">
               <img className="pb-cover-ornament" src="/images/portrait-blanc/monogram-srebro.webp" alt="" />
-              <div className="pb-cover-initials" data-pair={initials.length === 2}>
-                {initials.map((initial, index) => <span key={index}>{initial}</span>)}
-              </div>
+              <PortraitBlancInitials initials={initials} />
             </div>
             <button
               type="button"
@@ -235,6 +242,15 @@ export default function PortraitBlancIntro({
         <div id="portrait-blanc-letter" className="pb-letter" ref={letterRef} tabIndex={-1}>
           {children}
         </div>
+      )}
+      {showRingTrace && image && (
+        <PortraitBlancFrameTransfer
+          coverRef={coverRef}
+          letterRef={letterRef}
+          image={image}
+          photoPosition={options?.photoPosition}
+          initials={initials}
+        />
       )}
     </main>
   );
