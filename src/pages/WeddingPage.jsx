@@ -113,6 +113,8 @@ import PortraitBlancIntro from "../components/PortraitBlancIntro";
 import PortraitBlancInvitationCard from "../components/PortraitBlancInvitationCard";
 import LabudoviIntro from "../components/LabudoviIntro";
 import LabudoviInvitationCard from "../components/LabudoviInvitationCard";
+import PismoIntro from "../components/PismoIntro";
+import PismoInvitationCard from "../components/PismoInvitationCard";
 
 import SaveTheDatePetals from "../components/SaveTheDatePetals";
 import SaveTheDateEnvelope from "../components/SaveTheDateEnvelope";
@@ -535,6 +537,10 @@ const TEMPLATE_COMPONENTS = {
   "labudovi": {
     Intro: LabudoviIntro,
     Invitation: LabudoviInvitationCard,
+  },
+    "pismo": {
+    Intro: PismoIntro,
+    Invitation: PismoInvitationCard,
   },
 };
 
@@ -1426,7 +1432,16 @@ if (templateKey === "photo-zoom-minimal") {
     </div>
   );
 }
-
+  if (templateKey === "pismo") {
+    return (
+      <div className="wedding-page wedding-page--pismo">
+        {audioNode}
+        <IntroComponent key={slug} {...introProps}>
+          <InvitationComponent {...invitationProps} />
+        </IntroComponent>
+      </div>
+    );
+  }
   if (templateKey === "labudovi") {
     return (
       <div className="wedding-page wedding-page--labudovi">

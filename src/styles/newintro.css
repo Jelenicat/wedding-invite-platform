@@ -8816,3 +8816,267 @@ html.labudovi-envelope-closed {
 .labudovi-monogram-letters span:only-child {
   translate: none;
 }
+
+/* Pismo */
+.pismo {
+  color-scheme: light;
+  --paper: #f5f2eb;
+  --paper-dark: #e9e5d9;
+  --ink: #353630;
+  --ink-deep: #2e302b;
+  --ink-light: #626359;
+  --olive: #45473e;
+  --edge: #34352f;
+  --ink-on-photo: #faf8ee;
+  --envelope-print: url("/images/pismo/koverta.webp");
+  --letter-sheet: url("/images/pismo/papir.webp");
+  --opening-card-print: url("/images/pismo/kartica-imena.webp");
+  --detail-card-print: url("/images/pismo/kartica-detalja.webp");
+  --reply-envelope: url("/images/pismo/rsvp-koverta.webp");
+  --reply-card-print: url("/images/pismo/rsvp-papir.webp");
+  --crest-print: url("/images/pismo/ornament.webp");
+  --paper-surface: linear-gradient(#f5f2ebaf, #f5f2ebaf), var(--letter-sheet);
+  --flap-height: 55.3%;
+  --flap-photo-height: 180.83%;
+  --entry-center: 55.3%;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --hand: "Monsieur La Doulaise", "Great Vibes", "Cormorant Garamond", cursive;
+  --sans: "DM Sans", Jost, system-ui, sans-serif;
+  --ease: cubic-bezier(.22, .72, .24, 1);
+}
+
+:where(.pismo) *, :where(.pismo) *::before, :where(.pismo) *::after { box-sizing: border-box; }
+:where(.pismo) [hidden] { display: none !important; }
+.pismo {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font: 400 1rem/1.45 var(--serif);
+  -webkit-text-size-adjust: 100%;
+}
+:where(.pismo) h1, :where(.pismo) h2, :where(.pismo) h3, :where(.pismo) dl, :where(.pismo) dd, :where(.pismo) p, :where(.pismo) figure { margin: 0; }
+:where(.pismo) h1, :where(.pismo) h2, :where(.pismo) h3 { font-weight: 400; }
+:where(.pismo) button, :where(.pismo) input { font: inherit; color: inherit; }
+:where(.pismo) button, :where(.pismo) summary { cursor: pointer; }
+:where(.pismo) a { color: inherit; }
+:where(.pismo) img { display: block; width: 100%; height: auto; }
+:where(.pismo) :focus-visible { outline: 2px solid #686b5d; outline-offset: 5px; }
+:where(.pismo) [tabindex="-1"]:focus { outline: none; }
+.pismo-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.pismo-caption {
+  font: 400 .68rem/1.45 var(--sans);
+  letter-spacing: .17em;
+  text-transform: uppercase;
+}
+.pismo-icon {
+  flex: none;
+  display: block;
+  width: 23px;
+  height: 23px;
+}
+.pismo-wax {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(83px, 12vw, 120px);
+  aspect-ratio: 1;
+  container-type: inline-size;
+  pointer-events: none;
+}
+.pismo-wax img { filter: saturate(.25) drop-shadow(2px 5px 4px #332e2050); }
+.pismo-wax-monogram {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transform: translate(-5%, 2%) rotate(-8deg);
+  color: #2d342bd4;
+  text-shadow: 0 .9px .2px #d9dfcdb8;
+  font: 400 1.8rem/1 var(--hand);
+  font-size: 32cqi;
+  letter-spacing: -.13em;
+}
+
+/* The closed envelope uses the viewport as the edge of the paper. */
+html.pismo-envelope-lock, html.pismo-envelope-lock body { overflow: hidden; overscroll-behavior: none; }
+.pismo-opening, .pismo-envelope { inset: 0; }
+.pismo-opening {
+  position: fixed;
+  z-index: 20;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--paper-dark);
+}
+.pismo-envelope {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  isolation: isolate;
+  perspective: 1600px;
+}
+.pismo-envelope-lining, .pismo-envelope-front, .pismo-envelope-face {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.pismo-envelope-lining {
+  background: linear-gradient(180deg, #77705f3d, transparent 80%),
+    var(--paper-dark) var(--letter-sheet) center / 100% 100%;
+}
+.pismo-envelope-front, .pismo-envelope-face {
+  background: var(--paper) var(--envelope-print) center / 100% 100%;
+}
+.pismo-envelope-front {
+  z-index: 3;
+  clip-path: polygon(0 0, 50% var(--flap-height), 100% 0, 100% 100%, 0 100%);
+}
+.pismo-envelope-face {
+  z-index: 6;
+  transition: opacity .17s ease;
+}
+.pismo-envelope-flap {
+  z-index: 4;
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--flap-height);
+  transform-origin: top center;
+  filter: drop-shadow(0 3px 3px #695e4738);
+  pointer-events: none;
+}
+.pismo-envelope-flap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0, 100% 0, 51.6% 100%, 48.4% 100%);
+  background: var(--paper) var(--envelope-print) top center / 100% var(--flap-photo-height);
+}
+.pismo-emerging-sheet {
+  z-index: 2;
+  position: absolute;
+  display: grid;
+  place-items: center;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.pismo-emerging-card {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  display: grid;
+  place-items: center;
+  width: min(98%, 65svh, 590px);
+  height: min(91svh, 845px);
+}
+.pismo-emerging-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--opening-card-print) center / 100% 100% no-repeat;
+  filter: drop-shadow(3px 15px 19px #39322265);
+}
+.pismo-emerging-names {
+  width: 84%;
+  max-width: 100%;
+  padding: .12em 0 .19em;
+  color: #4e5143;
+  font: 400 clamp(2.5rem, 8.5vw, 5.4rem)/1.25 var(--hand);
+  font-size: 13.5cqi;
+  letter-spacing: -.035em;
+  text-align: center;
+  text-shadow: 0 1.1px #fffdf2;
+}
+.pismo-entry-trigger {
+  z-index: 7;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.pismo-entry-trigger:focus-visible { outline-offset: -7px; }
+.pismo-entry-wax {
+  position: absolute;
+  top: var(--entry-center);
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: scale .43s var(--ease);
+}
+.pismo-entry-label {
+  position: absolute;
+  top: calc(var(--entry-center) + clamp(56px, 8vw, 82px));
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--ink-deep);
+  white-space: nowrap;
+  text-shadow: 0 1px #fffc;
+}
+@media (hover: hover) {
+  .pismo-entry-trigger:hover .pismo-entry-wax { scale: 1.055; }
+}
+.pismo-opening.pismo-is-opening { pointer-events: none; animation: pismo-remove-desk .43s 1.88s ease both; }
+.pismo-opening.pismo-is-opening .pismo-envelope-face { opacity: 0; }
+.pismo-opening.pismo-is-opening .pismo-entry-wax { animation: pismo-lift-wax .51s var(--ease) both; }
+.pismo-opening.pismo-is-opening .pismo-entry-label { animation: pismo-remove-desk .23s ease both; }
+.pismo-opening.pismo-is-opening .pismo-envelope-flap { animation: pismo-turn-flap .82s .11s var(--ease) both; }
+.pismo-opening.pismo-is-opening .pismo-emerging-sheet { animation: pismo-lift-sheet 1.48s .42s var(--ease) both; }
+.pismo-opening.pismo-is-opening .pismo-emerging-names { animation: pismo-ink-appear .72s .82s var(--ease) backwards; }
+.pismo-opening.pismo-is-opening .pismo-envelope-front { animation: pismo-recede-envelope 1.02s .71s var(--ease) both; }
+
+@keyframes pismo-lift-wax {
+  to { opacity: 0; transform: translate(-50%, -71%) rotate(-14deg) scale(1.12); }
+}
+@keyframes pismo-turn-flap {
+  43% { z-index: 4; }
+  44%, 100% { z-index: 1; }
+  to { transform: rotateX(169deg); filter: none; }
+}
+@keyframes pismo-lift-sheet {
+  0% { z-index: 2; opacity: 0; transform: translateY(31%) scale(.82, .76); }
+  10% { opacity: 1; }
+  28% { z-index: 2; }
+  29%, 100% { z-index: 5; }
+  62% { opacity: 1; transform: translateY(-4%) rotate(-1.3deg) scale(.87, .83); }
+  86%, 100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes pismo-recede-envelope {
+  to { transform: translateY(24%); opacity: .09; }
+}
+@keyframes pismo-remove-desk { to { opacity: 0; } }
+
+@keyframes pismo-ink-appear {
+  from { opacity: 0; clip-path: inset(-30% 100% -45% -15%); }
+  to { opacity: 1; clip-path: inset(-30% -15% -45% -15%); }
+}
+/* Kraj dodatka Pismo */
+
+/* Rukopis na telefonu */
+@media (prefers-reduced-motion: no-preference) {
+  @media (max-width: 700px), (hover: none) and (pointer: coarse) {
+    .labudovi .labudovi-cover.labudovi-is-opening .labudovi-couple-names span,
+    .labudovi .labudovi-invitation.labudovi-is-arriving .labudovi-swan-monogram .labudovi-monogram-letters span,
+    .labudovi .labudovi-invitation.labudovi-is-arriving .labudovi-scroll-cue:not(:focus-visible),
+    .labudovi .labudovi-reply-greeting,
+    .pismo-opening.pismo-is-opening .pismo-emerging-names,
+    .pismo-from-envelope .pismo-letter .pismo-letter-greeting[data-pismo-ink],
+    .pismo-observe .pismo-is-visible :is(.pismo-story-signature, .pismo-reply-title, .pismo-closing-names)[data-pismo-ink],
+    .pismo-observe .pismo-timeline h2.pismo-is-visible[data-pismo-ink],
+    .pismo-reply .pismo-response-slip:not([hidden]) .pismo-response-title[data-pismo-ink] {
+      animation-name: rukopis-mobile-ulaz;
+    }
+
+    @keyframes rukopis-mobile-ulaz {
+      from { opacity: 0; transform: translate3d(-.13em, 0, 0); }
+      to { opacity: 1; transform: none; }
+    }
+  }
+}

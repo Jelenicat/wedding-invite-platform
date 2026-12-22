@@ -7571,6 +7571,93 @@ musicSrc: "/music/mina-dragan.mp3",
 },
 
 
+{
+  slug: "pismo-demo",
+  type: "wedding",
+  template: "pismo",
+  script: "latin",
+
+  groomName: "Danilo",
+  brideName: "Sofija",
+  weddingDate: "19. jun 2027.",
+  weddingTime: "16:30",
+  venue: "Mala gostiona, Palić",
+  musicSrc: "",
+
+  details: {
+    dateISO: "2027-06-19T16:30:00+02:00",
+    welcomeText: "Sa radošću vas pozivamo da budete uz nas kada jedno drugom kažemo „da“.",
+    locationName: "Mala gostiona",
+    locationAddress: "Palić",
+    locationButtonLink: "https://www.google.com/maps/search/?api=1&query=Mala+gostiona%2C+Park+heroja+15%2C+Pali%C4%87%2C+Srbija",
+    showRSVP: true,
+    showCalendarButton: true,
+    calendarDurationHours: 6,
+    calendarLocation: "Velika terasa, Palić",
+
+    events: [
+      {
+        time: "16:30",
+        label: "Građansko venčanje",
+        location: "Velika terasa",
+        mapLink: "https://www.google.com/maps/search/?api=1&query=Velika+terasa%2C+Park+heroja+bb%2C+Pali%C4%87",
+        icon: "rings",
+      },
+      {
+        time: "17:30",
+        label: "Koktel kraj jezera",
+        location: "Riblja čarda",
+        mapLink: "https://www.google.com/maps/search/?api=1&query=Riblja+%C4%8Darda%2C+Obala+Lajo%C5%A1a+Verme%C5%A1a+bb%2C+Pali%C4%87",
+        icon: "toast",
+      },
+      {
+        time: "19:00",
+        label: "Večera i slavlje",
+        location: "Mala gostiona",
+        mapLink: "https://www.google.com/maps/search/?api=1&query=Mala+gostiona%2C+Park+heroja+15%2C+Pali%C4%87%2C+Srbija",
+        icon: "dinner",
+      },
+    ],
+
+    rsvpOptions: {
+      demoMode: true,
+      deadlineLabel: "5. juna 2027.",
+      deadlineDate: "2027-06-05",
+      closesAt: "2027-06-06T00:00:00+02:00",
+      maxGuests: 4,
+    },
+
+    pismo: {
+      timeZone: "Europe/Belgrade",
+      salutation: "Dragi naši,",
+      letterSecond: "Voleli bismo da zajedno proslavimo taj dan kraj Palićkog jezera, uz ljude koje najviše volimo.",
+      storyParagraphs: [
+        "Od prvog zagrljaja do poslednje pesme, želimo da naš dan pamtimo sa vama.",
+        "Okupićemo se na Velikoj terasi. Posle ceremonije nazdravićemo kraj jezera, a veče nastaviti uz muziku i ples u Maloj gostioni.",
+      ],
+      handwrittenLines: [
+        "Dragi naši, sa radošću vas",
+        "pozivamo da budete uz nas",
+        "kada jedno drugom kažemo „da“.",
+        "Od prvog zagrljaja do",
+        "poslednje pesme, želimo da",
+        "naš dan pamtimo sa vama.",
+        "Voleli bismo da zajedno",
+        "proslavimo ovaj dan kraj",
+        "Palićkog jezera, uz ljude",
+        "koje najviše volimo.",
+        "Nazdravićemo kraj jezera,",
+        "pa nastaviti veče uz muziku",
+        "i ples u Maloj gostioni.",
+        "Jedva čekamo da se vidimo.",
+      ],
+      countdownPlace: "Palić",
+      closing: "Jedva čekamo da zajedno nazdravimo kraj jezera.",
+    },
+  },
+},
+
+
 
 
 // =========================
