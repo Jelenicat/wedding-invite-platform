@@ -9080,3 +9080,95 @@ html.pismo-envelope-lock, html.pismo-envelope-lock body { overflow: hidden; over
     }
   }
 }
+
+/* Labudovi na telefonu */
+@media (max-width: 700px), (hover: none) and (pointer: coarse) {
+  .labudovi .labudovi-names-card {
+    width: min(550px, calc(100% - 20px), 62svh);
+    filter: none;
+    border-radius: 6% / 4%;
+    box-shadow: 2px 11px 19px #523d2a45;
+  }
+
+  .labudovi .labudovi-swan-hero { height: 100svh; }
+  .labudovi .labudovi-water-wave { display: none; }
+
+  .labudovi .labudovi-swan-illustration {
+    background:
+      linear-gradient(transparent 64%, #eee5d911 75%, #eee5d988 88%, var(--parchment)),
+      radial-gradient(ellipse at 50% 22%, #513b2b4b, transparent 61%),
+      var(--labudovi-lake-image) center var(--labudovi-lake-position) / cover no-repeat;
+    filter: none;
+  }
+
+  .labudovi .labudovi-invitation-details::before,
+  .labudovi .labudovi-invitation-details::after {
+    background-image:
+      linear-gradient(var(--parchment), transparent 16%, transparent 85%, var(--parchment)),
+      linear-gradient(#eee5d927, #f3e9dc30),
+      var(--writing-desk);
+  }
+
+  .labudovi .labudovi-countdown-landscape {
+    background-image:
+      linear-gradient(var(--parchment), transparent 20%, transparent 70%, var(--parchment)),
+      radial-gradient(ellipse at 50% 57%, #f6ede1a6 4%, #f3e9dc50 55%, transparent 78%),
+      var(--garden-art);
+    filter: none;
+  }
+
+  .labudovi .labudovi-swan-illustration,
+  .labudovi .labudovi-invitation-details::before,
+  .labudovi .labudovi-invitation-details::after,
+  .labudovi .labudovi-countdown-landscape {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .labudovi .labudovi-has-appearances :is([data-labudovi-reveal="paper"], .labudovi-countdown-landscape) {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .labudovi .labudovi-cover.labudovi-is-opening .labudovi-names-card {
+      animation-name: labudovi-lift-names-mobile;
+    }
+
+    .labudovi .labudovi-invitation.labudovi-is-arriving .labudovi-swan-hero::after {
+      content: "";
+      position: absolute;
+      inset: 64% 10% auto;
+      height: 9%;
+      background: radial-gradient(ellipse, #fff2db65, transparent 70%);
+      pointer-events: none;
+      animation: labudovi-water-light-mobile 1.05s calc(var(--opening-length) - .18s) ease-out both;
+    }
+  }
+}
+
+@keyframes labudovi-lift-names-mobile {
+  0%, 12% {
+    visibility: hidden;
+    opacity: 0;
+    transform: translate3d(0, 54%, 0) rotate(-3.5deg) scale(.96);
+  }
+  35%, 64% {
+    visibility: visible;
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(-.75deg);
+  }
+  100% {
+    visibility: visible;
+    opacity: 1;
+    transform: translate3d(0, calc(-51vh - 55%), 0) rotate(1.25deg);
+    transform: translate3d(0, calc(-51svh - 55%), 0) rotate(1.25deg);
+  }
+}
+
+@keyframes labudovi-water-light-mobile {
+  from { opacity: 0; transform: translate3d(0, 0, 0) scaleX(.86); }
+  38% { opacity: .64; }
+  to { opacity: 0; transform: translate3d(0, 115%, 0) scaleX(1.05); }
+}

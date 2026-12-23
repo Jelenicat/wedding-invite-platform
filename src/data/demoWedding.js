@@ -13643,7 +13643,7 @@ musicSrc: "/music/matej-18.mp3",
       "showGuestAllergies": true,
       "maxGuests": 8,
       "deadlineLabel": "20. decembra 2026.",
-      "closesAt": "2026-12-21T00:00:00+01:00"
+      "closesAt": "2027-05-13T00:00:00+02:00"
     },
     "events": [
       {
