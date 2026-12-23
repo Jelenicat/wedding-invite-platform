@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LabudoviLetters } from "./LabudoviIntro";
 import LabudoviRSVP from "./LabudoviRSVP";
 import LabudoviCountdown from "./LabudoviCountdown";
@@ -6,6 +6,7 @@ import { addToCalendar } from "../utils/calendar";
 import "../styles/newcard.css";
 
 const ICONS = new Set(["calendar", "rings", "toast", "dinner", "pin"]);
+const SCROLL_MOTION = "(min-width: 701px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
 const DEFAULT_PROGRAM_ICONS = {
   "Građansko venčanje": "rings",
   "Ceremonija venčanja": "rings",
@@ -73,11 +74,13 @@ export default function LabudoviInvitationCard({
   const venueInProgram = events.some(({ place, placeLink }) => place === locationName && placeLink);
   const couple = [groomName, brideName].filter(Boolean).join(" i ");
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     const card = cardRef.current;
-    if (!card.closest(".labudovi-is-arriving") || !("IntersectionObserver" in window)) return;
-
-    card.classList.add("labudovi-has-appearances");
+    if (
+      !card?.closest(".labudovi-is-arriving") ||
+      !("IntersectionObserver" in window) ||
+      !window.matchMedia(SCROLL_MOTION).matches
+    ) return;
 
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(({ isIntersecting, target }) => {
@@ -85,20 +88,25 @@ export default function LabudoviInvitationCard({
         target.classList.add("labudovi-has-appeared");
         observer.unobserve(target);
       });
-    }, { threshold: 0.13 });
+    }, { rootMargin: "90px 0px" });
 
-    card.querySelectorAll("[data-labudovi-reveal]").forEach((element) => {
-      observer.observe(element);
-    });
+    const elements = card.querySelectorAll(
+      '[data-labudovi-reveal]:not([data-labudovi-reveal="paper"], .labudovi-countdown-landscape, .labudovi-reply-form)',
+    );
+    elements.forEach((element) => observer.observe(element));
 
-    return () => {
-      observer.disconnect();
-      card.classList.remove("labudovi-has-appearances");
-    };
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
-    const updateCue = () => setCueDismissed(window.scrollY > 28);
+    let dismissed = false;
+    const updateCue = () => {
+      const nextDismissed = window.scrollY > 28;
+      if (nextDismissed === dismissed) return;
+      dismissed = nextDismissed;
+      setCueDismissed(dismissed);
+    };
+
     updateCue();
     window.addEventListener("scroll", updateCue, { passive: true });
     return () => window.removeEventListener("scroll", updateCue);
@@ -136,17 +144,7 @@ export default function LabudoviInvitationCard({
           className="labudovi-swan-illustration"
           role="img"
           aria-label="Sepija gravura dva labuda na Paliću sa Velikom terasom u daljini"
-        >
-          <svg className="labudovi-ripple-definitions" width="0" height="0" aria-hidden="true">
-            <defs>
-              <filter id="labudovi-water-ripple" x="-3%" y="-3%" width="106%" height="106%" colorInterpolationFilters="sRGB">
-                <feTurbulence type="fractalNoise" baseFrequency=".012 .16" numOctaves="1" seed="8" result="waves" />
-                <feDisplacementMap in="SourceGraphic" in2="waves" scale="7" xChannelSelector="R" yChannelSelector="G" />
-              </filter>
-            </defs>
-          </svg>
-          <span className="labudovi-water-wave" style={{ filter: 'url("#labudovi-water-ripple")' }} aria-hidden="true" />
-        </div>
+        />
         <h1 className="labudovi-swan-monogram" id="labudovi-open-title" tabIndex={-1} aria-label={couple}>
           <LabudoviLetters className="labudovi-monogram-letters" groomName={groomName} brideName={brideName} />
         </h1>

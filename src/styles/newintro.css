@@ -8478,12 +8478,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 /* Portrait Blanc — kraj */
 
 /* Labudovi */
-/* Labudovi */
 
 .labudovi {
-  --script: "Monsieur La Doulaise", "Cormorant Garamond", Georgia, serif;
-  --serif: "Cormorant Garamond", Georgia, serif;
-  --label: "Manrope", "Jost", Arial, sans-serif;
+  /* Monsieur La Doulaise je vec ugradjen u ovaj CSS. */
+  --script: "BordeauxBloomMonsieurLaDoulaise", LumiereScript, var(--serif);
+  --serif: LumiereSerif, Georgia, serif;
+  --label: LumiereSans, Arial, sans-serif;
   --ink: #665749;
   --light-ink: #746455;
   --script-ink: #725f51;
@@ -8512,12 +8512,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 :where(.labudovi) [hidden] { display: none !important; }
 
-html.labudovi-envelope-closed {
+html.labudovi-envelope-closed,
+html.labudovi-envelope-closed body {
   overflow: hidden;
   overscroll-behavior: none;
 }
 
 .labudovi {
+  min-height: 100vh;
+  min-height: 100svh;
   background: var(--parchment);
   color: var(--ink);
   font: 400 1.25rem/1.35 var(--serif);
@@ -8567,7 +8570,6 @@ html.labudovi-envelope-closed {
   isolation: isolate;
   inset: 0;
   overflow: hidden;
-  perspective: max(1250px, 155vmax);
 }
 
 .labudovi-envelope-pocket {
@@ -8620,17 +8622,13 @@ html.labudovi-envelope-closed {
   z-index: 3;
   inset: 0 0 auto;
   height: var(--envelope-apex);
-  transform: rotateX(0deg);
   transform-origin: center top;
-  transform-style: preserve-3d;
-  transition: transform .89s var(--ease);
+  transition: transform .68s var(--ease), opacity .26s .18s ease-out;
 }
 
 .labudovi-flap-face {
   position: absolute;
   inset: 0;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
   filter: drop-shadow(0 1px 1px #8c745483) drop-shadow(0 7px 9px #604f3842);
 }
 
@@ -8708,7 +8706,9 @@ html.labudovi-envelope-closed {
 
 .labudovi-cover-button:disabled { pointer-events: none; }
 
-.labudovi-cover-button:hover .labudovi-seal { scale: 1.045; }
+@media (hover: hover) {
+  .labudovi-cover-button:hover .labudovi-seal { scale: 1.045; }
+}
 
 .labudovi-cover-button:active .labudovi-seal { scale: .98; }
 
@@ -8716,7 +8716,7 @@ html.labudovi-envelope-closed {
   position: relative;
   z-index: 2;
   width: min(550px, calc(100% - 20px), 62vh);
-  width: min(550px, calc(100% - 20px), 62dvh);
+  width: min(550px, calc(100% - 20px), 62svh);
   aspect-ratio: var(--paper-ratio);
   container-type: inline-size;
   display: grid;
@@ -8724,10 +8724,10 @@ html.labudovi-envelope-closed {
   color: var(--script-ink);
   text-align: center;
   background: var(--letter-paper) center / 100% 100% no-repeat;
-  filter: drop-shadow(3px 16px 20px #523d2a4d) drop-shadow(0 3px 4px #634c3547);
-  visibility: hidden;
+  border-radius: 6% / 4%;
+  box-shadow: 2px 11px 19px #523d2a45;
+  opacity: 0;
   pointer-events: none;
-  transform-origin: center bottom;
 }
 
 .labudovi-couple-names {
@@ -8743,15 +8743,13 @@ html.labudovi-envelope-closed {
 .labudovi-couple-and { font-size: .57em; line-height: 1.15; }
 
 .labudovi-cover.labudovi-is-opening {
-  background: transparent;
-  animation: labudovi-reveal-illustration var(--opening-length) linear both;
+  animation: labudovi-reveal-illustration var(--opening-length) ease-in-out both;
 }
 
-.labudovi-cover.labudovi-is-opening .labudovi-envelope-scene {
-  animation: labudovi-recede-envelope var(--opening-length) ease both;
+.labudovi-cover.labudovi-is-opening .labudovi-envelope-flap {
+  opacity: 0;
+  transform: scaleY(.06);
 }
-
-.labudovi-cover.labudovi-is-opening .labudovi-envelope-flap { transform: rotateX(156deg); }
 
 .labudovi-cover.labudovi-is-opening .labudovi-seal { opacity: 0; translate: -50% -71%; }
 
@@ -8760,49 +8758,33 @@ html.labudovi-envelope-closed {
 .labudovi-cover.labudovi-is-opening .labudovi-names-card { animation: labudovi-lift-names var(--opening-length) var(--ease) both; }
 
 @keyframes labudovi-lift-names {
-  0%, 12% {
-    visibility: hidden;
-    clip-path: inset(0 -24px 100%);
-    transform: translateY(54%) rotate(-3.5deg) scale(.96);
-  }
-  35%, 64% {
-    visibility: visible;
-    clip-path: inset(-32px -36px -48px);
-    transform: translateY(0) rotate(-.75deg) scale(1);
-  }
-  100% {
-    visibility: visible;
-    clip-path: inset(-32px -36px -48px);
-    transform: translateY(calc(-51vh - 55%)) rotate(1.25deg);
-  }
-}
-
-@keyframes labudovi-recede-envelope {
-  0%, 64% { opacity: 1; transform: translateY(0); }
-  100% { opacity: 0; transform: translateY(17%); }
+  0%, 12% { opacity: 0; transform: translateY(34%) rotate(-2.5deg); }
+  41%, 65% { opacity: 1; transform: translateY(0) rotate(-.75deg); }
+  100% { opacity: 1; transform: translateY(-12%) rotate(.5deg); }
 }
 
 @keyframes labudovi-reveal-illustration {
-  from { visibility: visible; }
-  to { visibility: hidden; }
+  0%, 64% { opacity: 1; }
+  100% { opacity: 0; }
 }
-
-.labudovi-cover.labudovi-is-opening .labudovi-couple-names span {
-  animation: labudovi-ink-appears .82s var(--ink-delay, .44s) var(--ease) both;
-}
-
-.labudovi-cover.labudovi-is-opening .labudovi-couple-and { --ink-delay: .61s; }
-
-.labudovi-cover.labudovi-is-opening .labudovi-couple-names span:last-child { --ink-delay: .76s; }
 
 @keyframes labudovi-ink-appears {
-  from { opacity: 0; filter: blur(2px); transform: translateY(.22em); }
-  to { opacity: 1; filter: blur(0); transform: translateY(0); }
+  from { opacity: .65; transform: translateY(.12em); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 700px), (hover: none) and (pointer: coarse) {
+  .labudovi-envelope-lower,
+  .labudovi-flap-face { filter: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .labudovi-cover.labudovi-is-opening, .labudovi-cover.labudovi-is-opening .labudovi-envelope-scene, .labudovi-cover.labudovi-is-opening .labudovi-names-card, .labudovi-cover.labudovi-is-opening .labudovi-couple-names span { animation: none; }
-  .labudovi-cover.labudovi-is-opening .labudovi-envelope-flap, .labudovi-cover.labudovi-is-opening .labudovi-seal, .labudovi-cover.labudovi-is-opening .labudovi-open-hint { transition: none; }
+  .labudovi-cover.labudovi-is-opening,
+  .labudovi-cover.labudovi-is-opening .labudovi-names-card { animation: none; }
+
+  .labudovi-cover.labudovi-is-opening .labudovi-envelope-flap,
+  .labudovi-cover.labudovi-is-opening .labudovi-seal,
+  .labudovi-cover.labudovi-is-opening .labudovi-open-hint { transition: none; }
 }
 
 .wedding-page.wedding-page--labudovi {
@@ -9062,10 +9044,6 @@ html.pismo-envelope-lock, html.pismo-envelope-lock body { overflow: hidden; over
 /* Rukopis na telefonu */
 @media (prefers-reduced-motion: no-preference) {
   @media (max-width: 700px), (hover: none) and (pointer: coarse) {
-    .labudovi .labudovi-cover.labudovi-is-opening .labudovi-couple-names span,
-    .labudovi .labudovi-invitation.labudovi-is-arriving .labudovi-swan-monogram .labudovi-monogram-letters span,
-    .labudovi .labudovi-invitation.labudovi-is-arriving .labudovi-scroll-cue:not(:focus-visible),
-    .labudovi .labudovi-reply-greeting,
     .pismo-opening.pismo-is-opening .pismo-emerging-names,
     .pismo-from-envelope .pismo-letter .pismo-letter-greeting[data-pismo-ink],
     .pismo-observe .pismo-is-visible :is(.pismo-story-signature, .pismo-reply-title, .pismo-closing-names)[data-pismo-ink],
@@ -9079,96 +9057,4 @@ html.pismo-envelope-lock, html.pismo-envelope-lock body { overflow: hidden; over
       to { opacity: 1; transform: none; }
     }
   }
-}
-
-/* Labudovi na telefonu */
-@media (max-width: 700px), (hover: none) and (pointer: coarse) {
-  .labudovi .labudovi-names-card {
-    width: min(550px, calc(100% - 20px), 62svh);
-    filter: none;
-    border-radius: 6% / 4%;
-    box-shadow: 2px 11px 19px #523d2a45;
-  }
-
-  .labudovi .labudovi-swan-hero { height: 100svh; }
-  .labudovi .labudovi-water-wave { display: none; }
-
-  .labudovi .labudovi-swan-illustration {
-    background:
-      linear-gradient(transparent 64%, #eee5d911 75%, #eee5d988 88%, var(--parchment)),
-      radial-gradient(ellipse at 50% 22%, #513b2b4b, transparent 61%),
-      var(--labudovi-lake-image) center var(--labudovi-lake-position) / cover no-repeat;
-    filter: none;
-  }
-
-  .labudovi .labudovi-invitation-details::before,
-  .labudovi .labudovi-invitation-details::after {
-    background-image:
-      linear-gradient(var(--parchment), transparent 16%, transparent 85%, var(--parchment)),
-      linear-gradient(#eee5d927, #f3e9dc30),
-      var(--writing-desk);
-  }
-
-  .labudovi .labudovi-countdown-landscape {
-    background-image:
-      linear-gradient(var(--parchment), transparent 20%, transparent 70%, var(--parchment)),
-      radial-gradient(ellipse at 50% 57%, #f6ede1a6 4%, #f3e9dc50 55%, transparent 78%),
-      var(--garden-art);
-    filter: none;
-  }
-
-  .labudovi .labudovi-swan-illustration,
-  .labudovi .labudovi-invitation-details::before,
-  .labudovi .labudovi-invitation-details::after,
-  .labudovi .labudovi-countdown-landscape {
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-
-  .labudovi .labudovi-has-appearances :is([data-labudovi-reveal="paper"], .labudovi-countdown-landscape) {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .labudovi .labudovi-cover.labudovi-is-opening .labudovi-names-card {
-      animation-name: labudovi-lift-names-mobile;
-    }
-
-    .labudovi .labudovi-invitation.labudovi-is-arriving .labudovi-swan-hero::after {
-      content: "";
-      position: absolute;
-      inset: 64% 10% auto;
-      height: 9%;
-      background: radial-gradient(ellipse, #fff2db65, transparent 70%);
-      pointer-events: none;
-      animation: labudovi-water-light-mobile 1.05s calc(var(--opening-length) - .18s) ease-out both;
-    }
-  }
-}
-
-@keyframes labudovi-lift-names-mobile {
-  0%, 12% {
-    visibility: hidden;
-    opacity: 0;
-    transform: translate3d(0, 54%, 0) rotate(-3.5deg) scale(.96);
-  }
-  35%, 64% {
-    visibility: visible;
-    opacity: 1;
-    transform: translate3d(0, 0, 0) rotate(-.75deg);
-  }
-  100% {
-    visibility: visible;
-    opacity: 1;
-    transform: translate3d(0, calc(-51vh - 55%), 0) rotate(1.25deg);
-    transform: translate3d(0, calc(-51svh - 55%), 0) rotate(1.25deg);
-  }
-}
-
-@keyframes labudovi-water-light-mobile {
-  from { opacity: 0; transform: translate3d(0, 0, 0) scaleX(.86); }
-  38% { opacity: .64; }
-  to { opacity: 0; transform: translate3d(0, 115%, 0) scaleX(1.05); }
 }

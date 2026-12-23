@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import "../styles/newintro.css";
 
-const OPENING_DURATION = 3150;
+const OPENING_DURATION = 2450;
 const SECTIONS = ["pozivnica", "pismo", "detalji", "rsvp", "odbrojavanje"];
 
 function getLinkedSection() {
@@ -24,8 +24,9 @@ export default function LabudoviIntro({ groomName, brideName, onStartMusic, chil
   const [linkedSection] = useState(getLinkedSection);
   const [stage, setStage] = useState(linkedSection ? "ready" : "sealed");
   const contentRef = useRef(null);
-  const covered = stage === "sealed" || stage === "opening";
-  const animated = stage === "opening" || stage === "opened";
+  const opening = stage === "opening";
+  const covered = stage === "sealed" || opening;
+  const animated = opening || stage === "opened";
 
   useLayoutEffect(() => {
     if (linkedSection) return;
@@ -54,18 +55,18 @@ export default function LabudoviIntro({ groomName, brideName, onStartMusic, chil
   }, [covered, linkedSection]);
 
   useEffect(() => {
-    if (stage !== "opening") return;
+    if (!opening) return;
 
     const fallback = window.setTimeout(() => setStage("opened"), OPENING_DURATION + 150);
     return () => window.clearTimeout(fallback);
-  }, [stage]);
+  }, [opening]);
 
   function openEnvelope() {
     if (stage !== "sealed") return;
-    onStartMusic?.();
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     setStage(reduceMotion ? "ready" : "opening");
+    onStartMusic?.();
   }
 
   function finishOpening(event) {
@@ -79,19 +80,21 @@ export default function LabudoviIntro({ groomName, brideName, onStartMusic, chil
       <link
         rel="preload"
         as="image"
+        fetchPriority="high"
         href="/images/labudovi/palic-portret.webp"
         media="(max-width: 700px), (max-aspect-ratio: 4/5)"
       />
       <link
         rel="preload"
         as="image"
+        fetchPriority="high"
         href="/images/labudovi/palic-pejzaz.webp"
         media="(width > 700px) and (aspect-ratio > 4/5)"
       />
 
       {covered && (
         <section
-          className={`labudovi-cover${stage === "opening" ? " labudovi-is-opening" : ""}`}
+          className={`labudovi-cover${opening ? " labudovi-is-opening" : ""}`}
           aria-label="Koverta"
           onAnimationEnd={finishOpening}
         >
@@ -116,8 +119,8 @@ export default function LabudoviIntro({ groomName, brideName, onStartMusic, chil
             className="labudovi-cover-button"
             type="button"
             aria-controls="pozivnica"
-            aria-expanded={stage === "opening"}
-            disabled={stage === "opening"}
+            aria-expanded={opening}
+            disabled={opening}
             onClick={openEnvelope}
           >
             <span className="labudovi-seal" aria-hidden="true">

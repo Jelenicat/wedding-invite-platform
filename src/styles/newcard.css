@@ -17560,7 +17560,7 @@ html:has(.ariel-card) {
   position: relative;
   isolation: isolate;
   height: 100vh;
-  height: 100dvh;
+  height: 100svh;
   overflow: hidden;
 }
 
@@ -17568,25 +17568,29 @@ html:has(.ariel-card) {
   position: absolute;
   inset: 0;
   background:
+    linear-gradient(transparent 64%, #eee5d911 75%, #eee5d988 88%, var(--parchment)),
     radial-gradient(ellipse at 50% 22%, #513b2b4b, transparent 61%),
-    var(--labudovi-lake-image) center var(--labudovi-lake-position) / cover no-repeat;
-  filter: saturate(.86) brightness(1.025);
-  --fade-into-paper: linear-gradient(to bottom, #000 64%, #000e 75%, #0007 88%, transparent 100%);
-  -webkit-mask-image: var(--fade-into-paper);
-  mask-image: var(--fade-into-paper);
+    var(--labudovi-lake-image) center var(--labudovi-lake-position) / cover no-repeat,
+    #8c7765;
 }
 
-.labudovi-ripple-definitions { position: absolute; }
+@media (prefers-reduced-motion: no-preference) {
+  .labudovi-is-arriving .labudovi-swan-hero::after {
+    content: "";
+    position: absolute;
+    inset: 64% 10% auto;
+    height: 9%;
+    background: radial-gradient(ellipse, #fff2db65, transparent 70%);
+    opacity: 0;
+    pointer-events: none;
+    animation: labudovi-water-light .85s calc(var(--opening-length) - .6s) ease-out;
+  }
+}
 
-.labudovi-water-wave {
-  position: absolute;
-  inset: 0;
-  background: inherit;
-  opacity: 0;
-  pointer-events: none;
-  --wave-mask: radial-gradient(ellipse at center, #000 6%, #000d 30%, transparent 72%);
-  -webkit-mask: var(--wave-mask) center 69% / 78% 12% no-repeat;
-  mask: var(--wave-mask) center 69% / 78% 12% no-repeat;
+@keyframes labudovi-water-light {
+  from { opacity: 0; transform: scaleX(.86); }
+  38% { opacity: .58; }
+  to { opacity: 0; transform: translateY(100%) scaleX(1.05); }
 }
 
 .labudovi-swan-monogram {
@@ -17600,7 +17604,6 @@ html:has(.ariel-card) {
   width: clamp(166px, 29vmin, 246px);
   aspect-ratio: var(--frame-ratio);
   color: #fff6e9;
-  filter: drop-shadow(0 1px 1px #583e2d72);
 }
 
 .labudovi-swan-monogram::before {
@@ -17608,18 +17611,8 @@ html:has(.ariel-card) {
   position: absolute;
   inset: 0;
   background: var(--monogram-frame) center / 100% 100% no-repeat;
+  filter: drop-shadow(0 1px 1px #583e2d72);
   pointer-events: none;
-}
-
-.labudovi-swan-monogram::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  pointer-events: none;
-  background: linear-gradient(112deg, transparent 36%, #fff5e7b8 47%, #fffcf6 51%, transparent 64%) 100% 0 / 270% 100%;
-  -webkit-mask: var(--monogram-frame) center / 100% 100% no-repeat;
-  mask: var(--monogram-frame) center / 100% 100% no-repeat;
 }
 
 .labudovi-monogram-letters {
@@ -17673,10 +17666,6 @@ html:has(.ariel-card) {
   pointer-events: none;
 }
 
-.labudovi-invitation.labudovi-is-arriving .labudovi-scroll-cue {
-  animation: labudovi-ink-appears .65s calc(var(--opening-length) + .82s) var(--ease) backwards;
-}
-
 .labudovi-letter-note {
   position: relative;
   isolation: isolate;
@@ -17702,6 +17691,10 @@ html:has(.ariel-card) {
 }
 
 .labudovi-letter-sheet {
+  --sheet-art: var(--welcome-paper);
+  --sheet-shadow: drop-shadow(2px 13px 19px #725b4033);
+  position: relative;
+  isolation: isolate;
   width: min(100%, 580px);
   min-height: min(84vw, 600px);
   aspect-ratio: var(--welcome-ratio);
@@ -17710,8 +17703,17 @@ html:has(.ariel-card) {
   align-content: center;
   justify-items: center;
   padding: clamp(47px, 8vw, 78px) clamp(27px, 9vw, 79px) clamp(42px, 8vw, 74px);
-  background: var(--welcome-paper) center / 100% 100% no-repeat;
-  filter: drop-shadow(2px 13px 19px #725b4033);
+}
+
+.labudovi-letter-sheet::before,
+.labudovi-closing-sheet::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--sheet-art) center / 100% 100% no-repeat;
+  filter: var(--sheet-shadow);
+  pointer-events: none;
 }
 
 .labudovi-letter-salutation {
@@ -17793,6 +17795,10 @@ html:has(.ariel-card) {
 }
 
 .labudovi-closing-sheet {
+  --sheet-art: var(--letter-paper);
+  --sheet-shadow: drop-shadow(1px 10px 14px #785f4437);
+  position: relative;
+  isolation: isolate;
   width: min(100%, 460px);
   min-height: clamp(390px, 112vw, 520px);
   padding: clamp(43px, 10vw, 68px) clamp(30px, 9vw, 62px);
@@ -17800,8 +17806,6 @@ html:has(.ariel-card) {
   align-content: center;
   justify-items: center;
   container-type: inline-size;
-  background: var(--letter-paper) center / 100% 100% no-repeat;
-  filter: drop-shadow(1px 10px 14px #785f4437);
 }
 
 .labudovi-closing-emblem {
@@ -17927,65 +17931,15 @@ html:has(.ariel-card) {
 
 .labudovi-countdown-end, .labudovi-countdown-date { margin-top: 1.4rem; font-size: 1.42rem; }
 
-.labudovi-invitation.labudovi-is-arriving .labudovi-water-wave {
-  animation: labudovi-water-reflection 1.05s calc(var(--opening-length) - .18s) ease-out both;
+@media (min-width: 701px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .labudovi-has-appeared:not(:focus-within) {
+    animation: labudovi-section-appear .46s var(--ease) var(--reveal-delay, 0ms) backwards;
+  }
 }
 
-.labudovi-invitation.labudovi-is-arriving .labudovi-swan-monogram::before {
-  animation: labudovi-reveal-ornament 1.2s calc(var(--opening-length) - .48s) var(--ease) both;
-}
-
-.labudovi-invitation.labudovi-is-arriving .labudovi-swan-monogram::after {
-  animation: labudovi-frame-glint .88s calc(var(--opening-length) + .13s) ease-in-out both;
-}
-
-.labudovi-invitation.labudovi-is-arriving .labudovi-swan-monogram .labudovi-monogram-letters span {
-  animation: labudovi-ink-appears .95s calc(var(--opening-length) - .26s) var(--ease) both,
-    labudovi-letter-glint .62s calc(var(--opening-length) + .23s) ease-in-out both;
-}
-
-.labudovi-invitation.labudovi-is-arriving .labudovi-swan-monogram .labudovi-monogram-letters span:last-child {
-  animation-delay: calc(var(--opening-length) - .13s), calc(var(--opening-length) + .41s);
-}
-
-@keyframes labudovi-water-reflection {
-  from { opacity: 0; -webkit-mask-position: center 69%; mask-position: center 69%; }
-  27% { opacity: .79; }
-  62% { opacity: .55; }
-  to { opacity: 0; -webkit-mask-position: center 88%; mask-position: center 88%; }
-}
-
-@keyframes labudovi-frame-glint {
-  from { background-position: 100% 0; opacity: 0; }
-  28%, 66% { opacity: .84; }
-  to { background-position: 0 0; opacity: 0; }
-}
-
-@keyframes labudovi-letter-glint {
-  0%, 100% { color: #fff6e9; }
-  46% { color: #fffdfa; text-shadow: 0 1px .55px #644a36b0, 0 -.7px 1.2px #fffaf3; }
-}
-
-@keyframes labudovi-reveal-ornament {
-  from { opacity: 0; transform: scale(.92); }
-  to { opacity: 1; transform: scale(1); }
-}
-
-.labudovi-has-appearances [data-labudovi-reveal] {
-  opacity: 0;
-  transform: translateY(21px);
-  transition: opacity .88s var(--ease) var(--reveal-delay, 0ms),
-    transform .95s var(--ease) var(--reveal-delay, 0ms);
-}
-
-.labudovi-has-appearances [data-labudovi-reveal="ornament"] { transform: translateY(12px) scale(.86); }
-
-.labudovi-has-appearances [data-labudovi-reveal="paper"] { transform: translateY(26px) scale(.984); }
-
-.labudovi-has-appearances [data-labudovi-reveal].labudovi-has-appeared,
-.labudovi-has-appearances [data-labudovi-reveal]:focus-within {
-  opacity: 1;
-  transform: none;
+@keyframes labudovi-section-appear {
+  from { opacity: .78; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
 }
 
 .labudovi-letter-note .labudovi-letter-message { --reveal-delay: 95ms; }
@@ -18126,16 +18080,31 @@ html:has(.ariel-card) {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .labudovi-invitation.labudovi-is-arriving .labudovi-water-wave,
-  .labudovi-invitation.labudovi-is-arriving .labudovi-swan-monogram::before,
-  .labudovi-invitation.labudovi-is-arriving .labudovi-swan-monogram::after,
-  .labudovi-invitation.labudovi-is-arriving .labudovi-swan-monogram .labudovi-monogram-letters span,
-  .labudovi-invitation.labudovi-is-arriving .labudovi-scroll-cue { animation: none; }
-  .labudovi-has-appearances [data-labudovi-reveal] { opacity: 1; transform: none; transition: none; }
+@media (max-width: 700px), (hover: none) and (pointer: coarse) {
+  .labudovi-invitation-details::before,
+  .labudovi-invitation-details::after {
+    background-image:
+      linear-gradient(var(--parchment), transparent 16%, transparent 85%, var(--parchment)),
+      linear-gradient(#eee5d927, #f3e9dc30),
+      var(--writing-desk);
+  }
+
+  .labudovi-countdown-landscape {
+    background-image:
+      linear-gradient(var(--parchment), transparent 20%, transparent 70%, var(--parchment)),
+      radial-gradient(ellipse at 50% 57%, #f6ede1a6 4%, #f3e9dc50 55%, transparent 78%),
+      var(--garden-art);
+    filter: none;
+  }
+
+  .labudovi-invitation-details::before,
+  .labudovi-invitation-details::after,
+  .labudovi-countdown-landscape {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
 }
 
-.labudovi-is-arriving .labudovi-scroll-cue:focus-visible { animation: none; }
 .labudovi-schedule .labudovi-schedule-note { font-size: 1.08rem; }
 .labudovi-section-title + .labudovi-venue { margin-top: 2rem; }
 
