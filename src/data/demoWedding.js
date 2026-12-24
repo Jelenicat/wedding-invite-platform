@@ -14223,6 +14223,7 @@ musicSrc: "/music/matej-18.mp3",
   groomName: "Stefan",
   weddingDate: "27. jun 2027.",
   weddingTime: "15:00",
+  musicSrc: "/music/valerija-marko.mp3",
   venue: "Kira, Velika Plana",
 
   videoSrc: "/videos/wedding-Ena-Aleksa-4.mp4",
