@@ -76,6 +76,7 @@ const adminAccess = {
          "sergije-18":"sergije123",
          "hana-2":"hana123",
          "martina-lakic":"martina123",
+         "katarina-stefan":"katarina123",
      
 };
 

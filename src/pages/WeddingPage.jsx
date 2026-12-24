@@ -115,6 +115,7 @@ import LabudoviIntro from "../components/LabudoviIntro";
 import LabudoviInvitationCard from "../components/LabudoviInvitationCard";
 import PismoIntro from "../components/PismoIntro";
 import PismoInvitationCard from "../components/PismoInvitationCard";
+import EnvelopeFlapVideoSilkPhotoIntro from "../components/EnvelopeFlapVideoSilkPhotoIntro";
 
 import SaveTheDatePetals from "../components/SaveTheDatePetals";
 import SaveTheDateEnvelope from "../components/SaveTheDateEnvelope";
@@ -542,6 +543,12 @@ const TEMPLATE_COMPONENTS = {
     Intro: PismoIntro,
     Invitation: PismoInvitationCard,
   },
+
+  "envelope-flap-video-silk-photo": {
+  Intro: EnvelopeFlapVideoSilkPhotoIntro,
+  Invitation: SilkPhotoInvitationCard,
+ },
+ 
 };
 
 const isObject = (value) =>

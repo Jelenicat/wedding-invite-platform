@@ -14213,6 +14213,84 @@ musicSrc: "/music/matej-18.mp3",
   },
 },
 
+{
+  slug: "katarina-stefan",
+  type: "wedding",
+  template: "envelope-flap-video-silk-photo",
+  script: "latin",
+
+  brideName: "Katarina",
+  groomName: "Stefan",
+  weddingDate: "27. jun 2027.",
+  weddingTime: "15:00",
+  venue: "Kira, Velika Plana",
+
+  videoSrc: "/videos/wedding-Ena-Aleksa-4.mp4",
+  backgroundImage: "/images/invitation-background.jpg",
+
+  details: {
+    envelopeFlap: { hingePercent: 0 },
+    cardBackgroundImage: "/images/invitation-background.jpg",
+    sectionBackgroundImage: "/images/invitation-background.jpg",
+
+    invitationKicker: "Pozivnica za venčanje",
+    nameConnector: "heart",
+    welcomeText:
+      "Sa velikom radošću vas pozivamo da svojim prisustvom ulepšate početak našeg zajedničkog života.",
+
+    dateISO: "2027-06-27T15:00:00+02:00",
+    dateDisplay: "27.06.2027.",
+    events: [
+      { time: "07:00", label: "Skup kod mladoženje", location: "Jasenovo", icon: "gathering" },
+      { time: "08:30", label: "Skup kod mlade", location: "Trnjane", icon: "gathering" },
+      { time: "12:00", label: "Crkveno venčanje", location: "Medveđa", icon: "church" },
+      {
+        time: "15:00",
+        label: "Svečana sala",
+        location: "Kira, Velika Plana",
+        icon: "restaurant",
+        mapLink: "https://www.google.com/maps/search/?api=1&query=Kira%20Velika%20Plana",
+      },
+    ],
+
+    venue: "Kira – Velika Plana",
+    venueDisplayName: "Kira",
+    venueAddress: "Velika Plana",
+    mapLink: "https://www.google.com/maps/search/?api=1&query=Kira%20Velika%20Plana",
+    showDressCode: true,
+    dressCodeNote: "Svečano i elegantno",
+
+    rsvpSubtitle: "Molimo vas da dolazak potvrdite do 30. aprila 2027.",
+    rsvpCloseISO: "2027-05-01T00:00:00+02:00",
+
+    showCalendarButton: true,
+    calendarButtonText: "Dodaj u kalendar",
+    calendarHint: "Otvorite događaj i potvrdite dodavanje u kalendar.",
+
+    theme: {
+      backgroundColor: "#f6f2ef",
+      mainText: "#594a3d",
+      softText: "#67594e",
+      mutedText: "#756659",
+      accent: "#916b47",
+      accentStrong: "#765336",
+      onAccent: "#fffdf9",
+      rsvpButtonText: "#fffdf9",
+      cardPaper: "rgba(255, 253, 251, 0.58)",
+      cardBorder: "rgba(109, 88, 69, 0.22)",
+      cardInnerBorder: "rgba(109, 88, 69, 0.16)",
+      cardPhotoOverlay: "rgba(255, 252, 250, 0.16)",
+      cardPhotoOverlayBottom: "rgba(255, 252, 250, 0.38)",
+      cardShadow: "rgba(88, 68, 51, 0.12)",
+      sectionOverlay: "rgba(250, 246, 242, 0.76)",
+      cardBg: "rgba(255, 253, 251, 0.68)",
+      inputBg: "rgba(255, 253, 251, 0.86)",
+    },
+  },
+},
+
+
+
 
 
   // =========================

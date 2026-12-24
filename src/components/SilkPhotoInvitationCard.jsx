@@ -421,7 +421,7 @@ function SilkPhotoInvitationCard({
     </h3>
 
     <p className="silk-photo-card__location-venue">
-      {details.venue}
+      {details.venueDisplayName || details.venue}
     </p>
 
     {details.venueAddress && (
