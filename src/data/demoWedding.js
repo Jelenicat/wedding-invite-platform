@@ -14279,11 +14279,11 @@ musicSrc: "/music/matej-18.mp3",
   groomName: "Stefan",
   weddingDate: "27. jun 2027.",
   weddingTime: "15:00",
-  musicSrc: "/music/valerija-marko.mp3",
   venue: "Kira, Velika Plana",
 
   videoSrc: "/videos/wedding-Ena-Aleksa-4.mp4",
   backgroundImage: "/images/invitation-background.jpg",
+  musicSrc: "/music/jovana-dusan-1.mp3",
 
   details: {
     envelopeFlap: { hingePercent: 0 },
@@ -14292,18 +14292,20 @@ musicSrc: "/music/matej-18.mp3",
 
     invitationKicker: "Pozivnica za venčanje",
     nameConnector: "heart",
+    welcomeGreeting: "Dragi naši,",
     welcomeText:
-      "Sa velikom radošću vas pozivamo da svojim prisustvom ulepšate početak našeg zajedničkog života.",
+      "sa velikom radošću vas pozivamo da svojim prisustvom ulepšate početak našeg zajedničkog života.",
 
     dateISO: "2027-06-27T15:00:00+02:00",
     dateDisplay: "27.06.2027.",
+    programTitle: "Program dana",
     events: [
       { time: "07:00", label: "Skup kod mladoženje", location: "Jasenovo", icon: "gathering" },
       { time: "08:30", label: "Skup kod mlade", location: "Trnjane", icon: "gathering" },
       { time: "12:00", label: "Crkveno venčanje", location: "Medveđa", icon: "church" },
       {
         time: "15:00",
-        label: "Svečana sala",
+        label: "Svečani ručak",
         location: "Kira, Velika Plana",
         icon: "restaurant",
         mapLink: "https://www.google.com/maps/search/?api=1&query=Kira%20Velika%20Plana",
@@ -14311,15 +14313,26 @@ musicSrc: "/music/matej-18.mp3",
     ],
 
     venue: "Kira – Velika Plana",
+    locationTitle: "Mesto slavlja",
     venueDisplayName: "Kira",
     venueAddress: "Velika Plana",
     mapLink: "https://www.google.com/maps/search/?api=1&query=Kira%20Velika%20Plana",
     showDressCode: true,
     dressCodeNote: "Svečano i elegantno",
+    dressCodeDetail: "Belu boju sačuvajmo za mladu.",
+    guestNote:
+      "Ponesite dobro raspoloženje i udobne cipele za ples.\nZa sve ostalo ćemo se pobrinuti mi.",
 
+    rsvpTitle: "Čekamo vas da zajedno nazdravimo i zaigramo!",
     rsvpSubtitle: "Molimo vas da dolazak potvrdite do 30. aprila 2027.",
     rsvpCloseISO: "2027-05-01T00:00:00+02:00",
 
+    countdownTitle: "Do našeg dana je ostalo…",
+    countdownClosing: {
+      message: "Najlepši deo naše priče je što je delimo sa ljudima koje volimo.",
+      signOff: "S ljubavlju,",
+      initials: "K S",
+    },
     showCalendarButton: true,
     calendarButtonText: "Dodaj u kalendar",
     calendarHint: "Otvorite događaj i potvrdite dodavanje u kalendar.",
@@ -14345,6 +14358,7 @@ musicSrc: "/music/matej-18.mp3",
     },
   },
 },
+
 
 
 

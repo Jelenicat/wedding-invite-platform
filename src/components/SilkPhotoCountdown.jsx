@@ -62,6 +62,7 @@ function SilkPhotoCountdown({
   const [timeLeft, setTimeLeft] = useState(calculateTimeLeft);
   const theme = details.theme || {};
   const showCalendarButton = details.showCalendarButton === true;
+  const { message: closingMessage, signOff, initials } = details.countdownClosing || {};
   const sectionImage =
     details.countdownBackgroundImage ||
     details.sectionBackgroundImage ||
@@ -181,13 +182,23 @@ function SilkPhotoCountdown({
           </p>
         )}
 
-        {timeLeft && (
+        {timeLeft && !closingMessage && (
           <p className="silk-photo-countdown__note">
             {details.countdownNote || t.note}
           </p>
         )}
 
         <CalendarButton />
+
+        {(closingMessage || signOff || initials) && (
+          <footer className="silk-photo-countdown__closing">
+            {closingMessage && (
+              <p className="silk-photo-countdown__closing-message">{closingMessage}</p>
+            )}
+            {signOff && <p className="silk-photo-countdown__sign-off">{signOff}</p>}
+            {initials && <p className="silk-photo-countdown__signature">{initials}</p>}
+          </footer>
+        )}
       </div>
     </motion.section>
   );

@@ -1,9 +1,38 @@
+import { useLayoutEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import SilkPhotoRSVP from "./SilkPhotoRSVP";
 import SilkPhotoCountdown from "./SilkPhotoCountdown";
 import "../styles/card.css";
 
 const CYRILLIC_PATTERN = /[А-Яа-яЉЊЋЂЏђћљњџ]/;
+const KATARINA_STEFAN_REVEAL_SELECTOR = `
+  .silk-photo-card--katarina-stefan :is(
+    .silk-photo-card__kicker,
+    .silk-photo-card__names > span:not([aria-hidden]),
+    .silk-photo-card__greeting,
+    .silk-photo-card__welcome,
+    .silk-photo-card__program-title,
+    .silk-photo-card__timeline-time,
+    .silk-photo-card__timeline-title,
+    p.silk-photo-card__timeline-location,
+    .silk-photo-card__location-box h3,
+    .silk-photo-card__location-venue,
+    .silk-photo-card__location-address,
+    .silk-photo-card__dresscode > h3,
+    .silk-photo-card__dresscode > p,
+    .silk-photo-card__guest-note
+  ),
+  .silk-photo-rsvp--katarina-stefan :is(
+    .silk-photo-section__script,
+    .silk-photo-section__title,
+    .silk-photo-section__subtitle
+  ),
+  .silk-photo-countdown--katarina-stefan :is(
+    .silk-photo-section__script,
+    .silk-photo-section__title,
+    .silk-photo-countdown__closing > p
+  )
+`;
 
 function SilkPhotoInvitationCard({
   brideName,
@@ -17,6 +46,37 @@ function SilkPhotoInvitationCard({
   type = "wedding",
   script = "latin",
 }) {
+  const cardRef = useRef(null);
+
+  useLayoutEffect(() => {
+    if (
+      slug !== "katarina-stefan" ||
+      typeof IntersectionObserver !== "function" ||
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+    ) return;
+
+    const nodes = cardRef.current?.parentElement?.querySelectorAll(KATARINA_STEFAN_REVEAL_SELECTOR);
+    if (!nodes?.length) return;
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(({ isIntersecting, target }) => {
+        if (!isIntersecting) return;
+        target.dataset.silkTextReveal = "shown";
+        observer.unobserve(target);
+      });
+    }, { threshold: 0.16 });
+
+    nodes.forEach((node) => {
+      node.dataset.silkTextReveal = "pending";
+      observer.observe(node);
+    });
+
+    return () => {
+      observer.disconnect();
+      nodes.forEach((node) => node.removeAttribute("data-silk-text-reveal"));
+    };
+  }, [slug]);
+
   const isCyrillic =
     script === "cyrillic" ||
     details.script === "cyrillic" ||
@@ -67,7 +127,10 @@ function SilkPhotoInvitationCard({
     details.showDressCode === true &&
     (details.dressCodeTitle ||
       details.dressCodeNote ||
+      details.dressCodeDetail ||
       details.dressCodePalette?.length > 0);
+
+  const EventHeading = details.programTitle ? "h3" : "h4";
 
   const iconMap = {
     gathering: "/icons/guests.svg",
@@ -270,9 +333,9 @@ function SilkPhotoInvitationCard({
       )}
 
       {event.label && (
-        <h4 className="silk-photo-card__timeline-title">
+        <EventHeading className="silk-photo-card__timeline-title">
           {event.label}
-        </h4>
+        </EventHeading>
       )}
 
       {event.location &&
@@ -296,6 +359,7 @@ function SilkPhotoInvitationCard({
   return (
     <>
       <motion.section
+        ref={cardRef}
         className={`silk-photo-card ${
           isCyrillic
             ? "silk-photo-card--cyrillic"
@@ -334,6 +398,10 @@ function SilkPhotoInvitationCard({
             <span>{safeGroomName}</span>
           </h1>
 
+          {details.welcomeGreeting && (
+            <p className="silk-photo-card__greeting">{details.welcomeGreeting}</p>
+          )}
+
           {details.welcomeText && (
             <p className="silk-photo-card__welcome">
               {details.welcomeText}
@@ -342,6 +410,10 @@ function SilkPhotoInvitationCard({
 
           {renderMiniCalendar(
             details.dateISO,
+          )}
+
+          {timelineItems.length > 0 && details.programTitle && (
+            <h2 className="silk-photo-card__program-title">{details.programTitle}</h2>
           )}
 
           {timelineItems.length > 0 && (
@@ -457,6 +529,10 @@ function SilkPhotoInvitationCard({
                 </p>
               )}
 
+              {details.dressCodeDetail && (
+                <p className="silk-photo-card__dresscode-detail">{details.dressCodeDetail}</p>
+              )}
+
               {details
                 .dressCodePalette
                 ?.length > 0 && (
@@ -483,6 +559,10 @@ function SilkPhotoInvitationCard({
                 </div>
               )}
             </div>
+          )}
+
+          {details.guestNote && (
+            <p className="silk-photo-card__guest-note">{details.guestNote}</p>
           )}
 
           {details.note && (

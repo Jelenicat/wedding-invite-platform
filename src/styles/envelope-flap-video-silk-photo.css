@@ -159,15 +159,36 @@
   animation-delay: 680ms;
 }
 
+.silk-photo-card--katarina-stefan :is(.silk-photo-card__greeting, .silk-photo-card__program-title) {
+  position: relative;
+  z-index: 1;
+  color: var(--silk-photo-accent-strong);
+  font: 400 clamp(1.9rem, 7.5vw, 2.65rem)/1.12 var(--silk-photo-script-font);
+}
+
+.silk-photo-card--katarina-stefan .silk-photo-card__greeting {
+  margin: 22px auto 6px;
+}
+
+.silk-photo-card--katarina-stefan .silk-photo-card__program-title {
+  margin: 25px auto 0;
+}
+
+.silk-photo-card--katarina-stefan .silk-photo-card__program-title + .silk-photo-card__timeline {
+  margin-top: 15px;
+}
+
 .silk-photo-card--katarina-stefan .silk-photo-card__location-box {
   width: min(100%, 18rem);
-  max-width: 18rem;
-  margin: 18px auto 23px;
-  padding: 21px 14px 12px;
-  border: 1px solid var(--silk-photo-inner-border);
-  border-radius: 14px;
-  background: linear-gradient(155deg, rgba(255, 253, 249, 0.72), rgba(251, 245, 238, 0.4));
-  box-shadow: 0 8px 22px rgba(88, 66, 45, 0.06);
+  max-width: none;
+  margin: 22px auto 0;
+  padding: 6px 6px 17px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 .silk-photo-card--katarina-stefan .silk-photo-card__location-box h3,
@@ -182,12 +203,12 @@
 .silk-photo-card--katarina-stefan .silk-photo-card__location-venue {
   margin: 0;
   color: var(--silk-photo-accent-strong);
-  font: italic 400 clamp(2.75rem, 12vw, 3.5rem)/1.05 "Italianno", "Allura", "Cormorant Garamond", Georgia, serif;
+  font: italic 400 clamp(3.05rem, 12vw, 3.9rem)/0.96 "Italianno", "Allura", "Cormorant Garamond", Georgia, serif;
   font-synthesis: none;
 }
 
 .silk-photo-card--katarina-stefan .silk-photo-card__location-box .silk-photo-card__location-address {
-  margin: 1px auto 0;
+  margin: 3px auto 0;
   color: var(--silk-photo-main-text);
   font-size: 1.06rem;
   font-weight: 400;
@@ -196,41 +217,72 @@
   opacity: 1;
 }
 
-.silk-photo-card--katarina-stefan .silk-photo-card__location-box a {
+.silk-photo-card--katarina-stefan .silk-photo-card__location-box a,
+.silk-photo-countdown--katarina-stefan .silk-photo-countdown__calendar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
   box-sizing: border-box;
   min-width: 0;
   min-height: 44px;
   max-width: 100%;
-  margin: 5px 0 0;
-  padding: 4px 10px;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
+  padding: 7px 15px;
+  border: 1px solid rgba(118, 83, 54, 0.3);
+  border-radius: 999px;
+  background: rgba(255, 252, 247, 0.68);
   color: var(--silk-photo-accent-strong);
-  font: 500 0.95rem/1.2 "Cormorant Garamond", Georgia, serif;
-  letter-spacing: 0.04em;
-  text-decoration: underline;
-  text-decoration-color: var(--silk-photo-paper-border);
-  text-underline-offset: 0.3em;
+  font: 600 1rem/1.2 "Cormorant Garamond", Georgia, serif;
+  letter-spacing: 0.025em;
+  text-align: center;
+  text-decoration: none;
   text-transform: none;
 }
 
-.silk-photo-card--katarina-stefan .silk-photo-card__location-box a:hover {
-  transform: none;
-  background: transparent;
-  color: var(--silk-photo-main-text);
-  text-decoration-color: currentColor;
+.silk-photo-card--katarina-stefan .silk-photo-card__location-box a {
+  margin: 11px 0 0;
 }
 
-.silk-photo-card--katarina-stefan .silk-photo-card__location-box a:focus-visible {
+.silk-photo-card--katarina-stefan .silk-photo-card__location-box a::after {
+  content: "";
+  box-sizing: border-box;
+  width: 0.49rem;
+  height: 0.49rem;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+  background: linear-gradient(135deg, transparent 44%, currentColor 45% 54%, transparent 55%);
+}
+
+.silk-photo-card--katarina-stefan .silk-photo-card__location-box a:hover,
+.silk-photo-countdown--katarina-stefan .silk-photo-countdown__calendar button:hover {
+  transform: none;
+  filter: none;
+  background: rgba(238, 227, 214, 0.74);
+  color: var(--silk-photo-main-text);
+}
+
+.silk-photo-card--katarina-stefan .silk-photo-card__location-box a:focus-visible,
+.silk-photo-countdown--katarina-stefan .silk-photo-countdown__calendar button:focus-visible {
   outline: 1px solid var(--silk-photo-accent-strong);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
 .silk-photo-card--katarina-stefan .silk-photo-card__dresscode {
-  max-width: 16rem;
-  margin: 0 auto 4px;
-  padding: 2px 8px 7px;
+  position: relative;
+  max-width: 17rem;
+  margin: 0 auto;
+  padding: 17px 5px 12px;
+}
+
+.silk-photo-card--katarina-stefan .silk-photo-card__dresscode::before,
+.silk-photo-countdown--katarina-stefan .silk-photo-countdown__closing::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  width: 2.15rem;
+  height: 1px;
+  margin-inline: auto;
+  background: rgba(118, 83, 54, 0.36);
 }
 
 .silk-photo-card--katarina-stefan .silk-photo-card__dresscode > p {
@@ -240,6 +292,189 @@
   font-style: italic;
   font-weight: 400;
   line-height: 1.25;
+}
+
+.silk-photo-card--katarina-stefan .silk-photo-card__dresscode > .silk-photo-card__dresscode-detail {
+  margin-top: 6px;
+  color: var(--silk-photo-soft-text);
+  font-size: 1rem;
+  font-style: normal;
+  line-height: 1.4;
+}
+
+.silk-photo-card--katarina-stefan .silk-photo-card__guest-note {
+  position: relative;
+  z-index: 1;
+  max-width: 18.7rem;
+  margin: 5px auto 2px;
+  padding: 12px 14px 13px;
+  border-radius: 8px;
+  background: rgba(251, 247, 240, 0.58);
+  box-shadow: inset 0 1px 0 rgba(118, 83, 54, 0.15);
+  color: var(--silk-photo-soft-text);
+  font: 400 1.08rem/1.46 "Cormorant Garamond", Georgia, serif;
+  white-space: pre-line;
+  text-wrap: pretty;
+}
+
+.silk-photo-rsvp--katarina-stefan,
+.silk-photo-countdown--katarina-stefan,
+.silk-photo-rsvp--katarina-stefan .silk-photo-rsvp__shell,
+.silk-photo-countdown--katarina-stefan .silk-photo-countdown__shell {
+  box-sizing: border-box;
+}
+
+.silk-photo-rsvp--katarina-stefan .silk-photo-section__title {
+  max-width: 24rem;
+  margin-inline: auto;
+  text-wrap: balance;
+}
+
+.silk-photo-countdown--katarina-stefan .silk-photo-countdown__shell {
+  max-width: 35rem;
+  padding: clamp(1.8rem, 6.5vw, 3rem) clamp(0.85rem, 4.4vw, 2.25rem) clamp(1.35rem, 5vw, 2.4rem);
+  border: 1px solid var(--silk-photo-light-border);
+  border-radius: 1rem;
+  background: linear-gradient(156deg, rgba(255, 253, 249, 0.87), rgba(252, 248, 241, 0.74));
+  box-shadow: 0 14px 34px rgba(88, 66, 45, 0.075);
+}
+
+.silk-photo-countdown--katarina-stefan .silk-photo-section__script {
+  margin-bottom: 10px;
+  font: 600 0.78rem/1.25 "Cormorant Garamond", Georgia, serif;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+}
+
+.silk-photo-countdown--katarina-stefan .silk-photo-section__title {
+  font-size: clamp(1.65rem, 6.5vw, 2.25rem);
+  font-style: italic;
+  text-wrap: balance;
+}
+
+.silk-photo-countdown--katarina-stefan .silk-photo-section__ornament {
+  display: none;
+}
+
+.silk-photo-countdown--katarina-stefan .silk-photo-countdown__grid {
+  max-width: 24rem;
+  margin: 23px auto 0;
+  gap: 0;
+  border: 0;
+  background: transparent;
+}
+
+.silk-photo-countdown--katarina-stefan .silk-photo-countdown__item {
+  position: relative;
+  min-width: 0;
+  padding: 2px 2px 4px;
+  background: transparent;
+}
+
+.silk-photo-countdown--katarina-stefan .silk-photo-countdown__item + .silk-photo-countdown__item::before {
+  content: "";
+  position: absolute;
+  inset-block: 9px 7px;
+  inset-inline-start: 0;
+  width: 1px;
+  background: var(--silk-photo-light-border);
+}
+
+.silk-photo-countdown--katarina-stefan .silk-photo-countdown__item strong {
+  font-size: clamp(1.65rem, 8vw, 3.1rem);
+  font-weight: 400;
+  line-height: 1.05;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.silk-photo-countdown--katarina-stefan .silk-photo-countdown__item span {
+  margin-top: 5px;
+  font-size: clamp(0.75rem, 2.9vw, 0.92rem);
+  line-height: 1.2;
+  letter-spacing: 0.025em;
+}
+
+.silk-photo-countdown--katarina-stefan .silk-photo-countdown__calendar {
+  margin-top: 19px;
+}
+
+.silk-photo-countdown--katarina-stefan .silk-photo-countdown__calendar button > span {
+  position: relative;
+  flex: 0 0 0.72rem;
+  box-sizing: border-box;
+  width: 0.72rem;
+  height: 0.68rem;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  font-size: 0;
+}
+
+.silk-photo-countdown--katarina-stefan .silk-photo-countdown__calendar button > span::before {
+  content: "";
+  position: absolute;
+  inset: 2px 0 auto;
+  border-top: 1px solid currentColor;
+}
+
+.silk-photo-countdown--katarina-stefan .silk-photo-countdown__calendar p {
+  max-width: 15.5rem;
+  margin: 7px auto 0;
+  font-size: 0.92rem;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.silk-photo-countdown--katarina-stefan .silk-photo-countdown__closing {
+  position: relative;
+  max-width: 20.5rem;
+  margin: 22px auto 0;
+  padding-top: 15px;
+  text-align: center;
+}
+
+.silk-photo-countdown--katarina-stefan .silk-photo-countdown__closing-message {
+  margin: 0 auto 13px;
+  color: var(--silk-photo-main-text);
+  font: italic 400 clamp(1.12rem, 4.8vw, 1.36rem)/1.46 "Cormorant Garamond", Georgia, serif;
+  text-wrap: balance;
+}
+
+.silk-photo-countdown--katarina-stefan .silk-photo-countdown__sign-off {
+  margin: 0 0 5px;
+  color: var(--silk-photo-accent-strong);
+  font: 400 clamp(1.72rem, 6vw, 2.25rem)/1.1 "Allura", "Italianno", "Cormorant Garamond", Georgia, serif;
+}
+
+.silk-photo-countdown--katarina-stefan .silk-photo-countdown__signature {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  aspect-ratio: 800 / 1268;
+  margin: 0 auto;
+  background: url("/images/katarina-stefan/monogram-frame.webp") center / contain no-repeat;
+  color: #927054;
+  font: 400 1.34rem/1 "Cormorant Garamond", Georgia, serif;
+  letter-spacing: 0.025em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-silk-text-reveal="pending"] {
+    opacity: 0 !important;
+  }
+
+  [data-silk-text-reveal="shown"] {
+    animation: silk-photo-katarina-text-in 780ms cubic-bezier(0.3, 0.12, 0.35, 1) backwards;
+  }
+
+  .silk-photo-card--katarina-stefan .silk-photo-card__names > [data-silk-text-reveal="shown"]:last-child,
+  .silk-photo-countdown--katarina-stefan .silk-photo-countdown__signature[data-silk-text-reveal="shown"] {
+    animation-delay: 110ms;
+  }
+}
+
+@keyframes silk-photo-katarina-text-in {
+  from { clip-path: inset(-0.42em calc(100% + 0.34em) -0.42em -0.34em); }
+  to { clip-path: inset(-0.42em -0.34em -0.42em -0.34em); }
 }
 
 @keyframes flap-video-silk-photo-veil {
@@ -263,8 +498,8 @@
 }
 
 @keyframes flap-video-silk-photo-letter-in {
-  from { opacity: 0; transform: translate(-50%, -50%) translateY(7px); }
-  to { opacity: 1; transform: translate(-50%, -50%); }
+  from { opacity: 0; clip-path: inset(-0.24em calc(100% + 0.24em) -0.24em -0.24em); }
+  to { opacity: 1; clip-path: inset(-0.24em -0.24em -0.24em -0.24em); }
 }
 
 @media (prefers-reduced-motion: reduce) {
