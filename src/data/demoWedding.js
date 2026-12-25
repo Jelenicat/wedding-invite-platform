@@ -7658,6 +7658,62 @@ musicSrc: "/music/mina-dragan.mp3",
 },
 
 
+// Ubaci ovaj objekat u postojeći niz demoWedding.
+{
+  slug: "biserna-demo",
+  type: "wedding",
+  template: "biserna",
+  script: "latin",
+
+  groomName: "Oskar",
+  brideName: "Marija",
+  weddingDate: "25. decembar 2027.",
+  weddingTime: "16:00",
+  venue: "Metropol Palace, Beograd",
+  image: "/images/biserna/portrait.webp",
+  musicSrc: "/music/biserna.mp3",
+
+  details: {
+    dateISO: "2027-12-25T16:00:00+01:00",
+    welcomeText:
+      "Ima dana koje želimo zauvek da pamtimo. Ovo je jedan od njih. Podelite sa nama radost našeg venčanja!",
+    locationName: "Metropol Palace",
+    locationAddress: "Beograd",
+    showLocationButton: true,
+    locationButtonText: "Na mapi",
+    locationButtonLink: "https://www.google.com/maps/search/?api=1&query=Metropol+Palace+Beograd",
+
+    events: [
+      { time: "15:00", label: "Okupljanje gostiju" },
+      { time: "16:00", label: "Ceremonija" },
+      { time: "17:30", label: "Svečana večera" },
+    ],
+
+    showDressCode: true,
+    dressCodeTitle: "Stil odevanja",
+    dressCodeNote: "Biće nam drago da boje naše večeri ponesete i u svojim odevnim kombinacijama.",
+    dressCodePalette: ["#5b1934", "#6d2543", "#987b64", "#b3a098", "#d9c8c8"],
+
+    biserna: {
+      venueTitle: "METROPOL",
+      venueLabel: "Restoran",
+      contactName: "Anastasija",
+      contactText:
+        "Za pitanja o organizaciji ili detaljima na dan venčanja, obratite se našoj organizatorki. Rado će vam pomoći.",
+      contactEmail: "organizacija@example.com",
+      paletteLabels: ["Duboka bordo", "Šljiva", "Topla bronza", "Svetla sivosmeđa", "Biserno roze"],
+    },
+
+    rsvpOptions: {
+      demoMode: true,
+      deadlineLabel: "28. 11. 2027.",
+      deadlineDate: "2027-11-28",
+      closesAt: "2027-11-29T00:00:00+01:00",
+      maxGuests: 4,
+    },
+  },
+},
+
 
 
 // =========================

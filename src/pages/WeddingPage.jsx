@@ -116,6 +116,8 @@ import LabudoviInvitationCard from "../components/LabudoviInvitationCard";
 import PismoIntro from "../components/PismoIntro";
 import PismoInvitationCard from "../components/PismoInvitationCard";
 import EnvelopeFlapVideoSilkPhotoIntro from "../components/EnvelopeFlapVideoSilkPhotoIntro";
+import BisernaIntro from "../components/BisernaIntro";
+import BisernaInvitationCard from "../components/BisernaInvitationCard";
 
 import SaveTheDatePetals from "../components/SaveTheDatePetals";
 import SaveTheDateEnvelope from "../components/SaveTheDateEnvelope";
@@ -548,6 +550,11 @@ const TEMPLATE_COMPONENTS = {
   Intro: EnvelopeFlapVideoSilkPhotoIntro,
   Invitation: SilkPhotoInvitationCard,
  },
+
+   "biserna": {
+    Intro: BisernaIntro,
+    Invitation: BisernaInvitationCard,
+  },
  
 };
 
@@ -1449,6 +1456,18 @@ if (templateKey === "photo-zoom-minimal") {
       </div>
     );
   }
+
+    if (templateKey === "biserna") {
+    return (
+      <div key={slug} className="wedding-page wedding-page--biserna">
+        {audioNode}
+        <IntroComponent {...introProps} audioRef={audioRef}>
+          <InvitationComponent {...invitationProps} />
+        </IntroComponent>
+      </div>
+    );
+  }
+  
   if (templateKey === "labudovi") {
     return (
       <div className="wedding-page wedding-page--labudovi">

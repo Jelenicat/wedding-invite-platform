@@ -8319,3 +8319,280 @@ button.bno-button-outline svg.bno-arrow path {
 .pismo-form-error { color: #762d22; text-align: center; font: 400 .83rem/1.3 var(--sans); }
 /* Kraj dodatka Pismo */
 
+/* Biserna. Nalepiti na kraj src/styles/newrsvp.css. */
+
+.biserna .biserna-ticket.biserna-reply {
+  min-height: 535px;
+  margin-top: clamp(4.6rem, 20vw, 7rem);
+  padding-inline: clamp(1.55rem, 7vw, 3.3rem);
+  padding-bottom: clamp(3.6rem, 14vw, 5rem);
+}
+
+.biserna .biserna-reply-form {
+  display: grid;
+  gap: 1.2rem;
+  width: min(100%, 370px);
+  margin: 1.85rem auto 0;
+  text-align: left;
+}
+
+.biserna .biserna-field { display: grid; gap: .35rem; }
+
+.biserna .biserna-field label,
+.biserna .biserna-reply-form legend,
+.biserna .biserna-field__note {
+  color: var(--muted);
+  font: 400 .65rem/1.45 var(--sans);
+  letter-spacing: .065em;
+  text-transform: uppercase;
+}
+
+.biserna .biserna-field input {
+  width: 100%;
+  min-height: 42px;
+  padding: .44rem 0 .3rem;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  color: var(--ink);
+  background: transparent;
+  font: 400 1rem/1.4 var(--sans);
+}
+
+.biserna .biserna-field input::placeholder { color: #7f6f70; font: 400 .75rem var(--sans); }
+.biserna .biserna-reply-form fieldset { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+.biserna .biserna-reply-form legend { margin-bottom: .45rem; }
+
+.biserna .biserna-reply-choice {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 37px;
+  color: #58494c;
+  cursor: pointer;
+}
+
+.biserna .biserna-reply-choice input {
+  appearance: none;
+  display: grid;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin: 0;
+  border: 1px solid #9c878f;
+  border-radius: 1px;
+  background: #fff6f162;
+  place-items: center;
+}
+
+.biserna .biserna-reply-choice input:checked {
+  border-color: var(--wine-light);
+  background: var(--wine-light);
+}
+
+.biserna .biserna-reply-choice input:checked::before {
+  width: 8px;
+  height: 5px;
+  border-left: 1.5px solid #fff;
+  border-bottom: 1.5px solid #fff;
+  transform: translateY(-1px) rotate(-45deg);
+  content: "";
+}
+
+.biserna .biserna-stepper {
+  display: inline-grid;
+  width: max-content;
+  grid-template-columns: 44px minmax(42px, auto) 44px;
+  min-height: 43px;
+  border: 1px solid #aa989587;
+  border-radius: 99px;
+  background: #fffafa50;
+}
+
+.biserna .biserna-stepper button,
+.biserna .biserna-stepper output {
+  display: grid;
+  place-items: center;
+  padding: 0 .25rem;
+  border: 0;
+  border-radius: 99px;
+  background: transparent;
+  font: 400 .9rem/1 var(--sans);
+}
+
+.biserna .biserna-stepper button[disabled] { opacity: .45; cursor: default; }
+.biserna .biserna-stepper button:hover:not([disabled]) { background: #e9dcd990; }
+
+.biserna .biserna-submit-area {
+  display: grid;
+  justify-items: center;
+  gap: .7rem;
+  text-align: center;
+}
+
+.biserna .biserna-preview-note {
+  max-width: 29ch;
+  color: var(--muted);
+  font: 400 .67rem/1.45 var(--sans);
+  text-wrap: balance;
+}
+
+.biserna .biserna-reply-result {
+  display: grid;
+  gap: .9rem;
+  justify-items: center;
+  margin-top: 1.65rem;
+  color: var(--wine-light);
+  font-size: 1.45rem;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.biserna .biserna-reply-result .biserna-pill { margin-top: .35rem; }
+
+.biserna .biserna-reply-closed { margin-top: 1.4rem; }
+.biserna .biserna-reply-error { color: var(--wine-light); }
+.biserna .biserna-reply-form .biserna-pill:disabled {
+  cursor: default;
+  opacity: .62;
+}
+
+/* Biserna. Nalepiti na kraj src/styles/newrsvp.css. */
+
+.biserna .biserna-ticket.biserna-reply {
+  min-height: 535px;
+  margin-top: clamp(4.6rem, 20vw, 7rem);
+  padding-inline: clamp(1.55rem, 7vw, 3.3rem);
+  padding-bottom: clamp(3.6rem, 14vw, 5rem);
+}
+
+.biserna .biserna-reply-form {
+  display: grid;
+  gap: 1.2rem;
+  width: min(100%, 370px);
+  margin: 1.85rem auto 0;
+  text-align: left;
+}
+
+.biserna .biserna-field { display: grid; gap: .35rem; }
+
+.biserna .biserna-field label,
+.biserna .biserna-reply-form legend,
+.biserna .biserna-field__note {
+  color: var(--muted);
+  font: 400 .65rem/1.45 var(--sans);
+  letter-spacing: .065em;
+  text-transform: uppercase;
+}
+
+.biserna .biserna-field input {
+  width: 100%;
+  min-height: 42px;
+  padding: .44rem 0 .3rem;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  color: var(--ink);
+  background: transparent;
+  font: 400 1rem/1.4 var(--sans);
+}
+
+.biserna .biserna-field input::placeholder { color: #7f6f70; font: 400 .75rem var(--sans); }
+.biserna .biserna-reply-form fieldset { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+.biserna .biserna-reply-form legend { margin-bottom: .45rem; }
+
+.biserna .biserna-reply-choice {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 37px;
+  color: #58494c;
+  cursor: pointer;
+}
+
+.biserna .biserna-reply-choice input {
+  appearance: none;
+  display: grid;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin: 0;
+  border: 1px solid #9c878f;
+  border-radius: 1px;
+  background: #fff6f162;
+  place-items: center;
+}
+
+.biserna .biserna-reply-choice input:checked {
+  border-color: var(--wine-light);
+  background: var(--wine-light);
+}
+
+.biserna .biserna-reply-choice input:checked::before {
+  width: 8px;
+  height: 5px;
+  border-left: 1.5px solid #fff;
+  border-bottom: 1.5px solid #fff;
+  transform: translateY(-1px) rotate(-45deg);
+  content: "";
+}
+
+.biserna .biserna-stepper {
+  display: inline-grid;
+  width: max-content;
+  grid-template-columns: 44px minmax(42px, auto) 44px;
+  min-height: 43px;
+  border: 1px solid #aa989587;
+  border-radius: 99px;
+  background: #fffafa50;
+}
+
+.biserna .biserna-stepper button,
+.biserna .biserna-stepper output {
+  display: grid;
+  place-items: center;
+  padding: 0 .25rem;
+  border: 0;
+  border-radius: 99px;
+  background: transparent;
+  font: 400 .9rem/1 var(--sans);
+}
+
+.biserna .biserna-stepper button[disabled] { opacity: .45; cursor: default; }
+.biserna .biserna-stepper button:hover:not([disabled]) { background: #e9dcd990; }
+
+.biserna .biserna-submit-area {
+  display: grid;
+  justify-items: center;
+  gap: .7rem;
+  text-align: center;
+}
+
+.biserna .biserna-preview-note {
+  max-width: 29ch;
+  color: var(--muted);
+  font: 400 .67rem/1.45 var(--sans);
+  text-wrap: balance;
+}
+
+.biserna .biserna-reply-result {
+  display: grid;
+  gap: .9rem;
+  justify-items: center;
+  margin-top: 1.65rem;
+  color: var(--wine-light);
+  font-size: 1.45rem;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.biserna .biserna-reply-result .biserna-pill { margin-top: .35rem; }
+
+.biserna .biserna-reply-closed { margin-top: 1.4rem; }
+.biserna .biserna-reply-error { color: var(--wine-light); }
+.biserna .biserna-reply-form .biserna-pill:disabled {
+  cursor: default;
+  opacity: .62;
+}
+
+

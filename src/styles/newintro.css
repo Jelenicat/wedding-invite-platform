@@ -9058,3 +9058,495 @@ html.pismo-envelope-lock, html.pismo-envelope-lock body { overflow: hidden; over
     }
   }
 }
+
+/* Biserna. Nalepiti na kraj src/styles/newintro.css. */
+
+.wedding-page.wedding-page--biserna {
+  width: 100%;
+  min-height: 100svh;
+  margin: 0;
+  padding: 0;
+}
+
+html:has(.wedding-page--biserna) { scroll-behavior: smooth; }
+
+html.biserna-envelope-locked,
+html.biserna-envelope-locked body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.biserna {
+  color-scheme: light;
+  --paper: #f8f5f3;
+  --ink: #392a2c;
+  --muted: #65595a;
+  --wine-light: #4d1427;
+  --line: #aa9895;
+  --serif: "LumiereSerif", Georgia, serif;
+  --sans: "LumiereSans", Arial, sans-serif;
+  --page-width: 570px;
+  --ease: cubic-bezier(.22, .72, .22, 1);
+  --lace-art: url("/images/biserna/organza-trim.webp");
+  --mini-bow: url("/images/biserna/pearl-bow.webp");
+  --sash-art: url("/images/biserna/sash.webp");
+  --bow-aspect: 768 / 1024;
+  --bow-knot: 20.833333%;
+  --sash-height: 49.5%;
+  --sash-pivot: 48.4%;
+  min-height: 100svh;
+  color: var(--ink);
+  background: radial-gradient(ellipse at 50% 4%, #f3eae6, #e5dad5 84%);
+  font: 1rem/1.5 var(--serif);
+  -webkit-text-size-adjust: 100%;
+}
+
+.biserna *,
+.biserna *::before,
+.biserna *::after { box-sizing: border-box; }
+.biserna [hidden] { display: none !important; }
+
+.biserna button,
+.biserna input { font: inherit; }
+.biserna button,
+.biserna a { -webkit-tap-highlight-color: transparent; }
+.biserna button { color: inherit; cursor: pointer; }
+.biserna a { color: inherit; }
+.biserna :focus-visible { outline: 2px solid #80586b; outline-offset: 4px; }
+.biserna :focus:not(:focus-visible) { outline: none; }
+.biserna h1,
+.biserna h2,
+.biserna p { margin: 0; }
+.biserna h1,
+.biserna h2 { font-weight: 400; }
+.biserna img { display: block; max-width: 100%; }
+
+.biserna .biserna-surface {
+  width: min(100%, var(--page-width));
+  min-height: 100svh;
+  margin-inline: auto;
+  background:
+    radial-gradient(ellipse at 0 68%, #e8dbcf4d 0, transparent 49%),
+    radial-gradient(ellipse at 94% 24%, #f1e5df82 0, transparent 37%),
+    var(--paper);
+  box-shadow: 0 0 75px #38212114;
+}
+
+.biserna.biserna-is-sealed .biserna-surface {
+  position: fixed;
+  inset: 0 0 auto;
+}
+
+.biserna .biserna-envelope {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+
+.biserna .biserna-envelope__window {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, var(--page-width));
+  height: 100%;
+  margin-inline: auto;
+  overflow: hidden;
+}
+
+.biserna .biserna-envelope__lining {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(111deg, #f5efec, #fbf8f6 48%, #f5eeec);
+  pointer-events: none;
+}
+
+.biserna .biserna-door {
+  position: absolute;
+  inset-block: 0;
+  width: calc(50% + .55px);
+  background:
+    radial-gradient(ellipse at 23% 31%, #fffcfc77, transparent 71%),
+    linear-gradient(138deg, #f1e8e7, #f8f2f0 58%, #f0e8e9);
+}
+
+.biserna .biserna-door--left {
+  inset-inline-start: 0;
+  box-shadow: inset -1px 0 0 #907b7c53, inset -8px 0 14px -15px #4e323b;
+}
+
+.biserna .biserna-door--right {
+  inset-inline-end: 0;
+  box-shadow: inset 1px 0 #92818262, inset 5px 0 14px -15px #624951;
+}
+
+.biserna .biserna-door__ribbon {
+  position: absolute;
+  top: var(--sash-height);
+  left: 0;
+  width: calc(100% + 3px);
+  height: clamp(102px, 50vw, 282px);
+  background: var(--sash-art) left center / 100% 100% no-repeat;
+  transform: translateY(calc(var(--sash-drop, 0px) - var(--sash-pivot)));
+}
+
+.biserna .biserna-door--right .biserna-door__ribbon {
+  left: auto;
+  right: 0;
+  transform: translateY(calc(var(--sash-drop, 0px) - var(--sash-pivot))) scaleX(-1);
+}
+
+.biserna .biserna-envelope__bow {
+  position: absolute;
+  z-index: 1;
+  top: var(--sash-height);
+  left: 50%;
+  width: min(124.2%, 702px);
+  max-width: none;
+  height: auto;
+  aspect-ratio: var(--bow-aspect);
+  transform: translate(-50%, calc(-1 * var(--bow-knot)));
+  pointer-events: none;
+}
+
+.biserna .biserna-envelope__silk {
+  position: absolute;
+  z-index: 1;
+  inset: 22% 0 0;
+  width: 100%;
+  height: 78%;
+  pointer-events: none;
+}
+
+.biserna .biserna-envelope__open {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+
+.biserna .biserna-envelope__open:focus-visible { outline-offset: -6px; }
+
+.biserna .biserna-envelope__hint {
+  position: absolute;
+  top: 70.5%;
+  left: 50%;
+  width: 13ch;
+  color: #34262a;
+  text-shadow: 0 0 5px #fffc;
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+.biserna .biserna-micro {
+  font: 400 .64rem/1.52 var(--sans);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.biserna .biserna-is-opening .biserna-envelope__open {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .26s ease-out;
+}
+
+.biserna .biserna-is-opening .biserna-door { will-change: transform; }
+.biserna .biserna-is-opening .biserna-door__ribbon { will-change: transform; }
+.biserna .biserna-is-opening .biserna-envelope__silk { will-change: transform; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .biserna .biserna-is-unwrapped .biserna-hero__bow { animation: biserna-reveal-cover .53s var(--ease) both; }
+  .biserna .biserna-is-unwrapped .biserna-portrait { animation: biserna-reveal-cover .72s .14s var(--ease) both; }
+  .biserna .biserna-is-unwrapped :is(#biserna-names, .biserna-hero__date, .biserna-hero__direction) {
+    animation: biserna-reveal-cover .52s .34s var(--ease) both;
+  }
+
+  @keyframes biserna-reveal-cover {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+
+.biserna .biserna-tools {
+  position: fixed;
+  inset-block-start: max(12px, env(safe-area-inset-top, 0px));
+  inset-inline-start: 50%;
+  z-index: 5;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  width: min(100%, var(--page-width));
+  padding-inline: max(12px, env(safe-area-inset-left, 0px)) max(12px, env(safe-area-inset-right, 0px));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.biserna .biserna-tools > * { pointer-events: auto; }
+.biserna.biserna-is-sealed .biserna-tools { visibility: hidden; }
+
+.biserna .biserna-sound-toggle {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #fff9;
+  border-radius: 50%;
+  color: #4e3c42;
+  background: #fffaf7eb;
+  box-shadow: 0 2px 8px #694b5215, inset 0 1px #fff;
+}
+
+.biserna .biserna-sound-toggle svg { width: 17px; height: 17px; }
+
+@media (max-height: 650px) {
+  .biserna .biserna-envelope__bow { width: min(124.2%, 702px, 57.6svh); }
+}
+
+.biserna .biserna-envelope__open:disabled { cursor: default; }
+
+@media (min-width: 620px) {
+  .biserna .biserna-envelope__hint { top: 73%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.wedding-page--biserna) { scroll-behavior: auto; }
+  .biserna *,
+  .biserna *::before,
+  .biserna *::after { animation: none !important; transition: none !important; }
+}
+
+/* Biserna. Nalepiti na kraj src/styles/newintro.css. */
+
+.wedding-page.wedding-page--biserna {
+  width: 100%;
+  min-height: 100svh;
+  margin: 0;
+  padding: 0;
+}
+
+html:has(.wedding-page--biserna) { scroll-behavior: smooth; }
+
+html.biserna-envelope-locked,
+html.biserna-envelope-locked body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.biserna {
+  color-scheme: light;
+  --paper: #f8f5f3;
+  --ink: #392a2c;
+  --muted: #65595a;
+  --wine-light: #4d1427;
+  --line: #aa9895;
+  --serif: "LumiereSerif", Georgia, serif;
+  --sans: "LumiereSans", Arial, sans-serif;
+  --page-width: 570px;
+  --ease: cubic-bezier(.22, .72, .22, 1);
+  --lace-art: url("/images/biserna/organza-trim.webp");
+  --mini-bow: url("/images/biserna/pearl-bow.webp");
+  --sash-art: url("/images/biserna/sash.webp");
+  --bow-aspect: 768 / 1024;
+  --bow-knot: 20.833333%;
+  --sash-height: 49.5%;
+  --sash-pivot: 48.4%;
+  min-height: 100svh;
+  color: var(--ink);
+  background: radial-gradient(ellipse at 50% 4%, #f3eae6, #e5dad5 84%);
+  font: 1rem/1.5 var(--serif);
+  -webkit-text-size-adjust: 100%;
+}
+
+.biserna *,
+.biserna *::before,
+.biserna *::after { box-sizing: border-box; }
+.biserna [hidden] { display: none !important; }
+
+.biserna button,
+.biserna input { font: inherit; }
+.biserna button,
+.biserna a { -webkit-tap-highlight-color: transparent; }
+.biserna button { color: inherit; cursor: pointer; }
+.biserna a { color: inherit; }
+.biserna :focus-visible { outline: 2px solid #80586b; outline-offset: 4px; }
+.biserna :focus:not(:focus-visible) { outline: none; }
+.biserna h1,
+.biserna h2,
+.biserna p { margin: 0; }
+.biserna h1,
+.biserna h2 { font-weight: 400; }
+.biserna img { display: block; max-width: 100%; }
+
+.biserna .biserna-surface {
+  width: min(100%, var(--page-width));
+  min-height: 100svh;
+  margin-inline: auto;
+  background:
+    radial-gradient(ellipse at 0 68%, #e8dbcf4d 0, transparent 49%),
+    radial-gradient(ellipse at 94% 24%, #f1e5df82 0, transparent 37%),
+    var(--paper);
+  box-shadow: 0 0 75px #38212114;
+}
+
+.biserna.biserna-is-sealed .biserna-surface {
+  position: fixed;
+  inset: 0 0 auto;
+}
+
+.biserna .biserna-envelope {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+
+.biserna .biserna-envelope__window {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, var(--page-width));
+  height: 100%;
+  margin-inline: auto;
+  overflow: hidden;
+}
+
+.biserna .biserna-envelope__lining {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(111deg, #f5efec, #fbf8f6 48%, #f5eeec);
+  pointer-events: none;
+}
+
+.biserna .biserna-door {
+  position: absolute;
+  inset-block: 0;
+  width: calc(50% + .55px);
+  background:
+    radial-gradient(ellipse at 23% 31%, #fffcfc77, transparent 71%),
+    linear-gradient(138deg, #f1e8e7, #f8f2f0 58%, #f0e8e9);
+}
+
+.biserna .biserna-door--left {
+  inset-inline-start: 0;
+  box-shadow: inset -1px 0 0 #907b7c53, inset -8px 0 14px -15px #4e323b;
+}
+
+.biserna .biserna-door--right {
+  inset-inline-end: 0;
+  box-shadow: inset 1px 0 #92818262, inset 5px 0 14px -15px #624951;
+}
+
+.biserna .biserna-door__ribbon {
+  position: absolute;
+  top: var(--sash-height);
+  left: 0;
+  width: calc(100% + 3px);
+  height: clamp(102px, 50vw, 282px);
+  background: var(--sash-art) left center / 100% 100% no-repeat;
+  transform: translateY(calc(var(--sash-drop, 0px) - var(--sash-pivot)));
+}
+
+.biserna .biserna-door--right .biserna-door__ribbon {
+  left: auto;
+  right: 0;
+  transform: translateY(calc(var(--sash-drop, 0px) - var(--sash-pivot))) scaleX(-1);
+}
+
+.biserna .biserna-envelope__bow {
+  position: absolute;
+  z-index: 1;
+  top: var(--sash-height);
+  left: 50%;
+  width: min(124.2%, 702px);
+  max-width: none;
+  height: auto;
+  aspect-ratio: var(--bow-aspect);
+  transform: translate(-50%, calc(-1 * var(--bow-knot)));
+  pointer-events: none;
+}
+
+.biserna .biserna-envelope__silk {
+  position: absolute;
+  z-index: 1;
+  inset: 22% 0 0;
+  width: 100%;
+  height: 78%;
+  pointer-events: none;
+}
+
+.biserna .biserna-envelope__open {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+
+.biserna .biserna-envelope__open:focus-visible { outline-offset: -6px; }
+
+.biserna .biserna-micro {
+  font: 400 .64rem/1.52 var(--sans);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.biserna .biserna-is-opening .biserna-envelope__open {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .26s ease-out;
+}
+
+.biserna .biserna-is-opening .biserna-door { will-change: transform; }
+.biserna .biserna-is-opening .biserna-door__ribbon { will-change: transform; }
+.biserna .biserna-is-opening .biserna-envelope__silk { will-change: transform; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .biserna .biserna-is-unwrapped .biserna-hero__bow { animation: biserna-bow-arrive .72s var(--ease) backwards; }
+  .biserna .biserna-is-unwrapped .biserna-portrait { animation: biserna-photo-arrive .87s .10s var(--ease) backwards; }
+  .biserna .biserna-is-unwrapped .biserna-portrait__mat::after { animation: biserna-glint 1.05s .43s ease-out; }
+  .biserna .biserna-is-unwrapped #biserna-names { animation: biserna-rise .69s .24s var(--ease) backwards; }
+  .biserna .biserna-is-unwrapped .biserna-hero__date { animation: biserna-rise .63s .36s var(--ease) backwards; }
+  .biserna .biserna-is-unwrapped .biserna-hero__direction { animation: biserna-rise .63s .48s var(--ease) backwards; }
+  .biserna .biserna-is-unwrapped .biserna-hero__arrow { animation: biserna-cue 1.05s 1.05s ease-in-out 2; }
+
+  @keyframes biserna-bow-arrive {
+    from { opacity: .48; transform: translateY(-12px) scale(.94); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @keyframes biserna-photo-arrive {
+    from { opacity: .57; transform: translateY(15px) scale(.965); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @keyframes biserna-glint {
+    from { opacity: 0; transform: translateX(-95%); }
+    22%, 70% { opacity: .58; }
+    to { opacity: 0; transform: translateX(95%); }
+  }
+
+  @keyframes biserna-cue {
+    from, to { transform: rotate(45deg); }
+    50% { transform: translateY(5px) rotate(45deg); }
+  }
+}
+
+@media (max-height: 650px) {
+  .biserna .biserna-envelope__bow { width: min(124.2%, 702px, 57.6svh); }
+}
+
+.biserna .biserna-envelope__open:disabled { cursor: default; }
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.wedding-page--biserna) { scroll-behavior: auto; }
+  .biserna *,
+  .biserna *::before,
+  .biserna *::after { animation: none !important; transition: none !important; }
+}
+
