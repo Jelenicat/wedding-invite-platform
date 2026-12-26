@@ -295,8 +295,7 @@
   padding: 17px 5px 12px;
 }
 
-.silk-photo-card--katarina-stefan .silk-photo-card__dresscode::before,
-.silk-photo-countdown--katarina-stefan .silk-photo-countdown__closing::before {
+.silk-photo-card--katarina-stefan .silk-photo-card__dresscode::before {
   content: "";
   position: absolute;
   inset: 0 0 auto;
@@ -441,19 +440,13 @@
   border-top: 1px solid currentColor;
 }
 
-.silk-photo-countdown--katarina-stefan .silk-photo-countdown__calendar p {
-  max-width: 15.5rem;
-  margin: 7px auto 0;
-  font-size: 0.92rem;
-  line-height: 1.35;
-  text-wrap: balance;
+.silk-photo-countdown--katarina-stefan .silk-photo-countdown__calendar > p {
+  display: none;
 }
 
 .silk-photo-countdown--katarina-stefan .silk-photo-countdown__closing {
-  position: relative;
   max-width: 20.5rem;
   margin: 22px auto 0;
-  padding-top: 15px;
   text-align: center;
 }
 
