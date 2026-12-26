@@ -159,6 +159,27 @@
   animation-delay: 680ms;
 }
 
+.katarina-stefan-music-retry {
+  position: fixed;
+  z-index: 80;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid rgba(118, 83, 54, 0.35);
+  border-radius: 999px;
+  background: #fffaf4;
+  color: #765336;
+  font: 600 1rem/1.2 "Cormorant Garamond", Georgia, serif;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.katarina-stefan-music-retry:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 3px;
+}
+
 .silk-photo-card--katarina-stefan :is(.silk-photo-card__greeting, .silk-photo-card__program-title) {
   position: relative;
   z-index: 1;
