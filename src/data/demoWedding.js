@@ -14323,7 +14323,7 @@ musicSrc: "/music/matej-18.mp3",
     guestNote:
       "Ponesite dobro raspoloženje i udobne cipele za ples.\nZa sve ostalo ćemo se pobrinuti mi.",
 
-    rsvpTitle: "Odbrojavamo zajedno",
+    rsvpTitle: "Čekamo vas da zajedno nazdravimo i zaigramo.",
     rsvpSubtitle: "Molimo vas da dolazak potvrdite do 30. aprila 2027.",
     rsvpCloseISO: "2027-05-01T00:00:00+02:00",
 
