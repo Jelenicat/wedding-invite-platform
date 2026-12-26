@@ -340,15 +340,19 @@
 }
 
 .silk-photo-countdown--katarina-stefan .silk-photo-section__script {
-  margin-bottom: 10px;
-  font: 600 0.78rem/1.25 "Cormorant Garamond", Georgia, serif;
-  letter-spacing: 0.19em;
-  text-transform: uppercase;
+  max-width: 100%;
+  margin: 0 auto 12px;
+  font: italic 400 clamp(2.65rem, 14vw, 4.5rem)/0.9 "Italianno", "Allura", "Cormorant Garamond", Georgia, serif;
+  font-synthesis: none;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: pre-line;
 }
 
 .silk-photo-countdown--katarina-stefan .silk-photo-section__title {
-  font-size: clamp(1.65rem, 6.5vw, 2.25rem);
-  font-style: italic;
+  font-size: clamp(1.15rem, 4.6vw, 1.65rem);
+  font-style: normal;
+  line-height: 1.25;
   text-wrap: balance;
 }
 
