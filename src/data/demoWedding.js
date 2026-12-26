@@ -14283,6 +14283,7 @@ musicSrc: "/music/matej-18.mp3",
 
   videoSrc: "/videos/wedding-Ena-Aleksa-4.mp4",
   backgroundImage: "/images/invitation-background.jpg",
+  musicSrc: "/music/katarina-stefan.mp3",
 
   details: {
     envelopeFlap: { hingePercent: 0 },
